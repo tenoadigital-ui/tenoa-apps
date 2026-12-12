@@ -1,0 +1,37 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { localePath, withBase } from '../i18n';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — {SITE_CONFIG.brandName}</title>
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+  </head>
+  <body style="justify-content: center; align-items: center; padding: 24px;">
+    <main class="card" style="max-width: 480px; width: 100%; text-align: center;">
+      <img
+        src={withBase('favicon.svg')}
+        alt=""
+        width="56"
+        height="56"
+        style="margin: 0 auto 14px; border-radius: 14px;"
+      />
+      <p style="margin: 0 0 6px; font-weight: 800; color: var(--brand);">404</p>
+      <h1 style="margin: 0 0 10px; font-size: 1.45rem;">Page Not Found / ページが見つかりません</h1>
+      <p style="margin: 0 0 22px; color: var(--text-secondary); font-size: 0.94rem;">
+        The page you are looking for may have moved or no longer exists.<br />
+        お探しのページは移動または削除された可能性があります。
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a class="btn btn-primary" href={localePath('ja')}>日本語トップへ</a>
+        <a class="btn btn-secondary" href={localePath('en')}>Go to English Home</a>
+      </div>
+    </main>
+  </body>
+</html>

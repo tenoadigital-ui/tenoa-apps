@@ -1,0 +1,110 @@
+{
+  "slug": "glidemouse",
+  "order": 40,
+  "featured": false,
+  "category": "tools",
+  "status": "beta",
+  "icon": "assets/apps/glidemouse/icon.png",
+  "accentColor": "#0284c7",
+  "packageId": "jp.tenoa.glidemouse",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-01",
+  "sizeLabel": "~5 MB",
+  "supportedAppLanguages": ["en", "ja", "zh-Hans", "zh-Hant", "ko", "es", "fr", "de", "pt"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 9.0+ (Bluetooth HID)",
+      "playStoreUrl": "",
+      "playBetaUrl": "",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": false,
+      "status": "coming-soon"
+    }
+  },
+  "screenshots": [],
+  "locales": {
+    "ja": {
+      "name": "GlideMouse",
+      "subtitle": "PC側ソフト不要のBluetooth無線マウス＆トラックボール",
+      "shortDescription": "Android標準のBluetooth HIDでスマホをそのまま無線マウス＆慣性トラックボール化。PCへの専用ソフト導入不要・完全オフライン・広告ゼロ。",
+      "description": [
+        "GlideMouse は、PC側に専用受信ソフトを一切インストールせず、Android標準の BluetoothHidDevice API を使ってスマートフォンを標準Bluetoothマウスとして使えるツールアプリです。",
+        "全面タッチパッドモードと、親指での精密操作・60Hzフリースピン慣性スクロールに対応したトラックボールモードをワンタップで切替可能。Windows・Mac・タブレット・Fire TVなど幅広い機器に直接つながります。",
+        "片手操作向けの専用縦スクロールバー（右・左・非表示）、ドラッグロック、切断時の全ボタン自動解放など、実用性を突き詰めた設計です。"
+      ],
+      "features": [
+        "PC側ソフト一切不要 — 標準Bluetooth HID 3ボタン＋縦ホイールマウスとして直接接続",
+        "タッチパッドモード（1本指移動・タップクリック・2本指スクロール/右クリック）とトラックボールモードをワンタップ切替",
+        "親指特化トラックボール：ゆっくり精密操作＆勢いよく弾くと60Hz慣性回転＋触覚フィードバック",
+        "利き手対応の縦スクロールバー＆片手でウィンドウ移動できるドラッグロック",
+        "9言語UI対応・ネットワーク権限不要・位置情報権限不要・広告ゼロ"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載",
+            "タッチパッド／慣性トラックボール切替・9言語対応・完全オフライン設計"
+          ]
+        }
+      ],
+      "privacySummary": "GlideMouse はネットワーク権限も位置情報権限も一切持たない完全オフラインアプリです。Bluetooth経由のマウス操作信号のみを送信します。",
+      "privacyDetails": [
+        "インターネット権限・位置情報権限は一切要求しません。",
+        "感度やスクロール設定は Jetpack DataStore により端末内のみに保存されます。",
+        "広告や外部送信機能は一切ありません。"
+      ],
+      "permissions": [
+        "Bluetooth接続（PC・タブレット等と標準Bluetooth HIDマウスとして接続するため）"
+      ]
+    },
+    "en": {
+      "name": "GlideMouse",
+      "subtitle": "Zero-Server Bluetooth Wireless Mouse & Inertia Trackball",
+      "shortDescription": "Turn your Android phone into a standard Bluetooth HID mouse and free-spin trackball—no companion software needed on Windows, Mac, tablets, or Fire TV.",
+      "description": [
+        "GlideMouse uses Android's built-in BluetoothHidDevice API so your phone pairs directly with PCs, Macs, tablets, and streaming devices as a standard wireless mouse—no receiver software required on the host.",
+        "Switch with one tap between a full-screen Touchpad mode (with two-finger scroll and right-click) and a thumb-friendly Trackball mode featuring precision low-speed control and 60Hz free-spin inertia with subtle haptics.",
+        "Designed for one-handed dark-mode comfort with a customizable left/right scroll rail, drag lock, and automatic button-release protection on disconnect."
+      ],
+      "features": [
+        "Zero companion software on PC/Mac — connects directly via standard Bluetooth HID",
+        "One-tap toggle between Touchpad mode and 60Hz inertia Trackball mode",
+        "One-handed UI with left/right scroll rail, drag-lock toggle, and tactile feedback",
+        "Customizable cursor sensitivity, acceleration, inertia strength, and scroll direction",
+        "9 UI languages, zero ads, no internet permission, and no location permission"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Initial listing on Tenoa Apps",
+            "Touchpad & inertia trackball modes, 9 languages, and 100% offline Bluetooth HID operation"
+          ]
+        }
+      ],
+      "privacySummary": "GlideMouse has no internet permission and no location permission. It operates 100% offline and only sends standard Bluetooth HID mouse inputs to your paired device.",
+      "privacyDetails": [
+        "No network access, no location access, no ads, and no telemetry.",
+        "All user preferences are stored locally via Android Jetpack DataStore."
+      ],
+      "permissions": [
+        "Bluetooth (to pair and send standard HID mouse input to your host device)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "slug": "yadoboard",
+  "order": 10,
+  "featured": true,
+  "category": "business",
+  "status": "beta",
+  "icon": "assets/apps/yadoboard/icon.png",
+  "accentColor": "#0f766e",
+  "packageId": "jp.tenoa.yadoboard",
+  "version": "1.0.4",
+  "updatedAt": "2026-12-01",
+  "sizeLabel": "~14 MB",
+  "supportedAppLanguages": ["ja"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 8.0+",
+      "playStoreUrl": "",
+      "playBetaUrl": "",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": true,
+      "minOs": "iOS Safari (No Install)",
+      "status": "browser-companion",
+      "pwaNote": {
+        "ja": "フロントのAndroid親機が発行するQRコードをiPhoneの標準カメラで読み取るだけで、アプリを入れずにSafariからそのまま清掃操作に参加できます。",
+        "en": "Simply scan the invitation QR code shown on the Android host device using the standard iPhone camera — staff can update room status directly in Safari with no app install required."
+      }
+    },
+    "web": {
+      "available": true,
+      "note": {
+        "ja": "館内Wi-Fi上のPCブラウザからフロントモニター・報告一覧・本日の準備画面を操作できます。",
+        "en": "Front-desk PCs on the same local Wi-Fi can open the live Front Monitor, incident reports, and daily room setup directly in a browser."
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/yadoboard/screenshots/01-board.png",
+      "alt": { "ja": "客室清掃ボード画面", "en": "Room housekeeping status board" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/yadoboard/screenshots/02-incidents.png",
+      "alt": { "ja": "忘れ物・破損・備品報告一覧", "en": "Incident and lost-and-found reports" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/yadoboard/screenshots/03-report.png",
+      "alt": { "ja": "日報集計・共有画面", "en": "Daily housekeeping summary report" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/yadoboard/screenshots/04-invite.png",
+      "alt": { "ja": "QRコード招待画面（Android・iPhone対応）", "en": "QR code invite for Android and iPhone Safari" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/yadoboard/screenshots/05-settings.png",
+      "alt": { "ja": "施設・時間帯・文字サイズ設定画面", "en": "Facility, shift, and font-size settings" },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "宿ボード",
+      "subtitle": "小規模旅館・民宿向け 館内Wi-Fi客室清掃共有ボード",
+      "shortDescription": "PMS不要・クラウド不要。フロントのAndroidを親機に、清掃スタッフのAndroid・iPhoneブラウザ・PCモニターを館内Wi-Fiでリアルタイム連携します。",
+      "description": [
+        "宿ボード（YadoBoard）は、5〜30室規模の旅館・民宿・ゲストハウス向けに作られた、館内Wi-Fi完結型の客室清掃共有ボードです。",
+        "外部クラウドや月額PMSシステムを必要とせず、フロントのAndroid端末1台が親機サーバーとして動作。清掃スタッフのAndroid端末やiPhone（Safari・アプリ不要）、帳場のPCブラウザとリアルタイムに清掃状況を共有できます。",
+        "共用Wi-Fi環境を前提とした4層セキュリティ（個別セッショントークン・LAN暗号化・期限付き署名QR・PINロックアウト）と、誤操作を防ぐ1タップ遷移＋Undo設計により、現場で毎日安心して使えます。"
+      ],
+      "features": [
+        "クラウド不要・館内Wi-Fiリアルタイム同期（NSD自動検出＆4層セキュリティ暗号化）",
+        "iPhoneはカメラでQRを読むだけでSafariから即参加（アプリインストール不要）",
+        "PCブラウザからフロントモニター・写真付き報告一覧・本日の準備を一括操作",
+        "朝・昼・夜の3時間帯清掃モードと部屋番号固定の直感的な1タップ更新＋Undo",
+        "忘れ物・破損・備品報告（写真自動リサイズ＆翌日リセット時の自動整理）",
+        "日報自動集計（LINEテキスト共有・A4印刷・PDF出力）＆生体認証対応"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載",
+            "館内Wi-Fi 4層セキュリティ、iPhone/PCブラウザ連携、3時間帯清掃ボードを搭載"
+          ]
+        }
+      ],
+      "privacySummary": "宿ボードは外部クラウドサーバーへ一切データを送信しません。客室ステータスや報告写真はすべて館内ローカルネットワークおよび端末内でのみ処理されます。",
+      "privacyDetails": [
+        "本アプリは外部サーバーへのデータ送信、広告配信、利用状況トラッキングを行いません。",
+        "客室清掃データおよび報告写真はフロント親機端末のローカルストレージに保存され、館内Wi-Fi内の認可された端末間でのみ暗号化通信されます。",
+        "翌日リセット時に整理を選択した報告写真は端末内から自動削除されます。"
+      ],
+      "permissions": [
+        "カメラ（QRコード招待読み取り・忘れ物／破損報告の写真撮影のみ）",
+        "ネットワーク／Wi-Fi状態（館内Wi-Fiローカル同期およびNSD端末検出のため）",
+        "生体認証（任意・管理者ロック解除のため）"
+      ],
+      "faq": [
+        {
+          "q": "インターネット回線がない場所でも使えますか？",
+          "a": "はい。館内Wi-Fiルーターがあれば、外部インターネット接続やクラウド契約なしでリアルタイム同期が動作します。"
+        },
+        {
+          "q": "スタッフの端末が iPhone でも参加できますか？",
+          "a": "はい。フロント親機の招待QRコードを iPhone の標準カメラで読み取るだけで、Safari 上から清掃操作に参加できます。"
+        }
+      ]
+    },
+    "en": {
+      "name": "YadoBoard",
+      "subtitle": "Local Wi-Fi Housekeeping Board for Small Inns & Ryokans",
+      "shortDescription": "No cloud or PMS required. Sync room cleaning status in real time across Android, iPhone Safari (no app install), and front-desk PC browsers over local Wi-Fi.",
+      "description": [
+        "YadoBoard is a local-network housekeeping coordination board tailored for small inns, ryokans, and guesthouses (5 to 30 rooms).",
+        "One Android device at the front desk acts as the local Wi-Fi host server—no cloud subscription or external server required. Housekeeping staff can join from Android devices or directly from iPhone Safari via QR code, while front-desk staff view live progress on any PC browser.",
+        "Engineered with 4-layer LAN security (per-device tokens, encrypted payloads, 10-minute signed QR invites, and PIN lockout) plus mistake-proof 1-tap room status updates with instant Undo."
+      ],
+      "features": [
+        "100% local Wi-Fi real-time sync with 4-layer LAN security and zero cloud dependency",
+        "iPhone staff join directly in Safari by scanning a QR code — no iOS app installation needed",
+        "Front-desk PC browser view for live room monitor, photo reports, and daily room preparation",
+        "Morning, afternoon, and evening shift support with fixed room order and instant Undo",
+        "Lost & found, damage, and supply photo reporting with automatic resizing and cleanup",
+        "Daily summary reports (text share, A4 print/PDF) and biometric admin unlock"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Initial listing on Tenoa Apps",
+            "Local Wi-Fi 4-layer encrypted sync, iPhone/PC browser companion, and multi-shift board"
+          ]
+        }
+      ],
+      "privacySummary": "YadoBoard never sends data to external cloud servers. All room statuses and incident photos stay strictly on your local network and host device.",
+      "privacyDetails": [
+        "No external cloud servers, no advertisements, and no analytics or tracking SDKs.",
+        "Room records and photos are stored locally on the host device and transmitted in encrypted form solely over your local Wi-Fi to authorized devices.",
+        "Resolved report photos can be automatically cleaned up during daily reset."
+      ],
+      "permissions": [
+        "Camera (QR invite scanning and incident photo reporting only)",
+        "Local Network / Wi-Fi state (for local LAN sync and NSD discovery)",
+        "Biometric authentication (optional, for admin unlock)"
+      ],
+      "faq": [
+        {
+          "q": "Does YadoBoard require an internet connection?",
+          "a": "No. As long as devices share a local Wi-Fi router, real-time synchronization works completely offline without external servers."
+        },
+        {
+          "q": "Can staff with iPhones join?",
+          "a": "Yes. Staff simply scan the host's invitation QR code with the built-in iPhone Camera app to open the housekeeping board in Safari."
+        }
+      ]
+    }
+  }
+}

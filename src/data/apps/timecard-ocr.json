@@ -1,0 +1,137 @@
+{
+  "slug": "timecard-ocr",
+  "order": 50,
+  "featured": false,
+  "category": "business",
+  "status": "beta",
+  "icon": "assets/apps/timecard-ocr/icon.webp",
+  "accentColor": "#7c3aed",
+  "packageId": "app.timecardocr",
+  "version": "0.13.3",
+  "updatedAt": "2026-12-01",
+  "sizeLabel": "~28 MB",
+  "supportedAppLanguages": ["ja"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 7.0+",
+      "playStoreUrl": "",
+      "playBetaUrl": "",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": false,
+      "status": "coming-soon"
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/timecard-ocr/screenshots/01-start.png",
+      "alt": { "ja": "スタート画面", "en": "Start screen" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/timecard-ocr/screenshots/02-period.png",
+      "alt": { "ja": "ステップ1：対象年月の選択", "en": "Step 1: Select month and year" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/timecard-ocr/screenshots/03-card-type.png",
+      "alt": { "ja": "ステップ3：タイムカード種類の選択", "en": "Step 3: Choose timecard layout" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/timecard-ocr/screenshots/04-capture.png",
+      "alt": { "ja": "ステップ4：ガイド付き連続撮影画面", "en": "Step 4: Guided 3-shot capture" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/timecard-ocr/screenshots/05-help.png",
+      "alt": { "ja": "かんたんヘルプ・色の凡例", "en": "Built-in help and color legend" },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "タイムカードOCR",
+      "subtitle": "紙タイムカードを撮影して自動集計＆Excel/ZIP出力",
+      "shortDescription": "紙のタイムカード（C20・Eカード）を3枚連続撮影で高精度読み取り。確認・修正から従業員別Excel作成・月次ZIPまとめまで端末内完結で行えます。",
+      "description": [
+        "タイムカードOCRは、毎月の紙タイムカード集計作業をスマホ1台で大幅に時短する業務向けオフラインOCRアプリです。",
+        "「①年月 → ②氏名 → ③カード種類 → ④撮影 → ⑤確認・訂正」の5ステップで迷わず操作可能。3枚連続撮影による多数決と薄い印字対応アルゴリズムで読み取り精度を高め、要確認セルは黄色でひと目でわかります。",
+        "従業員ごとの勤怠Excelファイル自動生成、複数人の連続処理、対象月フォルダのZIP一括出力に対応。インターネット権限を持たず、撮影したカード画像や氏名データは端末外へ一切送信されません。"
+      ],
+      "features": [
+        "迷わない5ステップ設計と大きな文字・ボタンで現場でもかんたん操作",
+        "3連続撮影の多数決＋薄い印字対応ロジック＋端末内「見本追加」学習機能",
+        "要確認セルを色とアイコン（✓・⚠・✕）で強調し、元の写真を見ながら素早く修正",
+        "従業員別の勤怠Excel出力（出勤・休憩・退勤を自動割り当て）＆月次ZIP一括作成",
+        "C20（21日〜翌20日）・Eカード（1日〜末日）に対応",
+        "インターネット権限なし・完全ローカル処理で勤怠データを安全に保護"
+      ],
+      "changelog": [
+        {
+          "version": "0.13-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "操作を迷わない5ステップ画面へ刷新し、スタート画面・ヘルプ・色の凡例を追加",
+            "従業員ごとの連続Excel生成と月次ZIP出力ワークフローを強化"
+          ]
+        }
+      ],
+      "privacySummary": "タイムカードOCRはインターネット権限を持たず、撮影したタイムカード画像や従業員氏名・勤怠Excelを外部サーバーへ送信することはありません。",
+      "privacyDetails": [
+        "画像処理・文字認識・Excel/ZIP生成はすべて端末内でオフライン実行されます。",
+        "外部へのデータ送信、広告表示、トラッキングは一切ありません。"
+      ],
+      "permissions": [
+        "カメラ（タイムカード撮影およびライト切替のため）"
+      ]
+    },
+    "en": {
+      "name": "Timecard OCR",
+      "subtitle": "Scan Paper Timecards to Excel & Monthly ZIP — 100% Offline",
+      "shortDescription": "Photograph paper timecards (Japanese C20 / E-card formats) with 3-shot voting OCR, quickly verify highlighted cells, and export per-employee Excel sheets bundled as a monthly ZIP.",
+      "description": [
+        "Timecard OCR streamlines monthly paper timecard tallying for small businesses completely offline on your Android device.",
+        "A clear 5-step guided flow walks through Month, Employee Name, Card Type, 3-shot Capture, and Verification. Faint-print detection and multi-shot voting improve accuracy, while uncertain cells are clearly highlighted in yellow alongside the original photo.",
+        "Exports individual attendance Excel spreadsheets and bundles an entire team's monthly sheets into a single ZIP archive—with zero internet permission so employee records never leave your device."
+      ],
+      "features": [
+        "Clear 5-step guided workflow with large text and accessible buttons",
+        "3-shot majority voting OCR, faint-ink support, and on-device template learning",
+        "Color and icon badges (✓ / ⚠ / ✕) for instant review next to the original photo",
+        "Automatic Excel attendance export per employee and one-tap monthly ZIP bundling",
+        "Supports Japanese C20 and E-card paper timecard layouts",
+        "No internet permission — all OCR and payroll data stays strictly on device"
+      ],
+      "changelog": [
+        {
+          "version": "0.13-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Redesigned into a clear 5-step guided flow with help dialogs and color legend",
+            "Improved multi-employee Excel export and monthly ZIP summary screen"
+          ]
+        }
+      ],
+      "privacySummary": "Timecard OCR does not request internet permission. All scanned timecard images, employee names, and generated Excel files stay strictly on your device.",
+      "privacyDetails": [
+        "Computer vision, digit recognition, and Excel/ZIP creation run 100% locally on device.",
+        "Zero external servers, zero ads, and zero analytics."
+      ],
+      "permissions": [
+        "Camera (to capture paper timecards and toggle flash)"
+      ]
+    }
+  }
+}

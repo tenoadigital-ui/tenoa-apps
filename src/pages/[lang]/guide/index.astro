@@ -1,0 +1,85 @@
+---
+import { SITE_CONFIG } from '../../../config/site';
+import { getMessages, localePath, SUPPORTED_LOCALES, type Locale } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.guide.pageTitle}
+  description={t.guide.subtitle}
+  pageSubPath="guide/"
+  activeNav="guide"
+>
+  <div class="container" style="max-width: 860px; padding-block: 28px 12px;">
+    <div class="hero-card" style="margin-bottom: 20px;">
+      <h1 style="margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.1rem);">{t.guide.heading}</h1>
+      <p class="hero-subtitle" style="margin-bottom: 18px;">{t.guide.subtitle}</p>
+      <div class="chip-row">
+        <a class="btn btn-secondary" href="#play-beta">{t.guide.tocPlayBeta}</a>
+        <a class="btn btn-secondary" href="#apk">{t.guide.tocApk}</a>
+        <a class="btn btn-secondary" href="#ios">{t.guide.tocIos}</a>
+      </div>
+    </div>
+
+    <section id="play-beta" class="card">
+      <h2>{t.guide.playBetaTitle}</h2>
+      <p style="margin: 0; color: var(--text-secondary);">{t.guide.playBetaIntro}</p>
+      {SITE_CONFIG.playBetaCommunityUrl && (
+        <p style="margin: 14px 0 0;">
+          <a
+            class="btn btn-primary"
+            href={SITE_CONFIG.playBetaCommunityUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.detail.btnPlayBetaGroup} →
+          </a>
+        </p>
+      )}
+      <ol class="step-list">
+        {t.guide.playBetaSteps.map((step) => <li><span>{step}</span></li>)}
+      </ol>
+    </section>
+
+    <section id="apk" class="card">
+      <h2>{t.guide.apkTitle}</h2>
+      <p style="margin: 0; color: var(--text-secondary);">{t.guide.apkIntro}</p>
+      <ol class="step-list">
+        {t.guide.apkSteps.map((step) => <li><span>{step}</span></li>)}
+      </ol>
+      <div class="callout-warn">
+        <strong>{t.guide.apkWarningTitle}</strong>
+        <span>{t.guide.apkWarningBody}</span>
+      </div>
+    </section>
+
+    <section id="ios" class="card">
+      <h2>{t.guide.iosTitle}</h2>
+      <p style="margin: 0 0 16px; color: var(--text-secondary);">{t.guide.iosIntro}</p>
+
+      <h3>{t.guide.iosPwaTitle}</h3>
+      <ol class="step-list" style="margin-bottom: 20px;">
+        {t.guide.iosPwaSteps.map((step) => <li><span>{step}</span></li>)}
+      </ol>
+
+      <h3>{t.guide.iosTestFlightTitle}</h3>
+      <ol class="step-list">
+        {t.guide.iosTestFlightSteps.map((step) => <li><span>{step}</span></li>)}
+      </ol>
+    </section>
+
+    <div style="margin-top: 20px;">
+      <a class="btn btn-primary" href={localePath(locale)}>← {t.nav.apps}</a>
+    </div>
+  </div>
+</BaseLayout>

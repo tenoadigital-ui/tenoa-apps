@@ -1,0 +1,77 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import {
+  getMessages,
+  LOCALES,
+  localePath,
+  SUPPORTED_LOCALES,
+  withBase,
+  type Locale,
+} from '../i18n';
+
+interface Props {
+  locale: Locale;
+  /** Route relative to the locale root (e.g. '', 'guide/', 'apps/yadoboard/') */
+  pageSubPath?: string;
+  activeNav?: 'apps' | 'guide';
+}
+
+const { locale, pageSubPath = '', activeNav } = Astro.props;
+const t = getMessages(locale);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href={localePath(locale)} aria-label={t.nav.homeAria}>
+      <img class="brand-icon" src={withBase('favicon.svg')} alt="" width="34" height="34" />
+      <span>{SITE_CONFIG.brandName}</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a
+        class:list={['nav-link', { active: activeNav === 'apps' }]}
+        href={localePath(locale)}
+      >
+        {t.nav.apps}
+      </a>
+      <a
+        class:list={['nav-link', { active: activeNav === 'guide' }]}
+        href={localePath(locale, 'guide/')}
+      >
+        {t.nav.guide}
+      </a>
+
+      <div class="lang-switcher" role="group" aria-label={t.nav.language}>
+        {
+          SUPPORTED_LOCALES.map((code) => {
+            const info = LOCALES[code];
+            const isActive = code === locale;
+            return (
+              <a
+                class:list={['lang-option', { active: isActive }]}
+                href={localePath(code, pageSubPath)}
+                hreflang={info.htmlLang}
+                lang={info.htmlLang}
+                aria-current={isActive ? 'page' : undefined}
+                data-locale-switch={code}
+              >
+                {info.nativeName}
+              </a>
+            );
+          })
+        }
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  document.querySelectorAll('[data-locale-switch]').forEach((el) => {
+    el.addEventListener('click', () => {
+      try {
+        const chosen = el.getAttribute('data-locale-switch');
+        if (chosen) localStorage.setItem('tenoa_locale', chosen);
+      } catch {}
+    });
+  });
+</script>

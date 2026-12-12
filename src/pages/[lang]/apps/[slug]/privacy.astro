@@ -1,0 +1,115 @@
+---
+import { SITE_CONFIG } from '../../../../config/site';
+import {
+  formatDate,
+  getMessages,
+  interpolate,
+  localePath,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from '../../../../i18n';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { getAllApps, getAppLocaleContent, type AppData } from '../../../../lib/apps';
+
+export async function getStaticPaths() {
+  const apps = await getAllApps();
+  return SUPPORTED_LOCALES.flatMap((lang) =>
+    apps.map((app) => ({
+      params: { lang, slug: app.slug },
+      props: { app },
+    })),
+  );
+}
+
+interface Props {
+  app: AppData;
+}
+
+const locale = Astro.params.lang as Locale;
+const { app } = Astro.props;
+const t = getMessages(locale);
+const content = getAppLocaleContent(app, locale);
+const pageTitle = interpolate(t.privacy.pageTitle, { appName: content.name });
+---
+
+<BaseLayout
+  locale={locale}
+  title={pageTitle}
+  description={content.privacySummary}
+  pageSubPath={`apps/${app.slug}/privacy/`}
+  activeNav="apps"
+>
+  <div class="container" style="max-width: 820px; padding-block: 24px 12px;">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-top: 0;">
+      <a href={localePath(locale)}>{t.detail.breadcrumbHome}</a>
+      <span aria-hidden="true">/</span>
+      <a href={localePath(locale, `apps/${app.slug}/`)}>{content.name}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.privacy.heading}</span>
+    </nav>
+
+    <article class="card">
+      <div style="margin-bottom: 18px;">
+        <span class="badge badge-brand" style="margin-bottom: 8px;">{content.name}</span>
+        <h1 style="margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 1.95rem);">
+          {t.privacy.heading}
+        </h1>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
+          {interpolate(t.privacy.lastUpdated, { date: formatDate(app.updatedAt, locale) })}
+          {' · '}
+          {t.privacy.developer}: {SITE_CONFIG.developerName}
+          {' · '}
+          {t.privacy.appId}: <code>{app.packageId}</code>
+        </p>
+      </div>
+
+      <h2>{t.privacy.summaryTitle}</h2>
+      <p style="margin: 0 0 18px; color: var(--text-secondary);">{content.privacySummary}</p>
+
+      <h2>{t.privacy.detailsTitle}</h2>
+      <ul class="feature-list" style="margin-bottom: 18px;">
+        {content.privacyDetails.map((detail) => (
+          <li>
+            <span class="feature-check" aria-hidden="true">✓</span>
+            <span>{detail}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h2>{t.privacy.permissionsTitle}</h2>
+      {content.permissions.length > 0 ? (
+        <ul class="feature-list" style="margin-bottom: 18px;">
+          {content.permissions.map((perm) => (
+            <li>
+              <span class="feature-check" aria-hidden="true">•</span>
+              <span>{perm}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p style="margin: 0 0 18px; color: var(--brand); font-weight: 700;">
+          ✓ {t.privacy.noPermissions}
+        </p>
+      )}
+
+      <h2>{t.privacy.contactTitle}</h2>
+      <p style="margin: 0 0 16px; color: var(--text-secondary);">{t.privacy.contactBody}</p>
+      {SITE_CONFIG.contactUrl && (
+        <p style="margin: 0 0 20px;">
+          <a
+            class="btn btn-outline"
+            href={SITE_CONFIG.contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.detail.feedbackButton}
+          </a>
+        </p>
+      )}
+
+      <a class="btn btn-secondary" href={localePath(locale, `apps/${app.slug}/`)}>
+        ← {interpolate(t.privacy.backToApp, { appName: content.name })}
+      </a>
+    </article>
+  </div>
+</BaseLayout>

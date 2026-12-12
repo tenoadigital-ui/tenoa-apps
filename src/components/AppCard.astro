@@ -1,0 +1,103 @@
+---
+import { getMessages, localePath, withBase, type Locale } from '../i18n';
+import {
+  getAppLocaleContent,
+  hasIosOrWebSupport,
+  hasPlayBetaOrStore,
+  type AppData,
+} from '../lib/apps';
+
+interface Props {
+  app: AppData;
+  locale: Locale;
+}
+
+const { app, locale } = Astro.props;
+const t = getMessages(locale);
+const content = getAppLocaleContent(app, locale);
+
+const categoryLabel =
+  app.category === 'senior-life'
+    ? t.store.categorySeniorLife
+    : app.category === 'business'
+      ? t.store.categoryBusiness
+      : t.store.categoryTools;
+
+const statusBadge =
+  app.status === 'release'
+    ? { label: t.badges.statusRelease, cls: 'badge-brand' }
+    : app.status === 'beta'
+      ? { label: t.badges.statusBeta, cls: 'badge-blue' }
+      : { label: t.badges.statusPreview, cls: 'badge-amber' };
+
+const iosBadgeLabel =
+  app.platforms.ios.status === 'browser-companion'
+    ? t.badges.iosBrowser
+    : app.platforms.ios.status === 'pwa'
+      ? t.badges.iosPwa
+      : app.platforms.ios.status === 'testflight'
+        ? t.badges.iosTestFlight
+        : app.platforms.ios.status === 'release'
+          ? 'iPhone / iPad'
+          : null;
+
+const searchHaystack = [
+  content.name,
+  content.subtitle,
+  content.shortDescription,
+  app.slug,
+  app.packageId,
+  categoryLabel,
+]
+  .join(' ')
+  .toLowerCase();
+---
+
+<a
+  class="app-card"
+  href={localePath(locale, `apps/${app.slug}/`)}
+  data-app-card
+  data-category={app.category}
+  data-android={app.platforms.android.available ? 'true' : 'false'}
+  data-play-beta={hasPlayBetaOrStore(app) ? 'true' : 'false'}
+  data-ios-web={hasIosOrWebSupport(app) ? 'true' : 'false'}
+  data-search={searchHaystack}
+>
+  <div class="app-card-top">
+    <img
+      class="app-icon app-icon-md"
+      src={withBase(app.icon)}
+      alt={content.name}
+      width="68"
+      height="68"
+      loading="lazy"
+    />
+    <div class="app-card-titles">
+      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
+        <span class:list={['badge', statusBadge.cls]}>{statusBadge.label}</span>
+        <span class="badge badge-neutral">{categoryLabel}</span>
+      </div>
+      <h3 class="app-card-name">{content.name}</h3>
+      <p class="app-card-subtitle">{content.subtitle}</p>
+    </div>
+  </div>
+
+  <p class="app-card-desc">{content.shortDescription}</p>
+
+  <div class="app-card-badges">
+    {app.platforms.android.available && <span class="badge badge-brand">{t.badges.android}</span>}
+    {hasPlayBetaOrStore(app) && (
+      <span class="badge badge-blue">
+        {app.platforms.android.playStoreUrl ? t.badges.playStore : t.badges.playBeta}
+      </span>
+    )}
+    {iosBadgeLabel && <span class="badge badge-purple">{iosBadgeLabel}</span>}
+    {app.safety.offlineOnly && <span class="badge badge-neutral">{t.badges.offlineOnly}</span>}
+    {app.safety.noAds && <span class="badge badge-neutral">{t.badges.noAds}</span>}
+  </div>
+
+  <div class="app-card-footer">
+    <span style="color: var(--text-muted); font-weight: 600;">v{app.version}</span>
+    <span class="app-card-cta">{t.store.viewDetails} →</span>
+  </div>
+</a>

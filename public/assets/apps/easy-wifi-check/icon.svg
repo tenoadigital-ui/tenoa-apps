@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 84 84" width="512" height="512" role="img" aria-label="Easy Wi-Fi Check icon">
+  <rect x="0" y="0" width="108" height="108" fill="#0B4F9C" />
+  <!-- Outer Wi-Fi wave -->
+  <path d="M24,46 C40,30 68,30 84,46" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" />
+  <!-- Middle Wi-Fi wave -->
+  <path d="M34,57 C45,46 63,46 74,57" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" />
+  <!-- Inner Wi-Fi dot -->
+  <circle cx="54" cy="68" r="5.5" fill="#FFFFFF" />
+  <!-- Green health check badge -->
+  <circle cx="73" cy="71" r="14" fill="#16803C" stroke="#FFFFFF" stroke-width="3" />
+  <path d="M66.5,71.5 L71.2,76.2 L80.5,66.2" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

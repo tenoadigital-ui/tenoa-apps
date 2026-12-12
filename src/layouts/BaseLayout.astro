@@ -1,0 +1,99 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_CONFIG } from '../config/site';
+import {
+  DEFAULT_LOCALE,
+  getLocaleInfo,
+  getMessages,
+  localePath,
+  SUPPORTED_LOCALES,
+  withBase,
+  type Locale,
+} from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  pageSubPath?: string;
+  activeNav?: 'apps' | 'guide';
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  locale,
+  title,
+  description,
+  pageSubPath = '',
+  activeNav,
+  ogImage,
+  jsonLd,
+} = Astro.props;
+
+const t = getMessages(locale);
+const localeInfo = getLocaleInfo(locale);
+const metaDescription = description || t.meta.siteDescription;
+const fullTitle = title === SITE_CONFIG.brandName ? `${SITE_CONFIG.brandName} — ${t.meta.siteTagline}` : `${title} | ${SITE_CONFIG.brandName}`;
+
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const canonicalUrl = `${siteOrigin}${localePath(locale, pageSubPath)}`;
+const ogImageUrl = ogImage
+  ? `${siteOrigin}${withBase(ogImage)}`
+  : `${siteOrigin}${withBase('og-default.png')}`;
+---
+
+<!doctype html>
+<html lang={localeInfo.htmlLang} dir={localeInfo.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={SITE_CONFIG.themeColor} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('manifest.webmanifest')} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {
+      SUPPORTED_LOCALES.map((code) => (
+        <link
+          rel="alternate"
+          hreflang={getLocaleInfo(code).htmlLang}
+          href={`${siteOrigin}${localePath(code, pageSubPath)}`}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={`${siteOrigin}${localePath(DEFAULT_LOCALE, pageSubPath)}`}
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:locale" content={localeInfo.ogLocale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{t.nav.skipToContent}</a>
+    <Header locale={locale} pageSubPath={pageSubPath} activeNav={activeNav} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

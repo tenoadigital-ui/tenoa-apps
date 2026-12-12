@@ -1,0 +1,245 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getMessages, interpolate, localePath, pickLocalized, type Locale } from '../i18n';
+import type { AppData } from '../lib/apps';
+
+interface Props {
+  app: AppData;
+  locale: Locale;
+}
+
+const { app, locale } = Astro.props;
+const t = getMessages(locale);
+const { android, ios, web } = app.platforms;
+const betaGroupUrl = android.playBetaGroupUrl || SITE_CONFIG.playBetaCommunityUrl;
+const iosNote = pickLocalized(ios.pwaNote, locale);
+const webNote = pickLocalized(web?.note, locale);
+---
+
+<section class="card" aria-labelledby="download-heading">
+  <h2 id="download-heading">{t.detail.downloadSectionTitle}</h2>
+
+  <div class="platform-cards" data-download-panel>
+    <!-- Android Box -->
+    <div class="platform-box" data-platform-card="android">
+      <div class="platform-box-head">
+        <h3 class="platform-box-title">{t.detail.androidTitle}</h3>
+        <span class="badge badge-brand recommended-tag">{t.detail.recommendedForDevice}</span>
+      </div>
+
+      {android.minOs && (
+        <p class="platform-note">
+          {t.detail.minOs}: <strong>{android.minOs}</strong>
+        </p>
+      )}
+
+      {android.playStoreUrl ? (
+        <a
+          class="btn btn-primary btn-block"
+          href={android.playStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.detail.btnPlayStore}
+        </a>
+      ) : android.playBetaUrl ? (
+        <>
+          {betaGroupUrl && (
+            <a
+              class="btn btn-outline btn-block"
+              href={betaGroupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.detail.btnPlayBetaGroup}
+            </a>
+          )}
+          <a
+            class="btn btn-primary btn-block"
+            href={android.playBetaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.detail.btnPlayBeta}
+          </a>
+        </>
+      ) : android.status === 'beta' ? (
+        <>
+          {betaGroupUrl && (
+            <a
+              class="btn btn-outline btn-block"
+              href={betaGroupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.detail.btnPlayBetaGroup}
+            </a>
+          )}
+          <span class="btn btn-disabled btn-block" aria-disabled="true">
+            {t.detail.btnPlayBetaSoon}
+          </span>
+        </>
+      ) : null}
+
+      {android.apkUrl ? (
+        <a
+          class="btn btn-secondary btn-block"
+          href={android.apkUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {interpolate(t.detail.btnApkDownload, { version: app.version })}
+        </a>
+      ) : (
+        <span class="btn btn-disabled btn-block" aria-disabled="true">
+          {t.detail.btnApkSoon}
+        </span>
+      )}
+
+      {android.apkSha256 && (
+        <details class="checksum-box">
+          <summary>{t.detail.apkVerifyTitle}</summary>
+          <code>{android.apkSha256}</code>
+        </details>
+      )}
+
+      <p class="platform-note">
+        {t.detail.apkNote}{' '}
+        <a
+          href={localePath(locale, 'guide/')}
+          style="color: var(--brand); font-weight: 700; text-decoration: underline;"
+        >
+          {t.detail.installGuideLink}
+        </a>
+      </p>
+    </div>
+
+    <!-- iPhone / iPad & Web Box -->
+    <div class="platform-box" data-platform-card="ios">
+      <div class="platform-box-head">
+        <h3 class="platform-box-title">{t.detail.iosTitle}</h3>
+        <span class="badge badge-purple recommended-tag">{t.detail.recommendedForDevice}</span>
+      </div>
+
+      {ios.appStoreUrl && (
+        <a
+          class="btn btn-primary btn-block"
+          href={ios.appStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.detail.btnAppStore}
+        </a>
+      )}
+
+      {ios.testFlightUrl && (
+        <a
+          class="btn btn-primary btn-block"
+          href={ios.testFlightUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.detail.btnTestFlight}
+        </a>
+      )}
+
+      {ios.pwaUrl && (
+        <a
+          class="btn btn-primary btn-block"
+          href={ios.pwaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.detail.btnOpenPwa}
+        </a>
+      )}
+
+      {web?.available && web.url && (
+        <a
+          class="btn btn-secondary btn-block"
+          href={web.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.detail.btnOpenWeb}
+        </a>
+      )}
+
+      {ios.status === 'browser-companion' && (
+        <div>
+          <span class="badge badge-purple" style="margin-bottom: 6px;">
+            {t.badges.iosBrowser}
+          </span>
+          <p class="platform-note" style="font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">
+            {t.detail.iosBrowserNoteTitle}
+          </p>
+          {iosNote && <p class="platform-note">{iosNote}</p>}
+          {webNote && (
+            <p class="platform-note" style="margin-top: 6px;">
+              {webNote}
+            </p>
+          )}
+        </div>
+      )}
+
+      {ios.status === 'coming-soon' && !ios.appStoreUrl && !ios.testFlightUrl && !ios.pwaUrl && (
+        <div>
+          <span class="badge badge-neutral" style="margin-bottom: 6px;">
+            {t.badges.iosSoon}
+          </span>
+          <p class="platform-note" style="font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">
+            {t.detail.iosComingSoonTitle}
+          </p>
+          <p class="platform-note">{t.detail.iosComingSoonDesc}</p>
+        </div>
+      )}
+
+      {ios.minOs && (
+        <p class="platform-note">
+          {t.detail.minOs}: <strong>{ios.minOs}</strong>
+        </p>
+      )}
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-secondary btn-block"
+      data-copy-link
+      data-label-default={t.detail.copyLink}
+      data-label-copied={t.detail.copied}
+    >
+      {t.detail.copyLink}
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+    const target = isAndroid ? 'android' : isIOS ? 'ios' : null;
+    if (target) {
+      const card = document.querySelector(`[data-platform-card="${target}"]`);
+      if (card) card.classList.add('is-recommended');
+    }
+
+    const copyBtn = document.querySelector('[data-copy-link]');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const defaultText = copyBtn.getAttribute('data-label-default') || '';
+        const copiedText = copyBtn.getAttribute('data-label-copied') || '';
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = copiedText;
+          setTimeout(() => {
+            copyBtn.textContent = defaultText;
+          }, 2200);
+        } catch {
+          window.prompt(defaultText, window.location.href);
+        }
+      });
+    }
+  })();
+</script>

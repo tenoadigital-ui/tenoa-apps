@@ -1,0 +1,48 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getMessages, interpolate, localePath, withBase, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="brand-link" style="margin-bottom: 6px;">
+          <img class="brand-icon" src={withBase('favicon.svg')} alt="" width="28" height="28" />
+          <span>{SITE_CONFIG.brandName}</span>
+        </div>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+          {t.footer.tagline}
+        </p>
+      </div>
+
+      <div class="footer-links" aria-label={t.footer.linksTitle}>
+        <a href={localePath(locale)}>{t.footer.appsCatalog}</a>
+        <a href={localePath(locale, 'guide/')}>{t.footer.installGuide}</a>
+        <a href={withBase('api/apps.json')}>{t.footer.catalogApi}</a>
+        {SITE_CONFIG.contactUrl && (
+          <a href={SITE_CONFIG.contactUrl} target="_blank" rel="noopener noreferrer">
+            {t.footer.contact}
+          </a>
+        )}
+        {SITE_CONFIG.githubUrl && (
+          <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        )}
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      {interpolate(t.footer.copyright, { year, developer: SITE_CONFIG.developerName })}
+    </div>
+  </div>
+</footer>

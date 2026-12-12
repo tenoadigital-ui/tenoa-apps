@@ -1,0 +1,127 @@
+{
+  "slug": "okusuri-jikan",
+  "order": 60,
+  "featured": false,
+  "category": "senior-life",
+  "status": "preview",
+  "icon": "assets/apps/okusuri-jikan/icon.png",
+  "accentColor": "#059669",
+  "packageId": "jp.tenoa.dailyalarm",
+  "version": "1.0.1",
+  "updatedAt": "2026-12-01",
+  "sizeLabel": "~5 MB",
+  "supportedAppLanguages": ["ja"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 8.0+",
+      "playStoreUrl": "",
+      "playBetaUrl": "",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": false,
+      "status": "coming-soon"
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/okusuri-jikan/screenshots/01-settings.png",
+      "alt": { "ja": "朝・昼・晩の時刻設定画面", "en": "Morning, noon, and evening schedule screen" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/okusuri-jikan/screenshots/02-time-edit.png",
+      "alt": { "ja": "大きな＋／−ボタンでの時刻調整", "en": "Large +/- buttons for easy time adjustment" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/okusuri-jikan/screenshots/03-alarm.png",
+      "alt": { "ja": "全画面お薬アラーム通知画面", "en": "Full-screen medication reminder alert" },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "お薬の時間",
+      "subtitle": "朝・昼・晩のシンプルな服薬お知らせアラーム（開発先行版）",
+      "shortDescription": "難しい登録いらず。朝・昼・晩の3つの時刻を大きなボタンで設定するだけで、全画面アラームと再通知でお薬の時間をやさしく知らせます。",
+      "description": [
+        "お薬の時間は、薬名入力や複雑なカレンダー操作を省き、高齢者でも迷わず使える「朝・昼・晩のシンプル通知」に特化した服薬アラームアプリです。",
+        "初期設定（朝 8:00 / 昼 12:30 / 晩 19:00）を大きな＋／−ボタン（5分刻み）で調整するだけ。鳴動時は見やすい全画面画面に「止める」「時間設定変更」の2ボタンのみを表示し、5分無操作なら10分後に再通知（最大2回）します。",
+        "※現在は先行検証版（開発中）です。端末ごとの省電力設定やロック画面挙動を順次検証・改善しています。"
+      ],
+      "features": [
+        "朝・昼・晩の3枠に特化した迷わない画面（鳴らす／お休みのワンタップ切替）",
+        "大きな＋／−ボタンで5分刻みの時刻調整＆アラームお試し再生ボタン",
+        "全画面アラーム表示＋フェードインするやさしいチャイム音と振動",
+        "5分無操作で自動停止→10分後に再通知（最大2回）＆端末再起動後の自動再予約",
+        "完全オフライン・アカウント不要・広告ゼロ"
+      ],
+      "changelog": [
+        {
+          "version": "0.1.0-preview",
+          "date": "2026-12-01",
+          "changes": [
+            "先行検証版として Tenoa Apps に登録",
+            "朝・昼・晩の正確なアラーム予約、全画面通知、再通知・再起動復旧を実装"
+          ]
+        }
+      ],
+      "privacySummary": "お薬の時間は完全オフラインで動作し、時刻設定は端末内のみに保存されます。個人情報の収集や外部通信は一切行いません。",
+      "privacyDetails": [
+        "設定した時刻およびON/OFF状態は端末内ストレージのみに保存されます。",
+        "アカウント登録、インターネット通信、広告配信、トラッキングは一切ありません。"
+      ],
+      "permissions": [
+        "通知・正確なアラーム・全画面表示（設定した時刻に確実にお知らせするため）",
+        "端末起動完了の受信（再起動後に毎日のアラームを自動で再予約するため）"
+      ]
+    },
+    "en": {
+      "name": "Medicine Time (Okusuri Jikan)",
+      "subtitle": "Simple Morning / Noon / Evening Medication Alarm (Preview)",
+      "shortDescription": "Zero complex forms. Set morning, noon, and evening reminder times with large +/- buttons for a calm, full-screen alarm with automatic follow-up reminders.",
+      "description": [
+        "Medicine Time is a distraction-free medication reminder built for seniors who want simple Morning, Noon, and Evening alerts without managing complex medication databases.",
+        "Adjust the preset times (08:00 / 12:30 / 19:00) in 5-minute steps using extra-large buttons. When it's time, a gentle fade-in chime and clear full-screen display appear with just two buttons, plus automatic re-notification after 10 minutes if missed.",
+        "Note: Currently an early preview release while real-device lock-screen and battery optimization behaviors are being verified."
+      ],
+      "features": [
+        "Focused 3-slot schedule (Morning, Noon, Evening) with simple ON/OFF toggles",
+        "Large +/- controls in 5-minute steps plus an instant test-alarm button",
+        "Full-screen reminder with gentle 3-second chime fade-in and vibration",
+        "Auto-stops after 5 minutes and reminds again 10 minutes later (up to 2 retries)",
+        "100% offline, no account required, and zero ads"
+      ],
+      "changelog": [
+        {
+          "version": "0.1.0-preview",
+          "date": "2026-12-01",
+          "changes": [
+            "Added early preview listing on Tenoa Apps",
+            "Core 3-slot exact alarm scheduling, full-screen alert, retry reminders, and reboot restore"
+          ]
+        }
+      ],
+      "privacySummary": "Medicine Time runs 100% offline and stores your schedule solely on your device with no network access, ads, or analytics.",
+      "privacyDetails": [
+        "Reminder times and preferences are stored only in local device storage.",
+        "No accounts, no cloud sync, no ads, and no tracking."
+      ],
+      "permissions": [
+        "Notifications, Exact Alarms & Full-Screen Intent (to trigger timely medication alerts)",
+        "Receive Boot Completed (to restore daily alarms automatically after device restart)"
+      ]
+    }
+  }
+}

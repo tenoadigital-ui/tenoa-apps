@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 80 80" width="512" height="512" role="img" aria-label="GlideMouse icon">
+  <defs>
+    <linearGradient id="gm-bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" fill="url(#gm-bg)" />
+  <circle cx="54" cy="54" r="36" fill="#38BDF8" fill-opacity="0.12" />
+  <!-- Outer mouse body -->
+  <path d="M54,24 C40.5,24 33,33 33,45 L33,63 C33,76 42,84 54,84 C66,84 75,76 75,63 L75,45 C75,33 67.5,24 54,24 Z"
+        fill="#1E293B" stroke="#38BDF8" stroke-width="3.2" />
+  <!-- Button divider line -->
+  <path d="M54,25.5 L54,46" fill="none" stroke="#38BDF8" stroke-linecap="round" stroke-width="2.4" />
+  <!-- Trackball sphere -->
+  <circle cx="54" cy="62" r="12" fill="#38BDF8" />
+  <!-- Specular highlight -->
+  <circle cx="50" cy="58.2" r="3.2" fill="#E0F2FE" />
+  <!-- Glide arc indicator -->
+  <path d="M43,62 A11,11 0 0,1 54,51" fill="none" stroke="#34D399" stroke-linecap="round" stroke-width="2.2" />
+</svg>

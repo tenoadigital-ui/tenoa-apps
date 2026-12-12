@@ -1,0 +1,291 @@
+---
+import AppCard from '../../components/AppCard.astro';
+import { SITE_CONFIG } from '../../config/site';
+import {
+  getMessages,
+  interpolate,
+  localePath,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllApps } from '../../lib/apps';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const apps = await getAllApps();
+const featuredApps = apps.filter((app) => app.featured);
+---
+
+<BaseLayout
+  locale={locale}
+  title={SITE_CONFIG.brandName}
+  description={t.meta.siteDescription}
+  pageSubPath=""
+  activeNav="apps"
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-eyebrow">{t.hero.eyebrow}</div>
+        <h1>{t.hero.title}</h1>
+        <p class="hero-subtitle">{t.hero.subtitle}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">{t.hero.primaryCta}</a>
+          <a class="btn btn-secondary" href={localePath(locale, 'guide/')}>
+            {t.hero.secondaryCta}
+          </a>
+        </div>
+        <div class="hero-trust">
+          <span class="badge badge-brand">✓ {t.hero.trustOffline}</span>
+          <span class="badge badge-brand">✓ {t.hero.trustNoAds}</span>
+          <span class="badge badge-brand">✓ {t.hero.trustPrivacy}</span>
+        </div>
+      </div>
+
+      <div
+        class="device-banner"
+        data-device-banner
+        data-msg-android={t.deviceBanner.android}
+        data-msg-ios={t.deviceBanner.ios}
+        data-msg-desktop={t.deviceBanner.desktop}
+      >
+        <span data-device-banner-text>{t.deviceBanner.desktop}</span>
+        <a href={localePath(locale, 'guide/')}>{t.deviceBanner.learnMore} →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Filters -->
+  <section id="catalog" class="container store-controls" aria-label={t.store.allAppsTitle}>
+    <div class="search-box">
+      <svg
+        class="search-icon"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        type="search"
+        class="search-input"
+        placeholder={t.store.searchPlaceholder}
+        aria-label={t.store.searchAria}
+        data-search-input
+      />
+      <button type="button" class="search-clear hidden" data-search-clear>
+        {t.store.clearSearch}
+      </button>
+    </div>
+
+    <div class="chip-row" role="group" aria-label="Category filter">
+      <button type="button" class="chip-btn" data-category-filter="all" aria-pressed="true">
+        {t.store.categoryAll}
+      </button>
+      <button type="button" class="chip-btn" data-category-filter="senior-life" aria-pressed="false">
+        {t.store.categorySeniorLife}
+      </button>
+      <button type="button" class="chip-btn" data-category-filter="business" aria-pressed="false">
+        {t.store.categoryBusiness}
+      </button>
+      <button type="button" class="chip-btn" data-category-filter="tools" aria-pressed="false">
+        {t.store.categoryTools}
+      </button>
+    </div>
+
+    <div class="chip-row" role="group" aria-label="Platform filter">
+      <button type="button" class="chip-btn" data-platform-filter="all" aria-pressed="true">
+        {t.store.platformAll}
+      </button>
+      <button type="button" class="chip-btn" data-platform-filter="android" aria-pressed="false">
+        {t.store.platformAndroid}
+      </button>
+      <button type="button" class="chip-btn" data-platform-filter="play-beta" aria-pressed="false">
+        {t.store.platformPlayBeta}
+      </button>
+      <button type="button" class="chip-btn" data-platform-filter="ios-web" aria-pressed="false">
+        {t.store.platformIosWeb}
+      </button>
+    </div>
+  </section>
+
+  <!-- Featured Section -->
+  {featuredApps.length > 0 && (
+    <section class="section" data-featured-section>
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{t.store.featuredTitle}</h2>
+        </div>
+        <div class="app-grid">
+          {featuredApps.map((app) => <AppCard app={app} locale={locale} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- All Apps Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">{t.store.allAppsTitle}</h2>
+        <span
+          class="section-meta"
+          data-result-count
+          data-template={t.store.resultCount}
+        >
+          {interpolate(t.store.resultCount, { count: apps.length })}
+        </span>
+      </div>
+
+      <div class="app-grid" data-all-apps-grid>
+        {apps.map((app) => <AppCard app={app} locale={locale} />)}
+      </div>
+
+      <div class="empty-state hidden" data-empty-state>
+        <h3 style="margin: 0 0 8px;">{t.store.emptyStateTitle}</h3>
+        <p style="margin: 0 0 18px; color: var(--text-secondary);">{t.store.emptyStateDesc}</p>
+        <button type="button" class="btn btn-primary" data-reset-filters>
+          {t.store.resetFilters}
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    // 1. Smart OS detection banner
+    const banner = document.querySelector('[data-device-banner]');
+    const bannerText = document.querySelector('[data-device-banner-text]');
+    if (banner && bannerText) {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      if (isAndroid) {
+        bannerText.textContent = banner.getAttribute('data-msg-android') || '';
+      } else if (isIOS) {
+        bannerText.textContent = banner.getAttribute('data-msg-ios') || '';
+      } else {
+        bannerText.textContent = banner.getAttribute('data-msg-desktop') || '';
+      }
+    }
+
+    // 2. Client-side search + category + platform filtering
+    const searchInput = document.querySelector('[data-search-input]');
+    const clearBtn = document.querySelector('[data-search-clear]');
+    const catButtons = Array.from(document.querySelectorAll('[data-category-filter]'));
+    const platButtons = Array.from(document.querySelectorAll('[data-platform-filter]'));
+    const grid = document.querySelector('[data-all-apps-grid]');
+    const cards = grid ? Array.from(grid.querySelectorAll('[data-app-card]')) : [];
+    const featuredSection = document.querySelector('[data-featured-section]');
+    const countEl = document.querySelector('[data-result-count]');
+    const emptyState = document.querySelector('[data-empty-state]');
+    const resetBtn = document.querySelector('[data-reset-filters]');
+
+    let activeCategory = 'all';
+    let activePlatform = 'all';
+    let query = '';
+
+    function applyFilters() {
+      const normalized = query.trim().toLowerCase();
+      let visibleCount = 0;
+
+      for (const card of cards) {
+        const cat = card.getAttribute('data-category');
+        const hasAndroid = card.getAttribute('data-android') === 'true';
+        const hasPlayBeta = card.getAttribute('data-play-beta') === 'true';
+        const hasIosWeb = card.getAttribute('data-ios-web') === 'true';
+        const haystack = card.getAttribute('data-search') || '';
+
+        const matchCategory = activeCategory === 'all' || cat === activeCategory;
+        const matchPlatform =
+          activePlatform === 'all' ||
+          (activePlatform === 'android' && hasAndroid) ||
+          (activePlatform === 'play-beta' && hasPlayBeta) ||
+          (activePlatform === 'ios-web' && hasIosWeb);
+        const matchSearch = !normalized || haystack.includes(normalized);
+
+        const visible = matchCategory && matchPlatform && matchSearch;
+        card.classList.toggle('hidden', !visible);
+        if (visible) visibleCount += 1;
+      }
+
+      const isFiltering = activeCategory !== 'all' || activePlatform !== 'all' || Boolean(normalized);
+      if (featuredSection) {
+        featuredSection.classList.toggle('hidden', isFiltering);
+      }
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !normalized);
+      }
+      if (countEl) {
+        const tmpl = countEl.getAttribute('data-template') || '{count}';
+        countEl.textContent = tmpl.replace('{count}', String(visibleCount));
+      }
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        query = e.target.value || '';
+        applyFilters();
+      });
+    }
+
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', () => {
+        query = '';
+        searchInput.value = '';
+        searchInput.focus();
+        applyFilters();
+      });
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-category-filter') || 'all';
+        catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        applyFilters();
+      });
+    });
+
+    platButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePlatform = btn.getAttribute('data-platform-filter') || 'all';
+        platButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        applyFilters();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        activeCategory = 'all';
+        activePlatform = 'all';
+        query = '';
+        if (searchInput) searchInput.value = '';
+        catButtons.forEach((b) =>
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-category-filter') === 'all')),
+        );
+        platButtons.forEach((b) =>
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-platform-filter') === 'all')),
+        );
+        applyFilters();
+      });
+    }
+  })();
+</script>

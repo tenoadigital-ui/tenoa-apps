@@ -1,0 +1,22 @@
+{
+  "name": "Tenoa Apps",
+  "short_name": "Tenoa Apps",
+  "description": "Simple, offline-first, ad-free apps for Android, iPhone, and Web.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#0b7a5c",
+  "icons": [
+    {
+      "src": "./og-default.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

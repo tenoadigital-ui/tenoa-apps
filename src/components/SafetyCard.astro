@@ -1,0 +1,48 @@
+---
+import { getMessages, type Locale } from '../i18n';
+import type { AppData } from '../lib/apps';
+
+interface Props {
+  safety: AppData['safety'];
+  locale: Locale;
+}
+
+const { safety, locale } = Astro.props;
+const t = getMessages(locale);
+
+const items = [
+  safety.offlineOnly && {
+    title: t.badges.offlineOnly,
+    desc: t.detail.safetyOfflineDesc,
+  },
+  safety.noAds && {
+    title: t.badges.noAds,
+    desc: t.detail.safetyNoAdsDesc,
+  },
+  safety.noDataCollection && {
+    title: t.badges.noDataCollection,
+    desc: t.detail.safetyNoDataDesc,
+  },
+  safety.minPermissions && {
+    title: t.badges.minPermissions,
+    desc: t.detail.safetyPermissionsDesc,
+  },
+].filter(Boolean) as { title: string; desc: string }[];
+---
+
+<section class="card" aria-labelledby="safety-heading">
+  <h2 id="safety-heading">{t.detail.safetyTitle}</h2>
+  <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--text-secondary);">
+    {t.detail.safetySubtitle}
+  </p>
+  <div class="safety-grid">
+    {
+      items.map((item) => (
+        <div class="safety-item">
+          <div class="safety-item-title">✓ {item.title}</div>
+          <p class="safety-item-desc">{item.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

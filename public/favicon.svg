@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="tenoa-g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#0B5F58" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#tenoa-g)" />
+  <path d="M32 38 H96 M64 38 V94" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+  <circle cx="90" cy="86" r="12" fill="#A7F3D0" />
+</svg>

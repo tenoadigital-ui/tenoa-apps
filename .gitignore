@@ -1,0 +1,21 @@
+# Build & Dependencies
+node_modules/
+dist/
+.astro/
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Secrets & local rules (never commit)
+.env
+.env.*
+*.jks
+*.keystore
+key.properties
+制限ルール.txt
+
+# IDE
+.idea/
+.vscode/

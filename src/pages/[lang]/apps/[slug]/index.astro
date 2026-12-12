@@ -1,0 +1,328 @@
+---
+import AppCard from '../../../../components/AppCard.astro';
+import DownloadPanel from '../../../../components/DownloadPanel.astro';
+import SafetyCard from '../../../../components/SafetyCard.astro';
+import { SITE_CONFIG } from '../../../../config/site';
+import {
+  formatAppLanguage,
+  formatDate,
+  getMessages,
+  interpolate,
+  localePath,
+  pickLocalized,
+  SUPPORTED_LOCALES,
+  withBase,
+  type Locale,
+} from '../../../../i18n';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { getAllApps, getAppLocaleContent, type AppData } from '../../../../lib/apps';
+
+export async function getStaticPaths() {
+  const apps = await getAllApps();
+  return SUPPORTED_LOCALES.flatMap((lang) =>
+    apps.map((app) => ({
+      params: { lang, slug: app.slug },
+      props: { app, relatedApps: apps.filter((other) => other.slug !== app.slug).slice(0, 3) },
+    })),
+  );
+}
+
+interface Props {
+  app: AppData;
+  relatedApps: AppData[];
+}
+
+const locale = Astro.params.lang as Locale;
+const { app, relatedApps } = Astro.props;
+const t = getMessages(locale);
+const content = getAppLocaleContent(app, locale);
+
+const statusBadge =
+  app.status === 'release'
+    ? { label: t.badges.statusRelease, cls: 'badge-brand' }
+    : app.status === 'beta'
+      ? { label: t.badges.statusBeta, cls: 'badge-blue' }
+      : { label: t.badges.statusPreview, cls: 'badge-amber' };
+
+const categoryLabel =
+  app.category === 'senior-life'
+    ? t.store.categorySeniorLife
+    : app.category === 'business'
+      ? t.store.categoryBusiness
+      : t.store.categoryTools;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: content.name,
+  description: content.shortDescription,
+  applicationCategory: app.category === 'business' ? 'BusinessApplication' : 'UtilitiesApplication',
+  operatingSystem: app.platforms.ios.available ? 'Android, iOS, Web' : 'Android',
+  softwareVersion: app.version,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  author: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.developerName,
+  },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={content.name}
+  description={content.shortDescription}
+  pageSubPath={`apps/${app.slug}/`}
+  activeNav="apps"
+  ogImage={app.icon}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={localePath(locale)}>{t.detail.breadcrumbHome}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{content.name}</span>
+    </nav>
+
+    <!-- Google Play-style App Header -->
+    <section class="detail-hero">
+      <div class="detail-header">
+        <img
+          class="app-icon app-icon-lg"
+          src={withBase(app.icon)}
+          alt={content.name}
+          width="92"
+          height="92"
+        />
+        <div class="detail-title-wrap">
+          <div class="detail-title-row">
+            <h1>{content.name}</h1>
+            <span class:list={['badge', statusBadge.cls]}>{statusBadge.label}</span>
+            <span class="badge badge-neutral">{categoryLabel}</span>
+          </div>
+          <p class="detail-subtitle">{content.subtitle}</p>
+          <div class="detail-developer">
+            {interpolate(t.detail.byDeveloper, { developer: SITE_CONFIG.developerName })}
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span class="meta-label">{t.detail.version}</span>
+          <span class="meta-value">v{app.version}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{t.detail.updated}</span>
+          <span class="meta-value">{formatDate(app.updatedAt, locale)}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{t.detail.size}</span>
+          <span class="meta-value">{app.sizeLabel}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{t.detail.price}</span>
+          <span class="meta-value">{t.detail.priceFree}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Content -->
+    <div class="detail-layout">
+      <div>
+        {app.screenshots.length > 0 && (
+          <section class="card" aria-labelledby="preview-heading">
+            <h2 id="preview-heading">{t.detail.screenshotsTitle}</h2>
+            <div class="screenshot-rail">
+              {app.screenshots.map((shot) => {
+                const rawSrc =
+                  typeof shot.src === 'string'
+                    ? shot.src
+                    : (pickLocalized(shot.src, locale) ?? '');
+                const resolvedSrc = withBase(rawSrc);
+                const altText = pickLocalized(shot.alt, locale, content.name) ?? content.name;
+                return (
+                  <button
+                    type="button"
+                    class="screenshot-btn"
+                    data-lightbox-src={resolvedSrc}
+                    data-lightbox-alt={altText}
+                    aria-label={altText}
+                  >
+                    <img
+                      class="screenshot-img"
+                      src={resolvedSrc}
+                      alt={altText}
+                      loading="lazy"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+            <dialog class="lightbox" data-lightbox aria-label={t.detail.screenshotsTitle}>
+              <div class="lightbox-inner">
+                <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close">
+                  ✕
+                </button>
+                <img class="lightbox-img" data-lightbox-img src="" alt="" />
+                <p class="lightbox-caption" data-lightbox-caption></p>
+              </div>
+            </dialog>
+            <script is:inline>
+              (() => {
+                const dialog = document.querySelector('[data-lightbox]');
+                const imgEl = document.querySelector('[data-lightbox-img]');
+                const captionEl = document.querySelector('[data-lightbox-caption]');
+                const closeBtn = document.querySelector('[data-lightbox-close]');
+                if (!dialog || !imgEl || !captionEl) return;
+
+                document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+                  btn.addEventListener('click', () => {
+                    const src = btn.getAttribute('data-lightbox-src') || '';
+                    const alt = btn.getAttribute('data-lightbox-alt') || '';
+                    imgEl.setAttribute('src', src);
+                    imgEl.setAttribute('alt', alt);
+                    captionEl.textContent = alt;
+                    if (typeof dialog.showModal === 'function') {
+                      dialog.showModal();
+                    }
+                  });
+                });
+
+                if (closeBtn) {
+                  closeBtn.addEventListener('click', () => dialog.close());
+                }
+                dialog.addEventListener('click', (e) => {
+                  if (e.target === dialog) dialog.close();
+                });
+              })();
+            </script>
+          </section>
+        )}
+
+        <section class="card" aria-labelledby="about-heading">
+          <h2 id="about-heading">{t.detail.aboutTitle}</h2>
+          {content.description.map((paragraph) => (
+            <p style="margin: 0 0 12px; color: var(--text-secondary);">{paragraph}</p>
+          ))}
+
+          <h3>{t.detail.featuresTitle}</h3>
+          <ul class="feature-list">
+            {content.features.map((feature) => (
+              <li>
+                <span class="feature-check" aria-hidden="true">✓</span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <SafetyCard safety={app.safety} locale={locale} />
+
+        {content.changelog.length > 0 && (
+          <section class="card" aria-labelledby="changelog-heading">
+            <h2 id="changelog-heading">{t.detail.changelogTitle}</h2>
+            {content.changelog.map((item) => (
+              <div class="changelog-item">
+                <div class="changelog-head">
+                  <strong>v{item.version}</strong>
+                  <span style="font-size: 0.84rem; color: var(--text-muted);">
+                    {formatDate(item.date, locale)}
+                  </span>
+                </div>
+                <ul class="feature-list">
+                  {item.changes.map((line) => (
+                    <li>
+                      <span class="feature-check" aria-hidden="true">•</span>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <section class="card" aria-labelledby="tech-heading">
+          <h2 id="tech-heading">{t.detail.permissionsTitle}</h2>
+          <p style="margin: 0 0 10px; font-size: 0.9rem; color: var(--text-secondary);">
+            <strong>{t.detail.packageIdLabel}:</strong>{' '}
+            <code>{app.packageId}</code>
+          </p>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--text-secondary);">
+            <strong>{t.detail.appLanguages}:</strong>{' '}
+            {app.supportedAppLanguages.map((code) => formatAppLanguage(code, locale)).join(' / ')}
+          </p>
+
+          {content.permissions.length > 0 ? (
+            <ul class="feature-list">
+              {content.permissions.map((perm) => (
+                <li>
+                  <span class="feature-check" aria-hidden="true">•</span>
+                  <span>{perm}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p style="margin: 0; font-size: 0.9rem; color: var(--brand); font-weight: 700;">
+              ✓ {t.privacy.noPermissions}
+            </p>
+          )}
+        </section>
+
+        {content.faq.length > 0 && (
+          <section class="card" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">{t.detail.faqTitle}</h2>
+            {content.faq.map((item) => (
+              <details class="faq-item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </section>
+        )}
+      </div>
+
+      <!-- Right Sidebar: OS-aware Download Panel + Policy Links -->
+      <aside>
+        <DownloadPanel app={app} locale={locale} />
+
+        <div class="card">
+          <div style="display: grid; gap: 10px;">
+            <a
+              class="btn btn-secondary btn-block"
+              href={localePath(locale, `apps/${app.slug}/privacy/`)}
+            >
+              {t.detail.privacyPolicyButton}
+            </a>
+            {SITE_CONFIG.contactUrl && (
+              <a
+                class="btn btn-outline btn-block"
+                href={SITE_CONFIG.contactUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.detail.feedbackButton}
+              </a>
+            )}
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Apps -->
+    {relatedApps.length > 0 && (
+      <section class="section" style="margin-top: 16px;">
+        <div class="section-header">
+          <h2 class="section-title">{t.detail.relatedTitle}</h2>
+        </div>
+        <div class="app-grid">
+          {relatedApps.map((other) => <AppCard app={other} locale={locale} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

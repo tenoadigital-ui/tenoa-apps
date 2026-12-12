@@ -1,0 +1,148 @@
+{
+  "slug": "easy-wifi-check",
+  "order": 30,
+  "featured": true,
+  "category": "senior-life",
+  "status": "beta",
+  "icon": "assets/apps/easy-wifi-check/icon.png",
+  "accentColor": "#0b4f9c",
+  "packageId": "jp.tenoa.easywificheck",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-01",
+  "sizeLabel": "~7 MB",
+  "supportedAppLanguages": ["en", "ja", "es", "fr", "de"],
+  "safety": {
+    "offlineOnly": false,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 10+",
+      "playStoreUrl": "",
+      "playBetaUrl": "",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": false,
+      "status": "coming-soon"
+    }
+  },
+  "screenshots": [
+    {
+      "src": {
+        "ja": "assets/apps/easy-wifi-check/screenshots/01-home-ja.png",
+        "en": "assets/apps/easy-wifi-check/screenshots/01-home-en.png"
+      },
+      "alt": { "ja": "ホーム画面（大きなチェックボタン）", "en": "Home screen with one-tap check button" },
+      "device": "phone"
+    },
+    {
+      "src": {
+        "ja": "assets/apps/easy-wifi-check/screenshots/02-checking-ja.png",
+        "en": "assets/apps/easy-wifi-check/screenshots/02-checking-en.png"
+      },
+      "alt": { "ja": "4段階リアルタイム診断中画面", "en": "4-stage live diagnostic progress screen" },
+      "device": "phone"
+    },
+    {
+      "src": {
+        "ja": "assets/apps/easy-wifi-check/screenshots/03-healthy-ja.png",
+        "en": "assets/apps/easy-wifi-check/screenshots/03-healthy-en.png"
+      },
+      "alt": { "ja": "診断結果（正常）画面", "en": "Healthy Wi-Fi result screen" },
+      "device": "phone"
+    },
+    {
+      "src": {
+        "ja": "assets/apps/easy-wifi-check/screenshots/04-guide-ja.png",
+        "en": "assets/apps/easy-wifi-check/screenshots/04-guide-en.png"
+      },
+      "alt": { "ja": "1画面1行動のルーター復旧ガイド", "en": "Step-by-step router recovery guide" },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "ネット元気チェック",
+      "subtitle": "大きな文字・図解・音声案内の Wi-Fi 復旧ガイド（5言語対応）",
+      "shortDescription": "「ネットがつながらない」を1タップで自動診断。位置情報権限不要・6パターンの切り分けと、1画面1行動のやさしい音声付き復旧ガイドで迷わず直せます。",
+      "description": [
+        "ネット元気チェック（Easy Wi-Fi Check）は、シニア世代や機械が苦手な方でも迷わず使える Wi-Fi 診断＆復旧ガイドアプリです。",
+        "大きなチェックボタンを押すだけで「飛行機マーク → Wi-Fi接続 → 電波の強さ → ネット応答」を自動確認し、6つの原因パターンを色と記号、ゆっくりとした音声案内でわかりやすく伝えます。",
+        "復旧手順は1画面1行動の一本道ガイド。ルーターのリセット穴を誤って押さないための赤枠警告や、家族へ状況を共有できる「あんしん画面」も備えています。"
+      ],
+      "features": [
+        "位置情報権限不要の6パターン自動診断（機内モード・Wi-Fi状態・電波強度・外部疎通・DNS・ゲートウェイ）",
+        "4段階のリアルタイム診断進捗と、色・記号・ゆっくり音声読み上げ（0.85倍速）での結果表示",
+        "1画面1行動のやさしい復旧ガイド（電波さがし画面・待機タイマー・リセット穴の誤押下警告）",
+        "直近5件の診断履歴と、操作ミスではないことを伝える「あんしん画面」＆家族への定型文共有",
+        "5言語UI（英語・日本語・スペイン語・フランス語・ドイツ語）とアプリ内言語切替に対応",
+        "最小権限（INTERNET / ACCESS_NETWORK_STATE のみ）・SSIDやIP等の個人情報は一切収集・出力なし"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載",
+            "6パターン診断エンジン・5言語音声案内・家族共有あんしん画面を搭載"
+          ]
+        }
+      ],
+      "privacySummary": "ネット元気チェックは位置情報権限を使わず、SSID・パスワード・IPアドレス・MACアドレスなどの機密情報を収集・保存・送信しません。",
+      "privacyDetails": [
+        "インターネット疎通確認は公開DNSエンドポイントへのTCP接続確認後に即切断し、ユーザーデータは一切送信しません。",
+        "Wi-Fi名（SSID）、パスワード、IPアドレス、MACアドレスを保存・ログ出力・共有文に含めることはありません。",
+        "広告やアクセス解析SDKは一切含まれていません。"
+      ],
+      "permissions": [
+        "INTERNET（Wi-Fi経路での外部ネット疎通・DNS確認のため）",
+        "ACCESS_NETWORK_STATE（Wi-Fi接続状態および電波強度の確認のため）"
+      ]
+    },
+    "en": {
+      "name": "Easy Wi-Fi Check",
+      "subtitle": "Senior-Friendly Wi-Fi Diagnosis & Voice Recovery Guide",
+      "shortDescription": "One-tap Wi-Fi troubleshooting with large text, clear illustrations, and calm voice guidance. No location permission required, 5 languages built-in.",
+      "description": [
+        "Easy Wi-Fi Check helps seniors and non-technical users figure out why Wi-Fi isn't working—and guides them through fixing it step by step.",
+        "One tap runs a 4-stage live check (Airplane Mode, Wi-Fi Connection, Signal Strength, and Internet Response) to pinpoint 6 common causes, then announces the result in clear colors, large symbols, and gentle voice guidance.",
+        "Each recovery screen focuses on one clear action at a time, including a live signal finder, countdown timers, a red warning against pressing the router's factory reset pinhole, and a one-tap reassurance message to share with family."
+      ],
+      "features": [
+        "6-pattern automatic Wi-Fi diagnosis without requiring Location permission",
+        "Live 4-stage check progress with color-coded results and slow, clear voice readout (0.85x)",
+        "One-action-per-screen recovery guide with signal finder, timers, and reset-pinhole warning",
+        "Recent 5-check history and a family share helper when outside assistance is needed",
+        "5 languages built in (English, Japanese, Spanish, French, German) with in-app switcher",
+        "Minimal permissions only; never collects or shares SSID, passwords, IP, or MAC addresses"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Initial listing on Tenoa Apps",
+            "Includes 6-pattern diagnostic engine, 5-language voice guide, and privacy-hardened network check"
+          ]
+        }
+      ],
+      "privacySummary": "Easy Wi-Fi Check requires no Location permission and never collects, stores, or transmits your SSID, password, IP address, or personal data.",
+      "privacyDetails": [
+        "Connectivity tests open and immediately close a TCP socket strictly to check reachability without sending user data.",
+        "Sensitive identifiers (SSID, passwords, IP/MAC addresses) are never logged, saved, or included in shared messages.",
+        "Zero advertisements and zero analytics SDKs."
+      ],
+      "permissions": [
+        "INTERNET (to verify Wi-Fi internet reachability and DNS resolution)",
+        "ACCESS_NETWORK_STATE (to inspect Wi-Fi connection status and signal strength)"
+      ]
+    }
+  }
+}

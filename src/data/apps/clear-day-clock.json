@@ -1,0 +1,130 @@
+{
+  "slug": "clear-day-clock",
+  "order": 20,
+  "featured": true,
+  "category": "senior-life",
+  "status": "beta",
+  "icon": "assets/apps/clear-day-clock/icon.png",
+  "accentColor": "#1d4ed8",
+  "packageId": "jp.tenoa.cleardayclock",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-01",
+  "sizeLabel": "~6 MB",
+  "supportedAppLanguages": ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es", "fr", "de", "pt", "it"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 8.0+",
+      "playStoreUrl": "",
+      "playBetaUrl": "",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": false,
+      "status": "coming-soon"
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/clear-day-clock/screenshots/01-portrait-dark.png",
+      "alt": { "ja": "くっきり黒テーマ（縦画面）", "en": "Deep Black theme (portrait)" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/clear-day-clock/screenshots/02-landscape-dark.png",
+      "alt": { "ja": "置き時計表示（横画面）", "en": "Desk clock view (landscape)" },
+      "device": "tablet"
+    },
+    {
+      "src": "assets/apps/clear-day-clock/screenshots/03-portrait-cream.png",
+      "alt": { "ja": "やさしいクリームテーマ", "en": "Soft Cream theme" },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/clear-day-clock/screenshots/04-settings.png",
+      "alt": { "ja": "予定・テーマ・夜間減光設定", "en": "Schedule, theme, and night dimming settings" },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "くっきり時計",
+      "subtitle": "大きな文字の置き時計＋今日の予定ボード（10言語対応）",
+      "shortDescription": "高齢者にもひと目でわかる特大・高コントラストの置き時計と「今日の予定」ボード。完全オフライン・権限ゼロ・夜間自動減光・焼き付き防止対応。",
+      "description": [
+        "くっきり時計（Clear Day Clock）は、シニア世代やご家族の毎日に寄り添う、見やすさ最優先のデジタル置き時計＆予定ボードアプリです。",
+        "大きな時刻・日付・曜日（土曜は青・日曜は赤）・時間帯バッジ（朝・昼・夕方・夜）をくっきり表示。予定がない日はボードを自動非表示にし、時計と日付をさらに大きく中央に表示します。",
+        "誤操作を防ぐ3秒長押し設定ボタン、夜間自動減光モード、画面の焼き付き防止シフト、世界10言語UI・全ロケール対応を備え、権限ゼロ・完全オフラインで安心して常時表示できます。"
+      ],
+      "features": [
+        "特大・高コントラスト時計表示（日付・曜日・時間帯バッジ・12/24時間・秒ON/OFF）",
+        "「今日の予定」ボード（曜日繰り返し予定＆日付指定の単発予定に対応）",
+        "3種類の見やすいテーマ（くっきり黒／くっきり白／やさしいクリーム）＋夜間自動減光",
+        "誤操作防止の3秒長押し設定ボタン・画面常時点灯・1分ごとの焼き付き防止シフト",
+        "世界10言語UI（日本語・英語・中国語簡/繁・韓国語・スペイン語・フランス語・ドイツ語・ポルトガル語・イタリア語）＆RTL対応",
+        "完全オフライン・権限ゼロ・広告ゼロ"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載",
+            "10言語UI・夜間減光・今日の予定ボード・焼き付き防止を搭載"
+          ]
+        }
+      ],
+      "privacySummary": "くっきり時計は一切の端末権限を要求せず、通信・広告・解析を行わない完全オフラインアプリです。",
+      "privacyDetails": [
+        "インターネット通信権限を含め、特別な端末権限は一切使用しません。",
+        "登録した予定や時計設定はお使いの端末内のみに保存され、外部へ送信されることはありません。",
+        "広告やアクセス解析ツールは一切組み込まれていません。"
+      ],
+      "permissions": []
+    },
+    "en": {
+      "name": "Clear Day Clock",
+      "subtitle": "Large-Print Desk Clock & Today's Schedule (10 Languages)",
+      "shortDescription": "Ultra-clear, high-contrast desk clock and daily schedule board designed for seniors and families. 100% offline, zero permissions, auto night dimming, and burn-in protection.",
+      "description": [
+        "Clear Day Clock turns any Android phone or tablet into an easy-to-read desk clock with a gentle 'Today's Schedule' board.",
+        "Displays large time, date, color-coded day of week, and time-of-day badge (Morning, Afternoon, Evening, Night). When no events are scheduled for today, the board hides automatically so the clock expands even larger.",
+        "Includes a 3-second long-press settings button to prevent accidental taps, automatic night dimming, subtle burn-in shift protection, and worldwide localization across 10 languages with zero permissions."
+      ],
+      "features": [
+        "Extra-large, high-contrast clock with date, day of week, time-of-day badge, and 12/24-hour mode",
+        "Today's Schedule board supporting recurring weekly routines and one-time date events",
+        "3 high-visibility themes (Deep Black, Pure White, Soft Cream) plus scheduled night dimming",
+        "3-second long-press settings lock, keep-screen-on mode, and gentle anti-burn-in shifting",
+        "10 built-in UI languages with natural worldwide locale formatting and RTL support",
+        "Zero permissions, zero ads, and 100% offline operation"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0-beta",
+          "date": "2026-12-01",
+          "changes": [
+            "Initial listing on Tenoa Apps",
+            "Includes 10-language UI, Today's Schedule board, night dimming, and burn-in protection"
+          ]
+        }
+      ],
+      "privacySummary": "Clear Day Clock requests zero device permissions and operates 100% offline with no ads, analytics, or network access.",
+      "privacyDetails": [
+        "Requires no special Android permissions—not even internet access.",
+        "All schedules and display preferences stay solely on your device.",
+        "Contains zero advertising, tracking, or third-party analytics SDKs."
+      ],
+      "permissions": []
+    }
+  }
+}
