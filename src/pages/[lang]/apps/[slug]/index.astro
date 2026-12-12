@@ -2,7 +2,7 @@
 import AppCard from '../../../../components/AppCard.astro';
 import DownloadPanel from '../../../../components/DownloadPanel.astro';
 import SafetyCard from '../../../../components/SafetyCard.astro';
-import { SITE_CONFIG } from '../../../../config/site';
+import { buildContactUrl, SITE_CONFIG } from '../../../../config/site';
 import {
   formatAppLanguage,
   formatDate,
@@ -301,7 +301,7 @@ const jsonLd = {
             {SITE_CONFIG.contactUrl && (
               <a
                 class="btn btn-outline btn-block"
-                href={SITE_CONFIG.contactUrl}
+                href={buildContactUrl(content.name)}
                 target="_blank"
                 rel="noopener noreferrer"
               >

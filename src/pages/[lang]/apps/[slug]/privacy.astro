@@ -1,5 +1,5 @@
 ---
-import { SITE_CONFIG } from '../../../../config/site';
+import { buildContactUrl, SITE_CONFIG } from '../../../../config/site';
 import {
   formatDate,
   getMessages,
@@ -98,7 +98,7 @@ const pageTitle = interpolate(t.privacy.pageTitle, { appName: content.name });
         <p style="margin: 0 0 20px;">
           <a
             class="btn btn-outline"
-            href={SITE_CONFIG.contactUrl}
+            href={buildContactUrl(content.name)}
             target="_blank"
             rel="noopener noreferrer"
           >
