@@ -27,15 +27,9 @@ const year = new Date().getFullYear();
       <div class="footer-links" aria-label={t.footer.linksTitle}>
         <a href={localePath(locale)}>{t.footer.appsCatalog}</a>
         <a href={localePath(locale, 'guide/')}>{t.footer.installGuide}</a>
-        <a href={withBase('api/apps.json')}>{t.footer.catalogApi}</a>
         {SITE_CONFIG.contactUrl && (
           <a href={SITE_CONFIG.contactUrl} target="_blank" rel="noopener noreferrer">
             {t.footer.contact}
-          </a>
-        )}
-        {SITE_CONFIG.githubUrl && (
-          <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">
-            GitHub
           </a>
         )}
       </div>
