@@ -806,14 +806,49 @@ main {
 .detail-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  grid-template-rows: auto 1fr;
   gap: 20px;
   margin-top: 20px;
   align-items: start;
 }
 
+.detail-main {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+.detail-download {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.detail-links {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+
 @media (max-width: 860px) {
   .detail-layout {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .detail-download {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .detail-main {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .detail-links {
+    grid-column: 1;
+    grid-row: 3;
   }
 }
 

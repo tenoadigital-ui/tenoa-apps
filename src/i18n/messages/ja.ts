@@ -145,10 +145,13 @@ export const ja: Messages = {
     pageTitle: 'インストール方法ガイド',
     heading: 'Tenoa Apps のインストール方法',
     subtitle:
-      'Android（Google Play ベータ版・APK直接ダウンロード）および iPhone / iPad（Webアプリ・TestFlight）での手順を分かりやすくまとめました。',
+      'Android（Google Play ベータ版）および iPhone / iPad（Webアプリ）での手順を分かりやすくまとめました。',
+    subtitleWithApk:
+      'Android（Google Play ベータ版・APK直接ダウンロード）および iPhone / iPad（Webアプリ）での手順を分かりやすくまとめました。',
     tocPlayBeta: '1. Android：Google Play ベータ版（おすすめ）',
     tocApk: '2. Android：APK 直接ダウンロード',
-    tocIos: '3. iPhone / iPad：Webアプリ（PWA）・TestFlight',
+    tocIos: '{num}. iPhone / iPad：Webアプリ（PWA）',
+    tocIosWithTestFlight: '{num}. iPhone / iPad：Webアプリ（PWA）・TestFlight',
     playBetaTitle: '1. Android — Google Play ベータ版に参加する（おすすめ）',
     playBetaIntro:
       'Google Play ストア経由でインストールできるため、自動アップデートに対応しており、初めての方でも最も安心です。',
@@ -170,12 +173,15 @@ export const ja: Messages = {
     apkWarningTitle: 'Google Play ベータ版と APK 直接版の切り替えについて',
     apkWarningBody:
       'Google Play 側の署名方式（Play App Signing）との違いにより、直接ダウンロード版と Google Play ベータ版を切り替える際は、一度アンインストールしてから入れ直す必要がある場合があります。',
-    iosTitle: '3. iPhone / iPad — Webアプリ（PWA）と TestFlight',
+    iosTitle: '{num}. iPhone / iPad — Webアプリ（PWA）をホーム画面に追加する',
+    iosTitleWithTestFlight: '{num}. iPhone / iPad — Webアプリ（PWA）と TestFlight',
     iosIntro:
+      'iPhone・iPad 対応アプリは Safari からインストール不要ですぐ使えます。ホーム画面に追加しておくと、通常のアプリのように全画面で起動できます。',
+    iosIntroWithTestFlight:
       'iPhone・iPad では Apple の仕様上、Webサイトから直接アプリファイルを入れることはできません。代わりに以下の公式・安全な方法で提供します。',
-    iosPwaTitle: '方法 A：Webアプリ（PWA）をホーム画面に追加する（Safari）',
+    iosPwaTitle: 'Safari でホーム画面に追加する手順',
     iosPwaSteps: [
-      'iPhone / iPad の Safari で、各アプリの Webアプリ用リンクを開きます。',
+      'iPhone / iPad の Safari で、各アプリの「Webアプリを開く」ボタンを押します。',
       '画面下の共有ボタン（四角に上向き矢印のマーク）をタップします。',
       'メニューから「ホーム画面に追加」を選び、右上の「追加」をタップします。',
       'ホーム画面にアイコンが並び、通常のアプリのように全画面で起動できるようになります。',

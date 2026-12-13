@@ -143,10 +143,13 @@ export const en = {
     pageTitle: 'Install Guide',
     heading: 'How to Install Tenoa Apps',
     subtitle:
-      'Simple, step-by-step instructions for Android (Google Play Beta & Direct APK) and iPhone / iPad (Web App / TestFlight).',
+      'Simple, step-by-step instructions for Android (Google Play Beta) and iPhone / iPad (Web App / PWA).',
+    subtitleWithApk:
+      'Simple, step-by-step instructions for Android (Google Play Beta & Direct APK) and iPhone / iPad (Web App / PWA).',
     tocPlayBeta: '1. Android: Google Play Beta',
     tocApk: '2. Android: Direct APK Download',
-    tocIos: '3. iPhone / iPad: Web App (PWA) & TestFlight',
+    tocIos: '{num}. iPhone / iPad: Web App (PWA)',
+    tocIosWithTestFlight: '{num}. iPhone / iPad: Web App (PWA) & TestFlight',
     playBetaTitle: '1. Android — Joining Google Play Beta (Recommended)',
     playBetaIntro:
       'Google Play Beta delivers apps through the official Play Store with automatic updates and Play Protect verification.',
@@ -168,12 +171,15 @@ export const en = {
     apkWarningTitle: 'Note about switching between Google Play Beta and Direct APK',
     apkWarningBody:
       'Because Google Play may re-sign apps with Play App Signing, switching between a Direct APK and Google Play Beta can occasionally require uninstalling one version before installing the other.',
-    iosTitle: '3. iPhone / iPad — Web Apps (PWA) & TestFlight',
+    iosTitle: '{num}. iPhone / iPad — Add Web App (PWA) to Home Screen',
+    iosTitleWithTestFlight: '{num}. iPhone / iPad — Web Apps (PWA) & TestFlight',
     iosIntro:
+      'Web-compatible Tenoa Apps run directly in Safari with no App Store download required. Add them to your Home Screen to launch full-screen like a native app.',
+    iosIntroWithTestFlight:
       'Apple does not allow direct file downloads (like Android APKs) from websites. On iPhone and iPad, Tenoa Apps supports two official, safe methods:',
-    iosPwaTitle: 'Option A: Add a Web App (PWA) to your Home Screen (Safari)',
+    iosPwaTitle: 'How to Add to Your Home Screen in Safari',
     iosPwaSteps: [
-      'Open the Web App link in Safari on your iPhone or iPad.',
+      'Open the "Open Web App" link in Safari on your iPhone or iPad.',
       'Tap the Share button (square with an upward arrow) at the bottom of Safari.',
       'Scroll down and tap "Add to Home Screen", then tap "Add".',
       'The app icon will appear on your Home Screen and launch full-screen like a native app.',
@@ -319,9 +325,11 @@ export type Messages = {
     pageTitle: string;
     heading: string;
     subtitle: string;
+    subtitleWithApk: string;
     tocPlayBeta: string;
     tocApk: string;
     tocIos: string;
+    tocIosWithTestFlight: string;
     playBetaTitle: string;
     playBetaIntro: string;
     playBetaSteps: readonly string[];
@@ -331,7 +339,9 @@ export type Messages = {
     apkWarningTitle: string;
     apkWarningBody: string;
     iosTitle: string;
+    iosTitleWithTestFlight: string;
     iosIntro: string;
+    iosIntroWithTestFlight: string;
     iosPwaTitle: string;
     iosPwaSteps: readonly string[];
     iosTestFlightTitle: string;

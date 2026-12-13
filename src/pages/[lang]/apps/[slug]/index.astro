@@ -130,9 +130,9 @@ const jsonLd = {
       </div>
     </section>
 
-    <!-- Main 2-Column Content -->
+    <!-- Main 2-Column Content (Download Panel moves to top on mobile) -->
     <div class="detail-layout">
-      <div>
+      <div class="detail-main">
         {app.screenshots.length > 0 && (
           <section class="card" aria-labelledby="preview-heading">
             <h2 id="preview-heading">{t.detail.screenshotsTitle}</h2>
@@ -286,10 +286,13 @@ const jsonLd = {
         )}
       </div>
 
-      <!-- Right Sidebar: OS-aware Download Panel + Policy Links -->
-      <aside>
+      <!-- OS-aware Download Panel (Right column top on PC, page top on Mobile) -->
+      <aside class="detail-download">
         <DownloadPanel app={app} locale={locale} />
+      </aside>
 
+      <!-- Policy & Contact Links (Right column below Download on PC, bottom on Mobile) -->
+      <aside class="detail-links">
         <div class="card">
           <div style="display: grid; gap: 10px;">
             <a

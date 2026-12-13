@@ -1,7 +1,8 @@
 ---
 import { SITE_CONFIG } from '../../../config/site';
-import { getMessages, localePath, SUPPORTED_LOCALES, type Locale } from '../../../i18n';
+import { getMessages, interpolate, localePath, SUPPORTED_LOCALES, type Locale } from '../../../i18n';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getAllApps } from '../../../lib/apps';
 
 export function getStaticPaths() {
   return SUPPORTED_LOCALES.map((lang) => ({
@@ -11,12 +12,27 @@ export function getStaticPaths() {
 
 const locale = Astro.params.lang as Locale;
 const t = getMessages(locale);
+
+const apps = await getAllApps();
+const hasDirectApk = apps.some((app) => Boolean(app.platforms.android.apkUrl?.trim()));
+const hasTestFlight = apps.some((app) => Boolean(app.platforms.ios.testFlightUrl?.trim()));
+const iosSectionNum = hasDirectApk ? 3 : 2;
+const guideSubtitle = hasDirectApk ? t.guide.subtitleWithApk : t.guide.subtitle;
+const tocIosLabel = interpolate(
+  hasTestFlight ? t.guide.tocIosWithTestFlight : t.guide.tocIos,
+  { num: iosSectionNum },
+);
+const iosHeading = interpolate(
+  hasTestFlight ? t.guide.iosTitleWithTestFlight : t.guide.iosTitle,
+  { num: iosSectionNum },
+);
+const iosIntro = hasTestFlight ? t.guide.iosIntroWithTestFlight : t.guide.iosIntro;
 ---
 
 <BaseLayout
   locale={locale}
   title={t.guide.pageTitle}
-  description={t.guide.subtitle}
+  description={guideSubtitle}
   pageSubPath="guide/"
   activeNav="guide"
 >
@@ -34,11 +50,11 @@ const t = getMessages(locale);
 
     <div class="hero-card" style="margin-bottom: 20px;">
       <h1 style="margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.1rem);">{t.guide.heading}</h1>
-      <p class="hero-subtitle" style="margin-bottom: 18px;">{t.guide.subtitle}</p>
+      <p class="hero-subtitle" style="margin-bottom: 18px;">{guideSubtitle}</p>
       <div class="chip-row">
         <a class="btn btn-secondary" href="#play-beta">{t.guide.tocPlayBeta}</a>
-        <a class="btn btn-secondary" href="#apk">{t.guide.tocApk}</a>
-        <a class="btn btn-secondary" href="#ios">{t.guide.tocIos}</a>
+        {hasDirectApk && <a class="btn btn-secondary" href="#apk">{t.guide.tocApk}</a>}
+        <a class="btn btn-secondary" href="#ios">{tocIosLabel}</a>
       </div>
     </div>
 
@@ -62,31 +78,37 @@ const t = getMessages(locale);
       </ol>
     </section>
 
-    <section id="apk" class="card">
-      <h2>{t.guide.apkTitle}</h2>
-      <p style="margin: 0; color: var(--text-secondary);">{t.guide.apkIntro}</p>
-      <ol class="step-list">
-        {t.guide.apkSteps.map((step) => <li><span>{step}</span></li>)}
-      </ol>
-      <div class="callout-warn">
-        <strong>{t.guide.apkWarningTitle}</strong>
-        <span>{t.guide.apkWarningBody}</span>
-      </div>
-    </section>
+    {hasDirectApk && (
+      <section id="apk" class="card">
+        <h2>{t.guide.apkTitle}</h2>
+        <p style="margin: 0; color: var(--text-secondary);">{t.guide.apkIntro}</p>
+        <ol class="step-list">
+          {t.guide.apkSteps.map((step) => <li><span>{step}</span></li>)}
+        </ol>
+        <div class="callout-warn">
+          <strong>{t.guide.apkWarningTitle}</strong>
+          <span>{t.guide.apkWarningBody}</span>
+        </div>
+      </section>
+    )}
 
     <section id="ios" class="card">
-      <h2>{t.guide.iosTitle}</h2>
-      <p style="margin: 0 0 16px; color: var(--text-secondary);">{t.guide.iosIntro}</p>
+      <h2>{iosHeading}</h2>
+      <p style="margin: 0 0 16px; color: var(--text-secondary);">{iosIntro}</p>
 
       <h3>{t.guide.iosPwaTitle}</h3>
-      <ol class="step-list" style="margin-bottom: 20px;">
+      <ol class="step-list" style={hasTestFlight ? 'margin-bottom: 20px;' : undefined}>
         {t.guide.iosPwaSteps.map((step) => <li><span>{step}</span></li>)}
       </ol>
 
-      <h3>{t.guide.iosTestFlightTitle}</h3>
-      <ol class="step-list">
-        {t.guide.iosTestFlightSteps.map((step) => <li><span>{step}</span></li>)}
-      </ol>
+      {hasTestFlight && (
+        <>
+          <h3>{t.guide.iosTestFlightTitle}</h3>
+          <ol class="step-list">
+            {t.guide.iosTestFlightSteps.map((step) => <li><span>{step}</span></li>)}
+          </ol>
+        </>
+      )}
     </section>
 
     <div style="margin-top: 20px;">
