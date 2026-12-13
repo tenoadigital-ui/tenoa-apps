@@ -1,11 +1,11 @@
 {
   "name": "Tenoa Apps",
   "short_name": "Tenoa Apps",
-  "description": "Simple, offline-first, ad-free apps for Android, iPhone, and Web.",
+  "description": "Simple, offline-first, ad-free apps for Android, iPhone, and Web — crafted in Japan.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6f8f7",
-  "theme_color": "#0b7a5c",
+  "background_color": "#f7f3eb",
+  "theme_color": "#1b5e4a",
   "icons": [
     {
       "src": "./og-default.png",

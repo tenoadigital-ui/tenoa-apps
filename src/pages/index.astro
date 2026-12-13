@@ -31,19 +31,21 @@ const defaultUrl = localePath(DEFAULT_LOCALE);
         min-height: 100dvh;
         display: grid;
         place-items: center;
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        background: #f5f7f6;
-        color: #14211c;
+        font-family: 'Hiragino Sans', 'Yu Gothic UI', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        background-color: #f7f3eb;
+        background-image: repeating-linear-gradient(90deg, rgba(170, 128, 72, 0.045) 0px, rgba(170, 128, 72, 0.045) 2px, transparent 2px, transparent 18px);
+        color: #231e18;
         padding: 24px;
       }
       .gateway {
         width: min(100%, 420px);
-        background: #ffffff;
-        border: 1px solid #dbe4e0;
+        background: #fffdf9;
+        border: 1px solid #c9b493;
+        border-top: 5px solid #cda670;
         border-radius: 20px;
         padding: 28px;
         text-align: center;
-        box-shadow: 0 8px 24px rgba(15, 30, 24, 0.08);
+        box-shadow: 0 8px 24px rgba(58, 42, 22, 0.08);
       }
       .logo {
         width: 56px;
@@ -53,11 +55,12 @@ const defaultUrl = localePath(DEFAULT_LOCALE);
       }
       h1 {
         margin: 0 0 8px;
-        font-size: 1.4rem;
+        font-family: 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+        font-size: 1.45rem;
       }
       p {
         margin: 0 0 20px;
-        color: #4a5d56;
+        color: #53493e;
         font-size: 0.92rem;
       }
       .links {
@@ -68,14 +71,14 @@ const defaultUrl = localePath(DEFAULT_LOCALE);
         display: block;
         padding: 12px 16px;
         border-radius: 999px;
-        background: #0b7a5c;
-        color: #ffffff;
+        background: #1b5e4a;
+        color: #fffdf9;
         font-weight: 700;
         text-decoration: none;
       }
       a:nth-child(even) {
-        background: #edf2f0;
-        color: #14211c;
+        background: #efe8da;
+        color: #231e18;
       }
     </style>
     <script is:inline define:vars={{ localeUrls, defaultUrl, supported: SUPPORTED_LOCALES }}>

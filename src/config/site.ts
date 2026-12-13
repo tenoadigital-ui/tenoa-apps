@@ -5,9 +5,9 @@ export const SITE_CONFIG = {
   githubUrl: 'https://github.com/tenoadigital-ui/tenoa-apps',
   /**
    * Google Form URL for inquiries & feedback
-   * Example: 'https://docs.google.com/forms/d/e/.../viewform' (or 'https://forms.gle/...')
    */
-  contactUrl: '',
+  contactUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLSeRRN5xhQATcDxAP4DGL-YvnCtS8K3NHx-MF7vdsa4WZW7Okg/viewform',
   /**
    * Optional Google Form pre-fill parameter for Question 1 ("App Name" short-answer field).
    * Example: 'entry.123456789' — when set, each app page automatically pre-fills its name!
@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   contactAppEntryId: '',
   /** Open Google Group URL for Google Play Beta / Closed Testing opt-in */
   playBetaCommunityUrl: 'https://groups.google.com/g/naibutester2001',
-  themeColor: '#0b7a5c',
+  themeColor: '#1b5e4a',
 } as const;
 
 export function buildContactUrl(appName?: string): string {
