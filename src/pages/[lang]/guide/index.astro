@@ -20,7 +20,18 @@ const t = getMessages(locale);
   pageSubPath="guide/"
   activeNav="guide"
 >
-  <div class="container" style="max-width: 860px; padding-block: 28px 12px;">
+  <div class="container" style="max-width: 860px; padding-block: 16px 12px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="padding: 0;">
+        <a href={localePath(locale)}>{t.nav.apps}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{t.guide.pageTitle}</span>
+      </nav>
+      <a class="btn btn-secondary" href={localePath(locale)} style="min-height: 38px; padding: 6px 14px; font-size: 0.88rem;">
+        ← {t.nav.apps}
+      </a>
+    </div>
+
     <div class="hero-card" style="margin-bottom: 20px;">
       <h1 style="margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.1rem);">{t.guide.heading}</h1>
       <p class="hero-subtitle" style="margin-bottom: 18px;">{t.guide.subtitle}</p>

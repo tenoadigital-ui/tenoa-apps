@@ -23,21 +23,21 @@
     transparent 18px
   );
 
-  /* Traditional Japanese Brand Accents */
-  --brand: #1b5e4a; /* Tokiwa-iro (Evergreen pine) */
-  --brand-hover: #144a3a;
-  --brand-soft: #e6f2ed;
+  /* Traditional Japanese Indigo (Ai-iro / Kachi-iro) paired with Hinoki */
+  --brand: #1f3b5c; /* Deep Japanese Indigo — harmonizes with Hinoki & Tenoa logo */
+  --brand-hover: #152a43;
+  --brand-soft: #eaeff5;
   --brand-on: #fffdf9;
 
-  --seal-red: #b83b32; /* Shu-iro (Vermilion seal) */
-  --seal-soft: #faeae8;
+  --hinoki-badge-bg: #f3e8d4;
+  --hinoki-badge-text: #6e4e26;
 
-  --blue-soft: #e6eef7; /* Ai-iro soft (Indigo wash) */
+  --blue-soft: #e6eef7; /* Ai-iro soft */
   --blue-text: #1f4870;
-  --amber-soft: #f9edd5; /* Kitsune / Hinoki amber */
-  --amber-text: #854d0e;
-  --purple-soft: #f0e9f7; /* Fuji-iro soft (Wisteria) */
-  --purple-text: #5b3286;
+  --amber-soft: #f7ebd4; /* Warm Hinoki amber */
+  --amber-text: #7c4d12;
+  --purple-soft: #efeaf6; /* Fuji-iro soft */
+  --purple-text: #54337a;
 
   --shadow-sm: 0 1px 3px rgba(58, 42, 22, 0.06);
   --shadow-md: 0 8px 24px rgba(58, 42, 22, 0.08);
@@ -78,16 +78,16 @@
       transparent 20px
     );
 
-    --brand: #3dbb94;
-    --brand-hover: #52cfa8;
-    --brand-soft: rgba(61, 187, 148, 0.16);
-    --brand-on: #092119;
+    --brand: #7aa7d9;
+    --brand-hover: #94bbe5;
+    --brand-soft: rgba(122, 167, 217, 0.16);
+    --brand-on: #0e1926;
 
-    --seal-red: #e06b61;
-    --seal-soft: rgba(224, 107, 97, 0.16);
+    --hinoki-badge-bg: rgba(212, 174, 122, 0.18);
+    --hinoki-badge-text: #e8c796;
 
-    --blue-soft: rgba(96, 165, 250, 0.16);
-    --blue-text: #9bc5f8;
+    --blue-soft: rgba(122, 167, 217, 0.16);
+    --blue-text: #a9cbf0;
     --amber-soft: rgba(217, 168, 92, 0.18);
     --amber-text: #f3d093;
     --purple-soft: rgba(192, 132, 252, 0.16);
@@ -213,21 +213,6 @@ main {
   border-radius: 9px;
   flex-shrink: 0;
   box-shadow: var(--shadow-sm);
-}
-
-.brand-seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1px 6px;
-  border: 1.5px solid var(--seal-red);
-  border-radius: 4px;
-  color: var(--seal-red);
-  font-family: var(--font-serif);
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0.04em;
 }
 
 .header-nav {
@@ -417,9 +402,9 @@ main {
   background-image:
     linear-gradient(
       135deg,
-      color-mix(in srgb, var(--bg-surface) 94%, transparent) 0%,
-      color-mix(in srgb, var(--hinoki-light) 82%, transparent) 62%,
-      color-mix(in srgb, var(--brand-soft) 72%, transparent) 100%
+      color-mix(in srgb, var(--bg-surface) 95%, transparent) 0%,
+      color-mix(in srgb, var(--hinoki-light) 78%, transparent) 68%,
+      color-mix(in srgb, var(--hinoki-light) 92%, transparent) 100%
     ),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23a67c46' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M32 0 L64 32 L32 64 L0 32 Z'/%3E%3Cpath d='M0 0 L64 64 M64 0 L0 64 M32 0 L32 64 M0 32 L64 32'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3C/g%3E%3C/svg%3E");
   border: 1px solid var(--border-strong);
@@ -451,10 +436,10 @@ main {
 .hero-eyebrow::before {
   content: '';
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 2px;
-  background: var(--seal-red);
+  background: var(--hinoki-mid);
   transform: rotate(45deg);
 }
 

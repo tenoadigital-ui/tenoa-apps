@@ -9,13 +9,13 @@ export const SITE_CONFIG = {
   contactUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSeRRN5xhQATcDxAP4DGL-YvnCtS8K3NHx-MF7vdsa4WZW7Okg/viewform',
   /**
-   * Optional Google Form pre-fill parameter for Question 1 ("App Name" short-answer field).
-   * Example: 'entry.123456789' — when set, each app page automatically pre-fills its name!
+   * Google Form pre-fill parameter for Question 1 ("対象アプリ / App Name").
+   * Each app page automatically pre-fills its own app name into the form.
    */
-  contactAppEntryId: '',
+  contactAppEntryId: 'entry.1415352535',
   /** Open Google Group URL for Google Play Beta / Closed Testing opt-in */
   playBetaCommunityUrl: 'https://groups.google.com/g/naibutester2001',
-  themeColor: '#1b5e4a',
+  themeColor: '#1f3b5c',
 } as const;
 
 export function buildContactUrl(appName?: string): string {

@@ -1,24 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
     <linearGradient id="hinoki-frame" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E8D5B5" />
-      <stop offset="50%" stop-color="#D4B589" />
-      <stop offset="100%" stop-color="#BE9A68" />
+      <stop offset="0%" stop-color="#ECD9B8" />
+      <stop offset="50%" stop-color="#D4B384" />
+      <stop offset="100%" stop-color="#B9925E" />
     </linearGradient>
-    <linearGradient id="tokiwa-bg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#226B55" />
-      <stop offset="100%" stop-color="#154738" />
+    <linearGradient id="ai-indigo" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#274C77" />
+      <stop offset="100%" stop-color="#172F4B" />
     </linearGradient>
   </defs>
   <!-- Hinoki wood outer frame -->
   <rect width="128" height="128" rx="28" fill="url(#hinoki-frame)" />
-  <!-- Deep Tokiwa green inner tile -->
-  <rect x="8" y="8" width="112" height="112" rx="22" fill="url(#tokiwa-bg)" />
-  <!-- Subtle kumiko corner lines -->
-  <path d="M18 34 L34 18 M110 34 L94 18 M18 94 L34 110" stroke="#E8D5B5" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" />
+  <!-- Deep Japanese Indigo (Ai-iro) inner tile -->
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="url(#ai-indigo)" />
+  <!-- Subtle hinoki corner joinery accents -->
+  <path d="M18 34 L34 18 M110 34 L94 18 M18 94 L34 110 M110 94 L94 110" stroke="#E8D5B5" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" />
   <!-- Clean modern "T" monogram -->
   <path d="M36 42 H92 M64 42 V92" stroke="#FAF6EE" stroke-width="13" stroke-linecap="round" />
-  <!-- Traditional vermilion seal (Rakkan / hanko) accent -->
-  <rect x="82" y="76" width="22" height="22" rx="5" fill="#C44536" stroke="#FAF6EE" stroke-width="2" />
-  <circle cx="93" cy="87" r="4.5" fill="none" stroke="#FAF6EE" stroke-width="2.2" />
+  <!-- Subtle Hinoki gold dot -->
+  <circle cx="90" cy="86" r="8" fill="#DFBE8B" />
 </svg>
