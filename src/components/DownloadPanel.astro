@@ -13,6 +13,7 @@ const t = getMessages(locale);
 const { android, ios, web } = app.platforms;
 const betaGroupUrl = android.playBetaGroupUrl || SITE_CONFIG.playBetaCommunityUrl;
 const iosNote = pickLocalized(ios.pwaNote, locale);
+const iosCaution = pickLocalized(ios.cautionNote, locale);
 const webNote = pickLocalized(web?.note, locale);
 ---
 
@@ -174,8 +175,16 @@ const webNote = pickLocalized(web?.note, locale);
             {t.detail.iosBrowserNoteTitle}
           </p>
           {iosNote && <p class="platform-note">{iosNote}</p>}
+          {iosCaution && (
+            <p
+              class="platform-note"
+              style="margin-top: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--hinoki-light); border-left: 3px solid var(--hinoki-mid); color: var(--text-primary); font-weight: 600;"
+            >
+              {iosCaution}
+            </p>
+          )}
           {webNote && (
-            <p class="platform-note" style="margin-top: 6px;">
+            <p class="platform-note" style="margin-top: 8px;">
               {webNote}
             </p>
           )}

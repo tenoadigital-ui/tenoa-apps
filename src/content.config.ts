@@ -67,6 +67,7 @@ const apps = defineCollection({
         testFlightUrl: z.string().optional(),
         pwaUrl: z.string().optional(),
         pwaNote: localizedTextSchema.optional(),
+        cautionNote: localizedTextSchema.optional(),
         status: z.enum(['release', 'testflight', 'pwa', 'browser-companion', 'coming-soon']).default('coming-soon'),
       }),
       web: z

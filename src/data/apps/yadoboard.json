@@ -8,7 +8,7 @@
   "accentColor": "#0f766e",
   "packageId": "jp.tenoa.yadoboard",
   "version": "1.0.4",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-13",
   "sizeLabel": "~14 MB",
   "supportedAppLanguages": ["ja"],
   "safety": {
@@ -30,11 +30,15 @@
     },
     "ios": {
       "available": true,
-      "minOs": "iOS Safari (No Install)",
+      "minOs": "iOS / iPadOS Safari (No Install)",
       "status": "browser-companion",
       "pwaNote": {
-        "ja": "フロントのAndroid親機が発行するQRコードをiPhoneの標準カメラで読み取るだけで、アプリを入れずにSafariからそのまま清掃操作に参加できます。",
-        "en": "Simply scan the invitation QR code shown on the Android host device using the standard iPhone camera — staff can update room status directly in Safari with no app install required."
+        "ja": "フロントのAndroid親機が発行する「清掃スタッフ用」または「モニター用」QRコードをiPhone / iPadの標準カメラで読み取るだけで、アプリを入れずにSafariからそのまま清掃操作・閲覧に参加できます。Safariの共有 →「ホーム画面に追加」でアプリのように使えます。",
+        "en": "Scan the 'Cleaning Staff' or 'Monitor' QR code from the Android host with your iPhone / iPad camera to join directly in Safari—no app install required. Tap Share → 'Add to Home Screen' in Safari for an app-like experience."
+      },
+      "cautionNote": {
+        "ja": "※ iPhone / iPad は子機（清掃スタッフ・閲覧）専用です。親機サーバーおよびリーダー機能には Android 端末が1台必要です。",
+        "en": "Note: iPhone / iPad is for client use (cleaning staff & monitor view) only. At least one Android device is required for the host server and leader features."
       }
     },
     "web": {
@@ -84,7 +88,7 @@
       ],
       "features": [
         "クラウド不要・館内Wi-Fiリアルタイム同期（NSD自動検出＆4層セキュリティ暗号化）",
-        "iPhoneはカメラでQRを読むだけでSafariから即参加（アプリインストール不要）",
+        "iPhone / iPad は清掃スタッフ・閲覧用QRを読むだけでSafariから即参加（アプリ不要／※親機・リーダー機能はAndroid専用）",
         "PCブラウザからフロントモニター・写真付き報告一覧・本日の準備を一括操作",
         "朝・昼・夜の3時間帯清掃モードと部屋番号固定の直感的な1タップ更新＋Undo",
         "忘れ物・破損・備品報告（写真自動リサイズ＆翌日リセット時の自動整理）",
@@ -117,8 +121,8 @@
           "a": "はい。館内Wi-Fiルーターがあれば、外部インターネット接続やクラウド契約なしでリアルタイム同期が動作します。"
         },
         {
-          "q": "スタッフの端末が iPhone でも参加できますか？",
-          "a": "はい。フロント親機の招待QRコードを iPhone の標準カメラで読み取るだけで、Safari 上から清掃操作に参加できます。"
+          "q": "スタッフの端末が iPhone / iPad でも参加できますか？",
+          "a": "はい。フロントのAndroid親機が発行する「清掃スタッフ用」または「モニター用」QRコードを標準カメラで読み取るだけで、Safari上から清掃操作・閲覧に参加できます（※iPhone / iPadは子機専用のため、親機サーバーとリーダー機能にはAndroid端末が1台必要です）。"
         }
       ]
     },
@@ -133,7 +137,7 @@
       ],
       "features": [
         "100% local Wi-Fi real-time sync with 4-layer LAN security and zero cloud dependency",
-        "iPhone staff join directly in Safari by scanning a QR code — no iOS app installation needed",
+        "iPhone / iPad cleaning staff & monitor view join directly in Safari via QR code — no app install needed (host server & leader features require Android)",
         "Front-desk PC browser view for live room monitor, photo reports, and daily room preparation",
         "Morning, afternoon, and evening shift support with fixed room order and instant Undo",
         "Lost & found, damage, and supply photo reporting with automatic resizing and cleanup",
@@ -166,8 +170,8 @@
           "a": "No. As long as devices share a local Wi-Fi router, real-time synchronization works completely offline without external servers."
         },
         {
-          "q": "Can staff with iPhones join?",
-          "a": "Yes. Staff simply scan the host's invitation QR code with the built-in iPhone Camera app to open the housekeeping board in Safari."
+          "q": "Can staff with iPhones or iPads join?",
+          "a": "Yes. Staff simply scan the Android host's 'Cleaning Staff' or 'Monitor' QR code with the built-in Camera app to open the board in Safari. Note that iPhone / iPad is for client use (cleaning staff & viewer) only—at least one Android device is required for the host server and leader controls."
         }
       ]
     }
