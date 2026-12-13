@@ -144,10 +144,10 @@ export const en = {
     playBetaIntro:
       'Google Play Beta delivers apps through the official Play Store with automatic updates and Play Protect verification.',
     playBetaSteps: [
-      'Open the app detail page on Tenoa Apps and tap "Join Google Play Beta".',
-      'If a tester group link is shown, join the Google Group with the same Google account you use on Google Play.',
-      'Tap "Become a tester" on the Google Play testing page.',
-      'Tap the Google Play link to install the app just like any regular Play Store app.',
+      'First, tap "Join Tester Group First" and join the Google Group using the same Google account you use on Google Play.',
+      'Return to the app page and tap "Join Google Play Beta".',
+      'If prompted on the testing page, tap "Become a tester".',
+      'Install the app from Google Play just like any regular Play Store app.',
     ],
     apkTitle: '2. Android — Installing a Direct APK Safely',
     apkIntro:
