@@ -98,7 +98,9 @@ export const ja: Messages = {
     apkVerifyTitle: 'SHA-256 チェックサム（ファイル検証用）',
     apkNote:
       '直接配布APKは GitHub Releases から安全に配信されます。初めてAPKを入れる場合は下のガイドをご覧ください。',
-    installGuideLink: '安全なインストール手順を見る',
+    playBetaNote:
+      '初めてベータ版を入れる場合は、先にテスターグループへ参加してから Google Play を開いてください。',
+    installGuideLink: 'インストール手順を見る',
     copyLink: 'このページのURLをコピー',
     copied: 'URLをコピーしました！',
     screenshotsTitle: '画面プレビュー',

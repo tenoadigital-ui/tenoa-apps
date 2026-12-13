@@ -96,7 +96,9 @@ export const en = {
     apkVerifyTitle: 'SHA-256 Checksum (for verification)',
     apkNote:
       'Direct APK downloads are hosted on GitHub Releases. Need help installing an APK? See our step-by-step guide.',
-    installGuideLink: 'How to install safely',
+    playBetaNote:
+      'First time joining? Join the tester group above with your Google Play account first, then open Google Play.',
+    installGuideLink: 'See install guide',
     copyLink: 'Copy App Link',
     copied: 'Link copied!',
     screenshotsTitle: 'Preview',
@@ -273,6 +275,7 @@ export type Messages = {
     recommendedForDevice: string;
     apkVerifyTitle: string;
     apkNote: string;
+    playBetaNote: string;
     installGuideLink: string;
     copyLink: string;
     copied: string;

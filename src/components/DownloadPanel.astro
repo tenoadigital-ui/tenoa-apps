@@ -90,13 +90,13 @@ const webNote = pickLocalized(web?.note, locale);
         >
           {interpolate(t.detail.btnApkDownload, { version: app.version })}
         </a>
-      ) : (
+      ) : android.status === 'apk-only' ? (
         <span class="btn btn-disabled btn-block" aria-disabled="true">
           {t.detail.btnApkSoon}
         </span>
-      )}
+      ) : null}
 
-      {android.apkSha256 && (
+      {android.apkUrl && android.apkSha256 && (
         <details class="checksum-box">
           <summary>{t.detail.apkVerifyTitle}</summary>
           <code>{android.apkSha256}</code>
@@ -104,7 +104,7 @@ const webNote = pickLocalized(web?.note, locale);
       )}
 
       <p class="platform-note">
-        {t.detail.apkNote}{' '}
+        {android.apkUrl ? t.detail.apkNote : t.detail.playBetaNote}{' '}
         <a
           href={localePath(locale, 'guide/')}
           style="color: var(--brand); font-weight: 700; text-decoration: underline;"
