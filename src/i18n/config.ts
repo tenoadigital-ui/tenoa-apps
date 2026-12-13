@@ -60,6 +60,17 @@ export function withBase(path: string): string {
   return `${normalizedBase}${cleanPath}`;
 }
 
+/**
+ * Resolve either an external URL (https://...) or an internal site-relative path
+ * (e.g. "web/timecard-ocr/") so embedded PWAs work identically in local dev and on GitHub Pages subpaths.
+ */
+export function resolveAppUrl(url: string | undefined): string {
+  const trimmed = url?.trim();
+  if (!trimmed) return '';
+  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return trimmed;
+  return withBase(trimmed);
+}
+
 /** Build a localized page path (e.g. localePath('ja', 'apps/yadoboard/')). */
 export function localePath(locale: Locale, subPath = ''): string {
   const cleanSub = subPath.replace(/^\/+/, '');

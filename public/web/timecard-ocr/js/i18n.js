@@ -1,0 +1,485 @@
+(function (global) {
+  "use strict";
+
+  const STORAGE_KEY = "tc_lang";
+
+  const JA = {
+    appTitle: "タイムカードOCR",
+    webBadge: "Web版（iPhone・iPad・PC対応）",
+    pageTitle: "タイムカードOCR（Web版）",
+    startSubtitle: "タイムカードを撮影して、\nExcelの勤務表を作ります。",
+    privacyPill: "🔒 写真や氏名は外部サーバーへ送信されず、お使いの端末内だけで処理されます。",
+    hasSessionTitle: "続きがあります",
+    ymLabel: "{year}年{month}月分",
+    processedSummary: "処理済み： {count}人（Excel {count}件）",
+    btnContinue: "続きから始める",
+    btnStart: "はじめる",
+    btnFinishZipCount: "終了してZIPを作成（{count}件）",
+    btnNewMonth: "新しい年月から始める",
+    btnHelpLong: "使い方（ヘルプ）",
+    btnRequestCard: "タイムカード種類追加申請",
+    btnIosGuide: "iPhoneのホーム画面に追加する方法",
+    btnPrivacy: "プライバシーポリシー",
+    engineReady: "✓ 画像処理エンジン準備完了（完全オフライン動作）",
+    engineError: "⚠ エンジン読込エラー: {msg}",
+    engineLoading: "画像処理エンジンを準備中…",
+    newSessionTitle: "新しい年月を始めますか",
+    newSessionBody: "今回作成した {count} 件のExcelを端末から消して、新しく始めます。必要なZIPは保存済みですか？",
+    btnCancel: "やめる",
+    btnCancelShort: "キャンセル",
+    btnClearAndStart: "消して、始める",
+    btnClose: "閉じる",
+    btnOk: "OK",
+    btnBack: "戻る",
+    btnNext: "次へ",
+    btnToStart: "スタートへ",
+    btnHelpShort: "？ ヘルプ",
+    stepHeader: "ステップ {step} / 5",
+    step1Guide: "対象の年月と、タイムカードの期間を選択してください",
+    labelTargetYm: "対象年月",
+    yearOpt: "{y}年",
+    monthOpt: "{m}月",
+    dayOpt: "{d}日",
+    labelPeriod: "タイムカードの対象期間",
+    periodDesc: "開始日と終了日を選択してください。例：21日〜20日、1日〜31日",
+    labelStartDay: "開始日",
+    labelEndDay: "終了日",
+    periodSummary: "対象期間：{sy}年{sm}月{sd}日 〜 {ey}年{em}月{ed}日",
+    periodLockedWarn: "⚠ 処理の途中なので、年月・期間は変えられません。ZIPを作成したあとで、新しい年月を始められます。",
+    step2Guide: "従業員の氏名を入力・選択してください",
+    step2Hint: "氏名を入力すると、次へ進めます。",
+    labelName: "氏名",
+    placeholderName: "例：山田 太郎",
+    recentNamesLabel: "最近の名前（タップして選ぶ）",
+    step3Guide: "使用するタイムカードの種類を選択してください",
+    step3Hint: "カードの種類を選ぶと、次へ進めます。",
+    kindChangeWarn: "※ 種類を変えると、いま読み取った結果は消えます（作成済みのExcelは消えません）。",
+    cardC20: "SEIKO C20カード",
+    cardE: "Eカード",
+    faceC20_0: "表（21日〜翌4日）",
+    faceC20_1: "裏（5日〜20日）",
+    faceE_0: "前半（1日〜15日）",
+    faceE_1: "後半（16日〜月末）",
+    faceShortC20_0: "表",
+    faceShortC20_1: "裏",
+    faceShortE_0: "前半",
+    faceShortE_1: "後半",
+    step4GuideNext: "次は、タイムカードの「{face}」を撮影してください",
+    step4GuideDone: "読み取りが終わりました。「次へ」を押してください",
+    step4Hint: "表と裏の両方を読み取ると、次へ進めます。",
+    statusReadOk: "✓ 読み取りました",
+    statusNotRead: "まだ読み取っていません",
+    btnReviewEdit: "確認・訂正",
+    btnRetake: "撮り直す",
+    btnCamera: "カメラで撮影",
+    btnGallery: "写真を選ぶ",
+    step4Tip: "※ 明るい場所で、暗い机などの上にタイムカードを置いて真上から撮ると、四隅が自動で見つかりやすくなります。",
+    retakeTitle: "{face}を読み取り直す",
+    retakeBody: "撮影し直すか、写真を選び直してください。",
+    cropGuideAuto: "カードの4つの角を自動で合わせました。ずれているときは、青い丸を動かして調整してください",
+    cropGuideManual: "青い丸を、カードの4つの角に合わせてください（左上、右上、右下、左下）",
+    btnResetGuide: "ガイド枠の位置に戻す",
+    btnReadRange: "この範囲で読み取る",
+    loadingImage: "画像を読み込み中です…",
+    detectingCorners: "カードの4つの角を探しています…",
+    processing: "処理中です…",
+    processingStep: "処理中です… ({i} / {n})",
+    errLoadImageTitle: "画像を読み込めませんでした",
+    errLoadImageBody: "別の写真でお試しください。",
+    errReadTitle: "読み取れませんでした",
+    errReadBody: "読み取りに失敗しました。",
+    reviewBackSummary: "確認の画面に戻る",
+    reviewBackStep4: "撮影の画面に戻る",
+    noData: "データがありません",
+    namePrefix: "氏名: {name}",
+    btnViewSource: "元のタイムカードの画像を見る",
+    reviewInstruction: "時刻をタップすると、切り出した画像を見ながら修正できます。",
+    legendTitle: "色の意味",
+    legendWarn: "黄色: 確認が必要です",
+    legendEdit: "青色: 修正しました",
+    legendErr: "赤色: 計算できません（時刻が足りない）",
+    legendOk: "白色: 問題ありません",
+    invalidDaysWarn: "※ 対象期間外、または存在しない日（{days}）に打刻があります。年月や対象期間の設定が違っていませんか。",
+    colDate: "日付",
+    colIn1: "出勤1",
+    colOut1: "退出1",
+    colIn2: "出勤2",
+    colOut2: "退出2",
+    colWork: "勤務",
+    sourceModalTitle: "元のタイムカードの画像",
+    sourceModalFail: "画像を開けませんでした",
+    editModalTitle: "時刻を修正",
+    autoReadLabel: "アプリの読み取り: {val}",
+    editModalHint: "画像の時刻と入力が合っているか確認してください。（空欄にすると消えます）",
+    editPlaceholder: "例 9:05",
+    editFormatError: "「9:05」のように 時:分（0:00〜23:59）の形式で入力してください。",
+    step5Guide: "読み取り結果を確認してください",
+    btnCreateExcel: "Excelを作成する",
+    btnCreating: "作成中…",
+    step5HintNoName: "氏名が入力されていません。ステップ2に戻って入力してください。",
+    flaggedCountWarn: "⚠ 確認が必要なマス: {count}か所（黄色）",
+    flaggedCountOk: "✓ 確認が必要なマスは、ありません",
+    btnReviewFace: "{face}の読み取り結果を確認・訂正する",
+    workedDays: "出勤した日: {count}日",
+    totalWorkTime: "勤務時間の合計: {hm}（{hours}時間）",
+    incompleteDaysWarn: "✕ 片方だけの打刻などで、計算できていない日が{count}日あります（赤で表示）。",
+    outsidePeriodWarn: "⚠ 対象期間外、または存在しない日に打刻があります。年月や対象期間の設定が違っていませんか。",
+    excelFileNameLabel: "Excelのファイル名: {name}",
+    enterNamePlaceholder: "（氏名を入力してください）",
+    overwriteTitle: "上書きしますか",
+    overwriteBody: "同じ名前のExcel（{fileName}）が、すでにあります。上書きしますか？",
+    btnOverwrite: "上書きする",
+    errCreateExcelTitle: "Excelを作成できませんでした",
+    excelDoneTitle: "Excelを作成しました ✓",
+    processedEmployees: "処理済み： {count}人",
+    createdExcelCount: "今回作成したExcel： {count}件",
+    btnNextEmployee: "次の従業員へ",
+    btnFinishZip: "終了してZIPを作成",
+    btnShareSingleExcel: "このExcelだけを、保存・共有する",
+    errShareTitle: "共有できませんでした",
+    zipTitle: "ZIPを作成",
+    zipDesc: "{folder}.zip に、次の {count} 件のExcelを入れます。",
+    zipFolderLabel: "フォルダ名: {folder}",
+    zipEmpty: "対象のExcelがありません。",
+    btnDelete: "削除",
+    removedTitle: "削除したExcel（間違えた場合は戻せます）",
+    btnRestore: "元に戻す",
+    zipCreating: "作成中…",
+    zipCreatingStep: "作成中… {i} / {n}",
+    zipFailPrefix: "ZIPを作成できませんでした: {msg}",
+    zipFailNote: "作成したExcelは消えていません。もう一度お試しください。",
+    btnCreateZip: "ZIPを作成する",
+    btnRetryZip: "もう一度、ZIPを作成する",
+    btnBackKeepWorking: "戻る（従業員の処理を続ける）",
+    doneTitle: "ZIPを作成しました ✓",
+    doneEmployees: "処理した従業員： {count}人",
+    doneAutoCleanNote: "※ 今回の作業用Excelデータは自動整理済みです。次回は新しい処理から始まります。",
+    btnShareZip: "ZIPを保存・共有する",
+    btnBackStart: "スタート画面に戻る",
+    helpTitle: "ヘルプ",
+    currentStepSuffix: "（現在のステップ）",
+    iosGuideTitle: "iPhoneのホーム画面に追加する方法",
+    iosGuideIntro: "iPhone / iPad のSafariから「ホーム画面に追加」をしておくと、普通のアプリと同じアイコンからすぐ開けて、オフラインでも使えます。",
+    iosGuideStep1: "Safariの下部にある<strong>共有ボタン（□に上矢印 ↑）</strong>をタップします。",
+    iosGuideStep2: "メニューを少し下にスクロールして<strong>「ホーム画面に追加」</strong>をタップします。",
+    iosGuideStep3: "右上の<strong>「追加」</strong>を押せば完了です！",
+    noteOrder: "時刻の順番が合いません",
+    noteCheck: "確認してください",
+    noteUnstable: "読み取りが安定しません。確認してください",
+    noteUnreadable: "読めません",
+    noteHandwriting: "手書きの可能性（読み取りません）",
+    xlsxSummary: "{written}日ぶんを書き込みました。期間: {sm}/{sd}〜{em}/{ed}（Excelの「月分」は {g1}月分）。",
+    xlsxIncomplete: "\n片方だけの打刻（勤務時間が正しく出ません）: {days}",
+    xlsxOutside: "\n雛形の期間に入らない日: {days}",
+    errGridRows: "行の罫線が十分に見つかりませんでした（{n}本）。明るい場所で、カード全体が真上から写るように撮り直してください。",
+    errGridCols: "縦の罫線が見つかりませんでした。枠を合わせ直してください。",
+    errGridColPitch: "縦の罫線の間隔が合いません。枠を合わせ直してください。",
+    savedZipTitle: "前回作成したZIPがあります",
+    savedZipDesc: "{zipName}（{count}人分）を再保存・共有できます。",
+    btnRedownloadZip: "このZIPを保存・共有する",
+    btnDismissZip: "履歴を消去",
+    lockedPeriodBanner: "対象年月：{ym}（処理中のため固定）",
+    errTemplateLoad: "Excelの雛形を読み込めませんでした",
+    errTemplateCell: "雛形に、セル {ref} がありません",
+    errZipLib: "ZIPライブラリが読み込まれていません",
+    errExcelMissing: "Excelファイルが見つかりません: {fileName}",
+    weekdays: ["月", "火", "水", "木", "金", "土", "日"],
+    helpSteps: [
+      ["ステップ1: 年月", "年・月を個別に選び、タイムカードの開始日と終了日も指定します。例：21日〜20日、1日〜31日。処理の途中は変更できません。"],
+      ["ステップ2: 氏名", "従業員の氏名を入力します。最近使った名前は、一覧から選べます。氏名は、Excelのファイル名（例: 10月_山田太郎.xlsx）と、勤務表に使います。"],
+      ["ステップ3: カードの種類", "手元のタイムカードの種類（SEIKO C20カードか、Eカード）を選びます。従業員ごとに、選び直します。"],
+      ["ステップ4: 撮影・写真選択", "「カメラで撮影」を押してタイムカードを真上から1枚撮影するか、「写真を選ぶ」で端末に保存した写真を選びます。明るい場所で、暗い机などの上に置くと四隅が自動で見つかりやすくなります。そのあと青い丸の位置を確認して「この範囲で読み取る」を押します。"],
+      ["ステップ5: 確認・訂正", "読み取った時刻を確認します。黄色は確認が必要です。時刻をタップすると、切り出した画像を見ながら修正できます。「元のタイムカードの画像を見る」で、撮影した画像も見られます。赤色は時刻が足りなくて勤務時間を計算できない日です。修正が済んだら「Excelを作成する」を押します。"],
+      ["Excel・ZIP", "「Excelを作成する」で従業員ごとのExcel（例: 10月_山田太郎.xlsx）ができます。作成後に「次の従業員へ」で続けるか、「終了してZIPを作成」で今回作ったExcelだけを年月のフォルダに入れたZIP（例: 2026年10月.zip）にします。iPhoneでは「保存・共有」から「ファイルに保存」やLINE・メールで送れます。"],
+    ],
+  };
+
+  const EN = {
+    appTitle: "Timecard OCR",
+    webBadge: "Web App (iPhone / iPad / PC)",
+    pageTitle: "Timecard OCR (Web)",
+    startSubtitle: "Scan paper timecards to create\nExcel timesheets on your device.",
+    privacyPill: "🔒 Photos and names are processed 100% locally in your browser and never sent to any server.",
+    hasSessionTitle: "Session in progress",
+    ymLabel: "{year}-{month}",
+    processedSummary: "Completed: {count} employee(s) ({count} Excel file(s))",
+    btnContinue: "Continue Session",
+    btnStart: "Start",
+    btnFinishZipCount: "Finish & Create ZIP ({count})",
+    btnNewMonth: "Start a New Month",
+    btnHelpLong: "How to Use (Help)",
+    btnRequestCard: "Request New Card Type",
+    btnIosGuide: "Add to iPhone Home Screen",
+    btnPrivacy: "Privacy Policy",
+    engineReady: "✓ OCR engine ready (100% offline)",
+    engineError: "⚠ Engine error: {msg}",
+    engineLoading: "Loading OCR engine…",
+    newSessionTitle: "Start a new month?",
+    newSessionBody: "This will delete the {count} Excel file(s) from this session on your device. Have you saved the ZIP if needed?",
+    btnCancel: "Cancel",
+    btnCancelShort: "Cancel",
+    btnClearAndStart: "Delete & Start New",
+    btnClose: "Close",
+    btnOk: "OK",
+    btnBack: "Back",
+    btnNext: "Next",
+    btnToStart: "Home",
+    btnHelpShort: "? Help",
+    stepHeader: "Step {step} / 5",
+    step1Guide: "Select the target month and pay period",
+    labelTargetYm: "Year / Month",
+    yearOpt: "{y}",
+    monthOpt: "Month {m}",
+    dayOpt: "Day {d}",
+    labelPeriod: "Pay Period",
+    periodDesc: "Choose start and end day (e.g. Day 21–20 or Day 1–31).",
+    labelStartDay: "Start",
+    labelEndDay: "End",
+    periodSummary: "Period: {sy}/{sm}/{sd} – {ey}/{em}/{ed}",
+    periodLockedWarn: "⚠ Cannot change the month or period during a session. Create a ZIP first to start a new month.",
+    step2Guide: "Enter or choose the employee's name",
+    step2Hint: "Enter a name to continue.",
+    labelName: "Employee Name",
+    placeholderName: "e.g. John Doe",
+    recentNamesLabel: "Recent names (tap to select)",
+    step3Guide: "Select the timecard type",
+    step3Hint: "Select a card type to continue.",
+    kindChangeWarn: "* Changing the card type clears the current card's scan results (already saved Excel files remain).",
+    cardC20: "SEIKO C20 Card",
+    cardE: "E Card",
+    faceC20_0: "Front (21st – 4th)",
+    faceC20_1: "Back (5th – 20th)",
+    faceE_0: "First Half (1st – 15th)",
+    faceE_1: "Second Half (16th – End)",
+    faceShortC20_0: "Front",
+    faceShortC20_1: "Back",
+    faceShortE_0: "First Half",
+    faceShortE_1: "Second Half",
+    step4GuideNext: "Next, capture the \"{face}\" side of the card",
+    step4GuideDone: "Both sides scanned! Tap \"Next\" to review.",
+    step4Hint: "Scan both sides of the card to continue.",
+    statusReadOk: "✓ Scanned",
+    statusNotRead: "Not scanned yet",
+    btnReviewEdit: "Review / Edit",
+    btnRetake: "Rescan",
+    btnCamera: "Take Photo",
+    btnGallery: "Choose Photo",
+    step4Tip: "* Place the card flat on a dark surface in good lighting and shoot straight from above for best corner detection.",
+    retakeTitle: "Rescan {face}",
+    retakeBody: "Take a new photo or choose one from your library.",
+    cropGuideAuto: "Card corners were detected automatically. Drag the blue circles if any corner needs adjustment.",
+    cropGuideManual: "Drag the blue circles to the 4 corners of the card (top-left, top-right, bottom-right, bottom-left).",
+    btnResetGuide: "Reset to Default Box",
+    btnReadRange: "Scan This Area",
+    loadingImage: "Loading image…",
+    detectingCorners: "Detecting card corners…",
+    processing: "Processing…",
+    processingStep: "Processing… ({i} / {n})",
+    errLoadImageTitle: "Could not load image",
+    errLoadImageBody: "Please try another photo.",
+    errReadTitle: "Could not read card",
+    errReadBody: "Failed to read the timecard.",
+    reviewBackSummary: "Back to Summary",
+    reviewBackStep4: "Back to Capture",
+    noData: "No data",
+    namePrefix: "Name: {name}",
+    btnViewSource: "View Original Card Image",
+    reviewInstruction: "Tap any time cell to view the cropped stamp and edit it.",
+    legendTitle: "Color Legend",
+    legendWarn: "Yellow: Needs review",
+    legendEdit: "Blue: Edited manually",
+    legendErr: "Red: Missing punch (cannot compute hours)",
+    legendOk: "White: Looks good",
+    invalidDaysWarn: "* Punches found outside the selected pay period or on invalid dates ({days}). Check Step 1 settings.",
+    colDate: "Date",
+    colIn1: "In 1",
+    colOut1: "Out 1",
+    colIn2: "In 2",
+    colOut2: "Out 2",
+    colWork: "Hours",
+    sourceModalTitle: "Original Timecard Image",
+    sourceModalFail: "Could not open image",
+    editModalTitle: "Edit Time",
+    autoReadLabel: "OCR reading: {val}",
+    editModalHint: "Check the image and enter the time (leave blank to clear).",
+    editPlaceholder: "e.g. 9:05",
+    editFormatError: "Please enter time as H:MM (0:00–23:59), e.g. 9:05.",
+    step5Guide: "Review the scanned results",
+    btnCreateExcel: "Create Excel",
+    btnCreating: "Creating…",
+    step5HintNoName: "Employee name is empty. Go back to Step 2 to enter a name.",
+    flaggedCountWarn: "⚠ Cells needing review: {count} (yellow)",
+    flaggedCountOk: "✓ No cells need review",
+    btnReviewFace: "Review / Edit {face}",
+    workedDays: "Worked days: {count}",
+    totalWorkTime: "Total hours: {hm} ({hours} hrs)",
+    incompleteDaysWarn: "✕ {count} day(s) have incomplete punches (shown in red).",
+    outsidePeriodWarn: "⚠ Punches found outside the selected pay period. Check Step 1 settings.",
+    excelFileNameLabel: "Excel filename: {name}",
+    enterNamePlaceholder: "(enter a name)",
+    overwriteTitle: "Overwrite file?",
+    overwriteBody: "An Excel file named {fileName} already exists. Overwrite it?",
+    btnOverwrite: "Overwrite",
+    errCreateExcelTitle: "Could not create Excel",
+    excelDoneTitle: "Excel Created ✓",
+    processedEmployees: "Completed: {count} employee(s)",
+    createdExcelCount: "Excel files in session: {count}",
+    btnNextEmployee: "Next Employee",
+    btnFinishZip: "Finish & Create ZIP",
+    btnShareSingleExcel: "Save / Share This Excel Only",
+    errShareTitle: "Could not share",
+    zipTitle: "Create ZIP",
+    zipDesc: "The following {count} Excel file(s) will be packed into {folder}.zip.",
+    zipFolderLabel: "Folder name: {folder}",
+    zipEmpty: "No Excel files in this session.",
+    btnDelete: "Remove",
+    removedTitle: "Removed Excel files (can be restored)",
+    btnRestore: "Restore",
+    zipCreating: "Creating…",
+    zipCreatingStep: "Creating… {i} / {n}",
+    zipFailPrefix: "Could not create ZIP: {msg}",
+    zipFailNote: "Your Excel files were not deleted. Please try again.",
+    btnCreateZip: "Create ZIP",
+    btnRetryZip: "Retry Creating ZIP",
+    btnBackKeepWorking: "Back (Continue Adding Employees)",
+    doneTitle: "ZIP Created ✓",
+    doneEmployees: "Employees processed: {count}",
+    doneAutoCleanNote: "* Temporary session Excel files were automatically cleared for your next session.",
+    btnShareZip: "Save / Share ZIP",
+    btnBackStart: "Back to Home",
+    helpTitle: "Help",
+    currentStepSuffix: " (Current Step)",
+    iosGuideTitle: "Add to iPhone / iPad Home Screen",
+    iosGuideIntro: "Adding this app to your Home Screen from Safari lets you launch it like a native app and use it offline.",
+    iosGuideStep1: "Tap the <strong>Share button (square with up arrow ↑)</strong> at the bottom of Safari.",
+    iosGuideStep2: "Scroll down and tap <strong>\"Add to Home Screen\"</strong>.",
+    iosGuideStep3: "Tap <strong>\"Add\"</strong> at the top right to finish!",
+    noteOrder: "Times are out of order",
+    noteCheck: "Please review",
+    noteUnstable: "Unstable OCR reading. Please review.",
+    noteUnreadable: "Unreadable",
+    noteHandwriting: "Possible handwriting (skipped)",
+    xlsxSummary: "Wrote {written} day(s). Period: {sm}/{sd}–{em}/{ed} (Sheet month: {g1}).",
+    xlsxIncomplete: "\nIncomplete punches (hours not calculated): {days}",
+    xlsxOutside: "\nDates outside template range: {days}",
+    errGridRows: "Could not detect enough horizontal grid lines ({n} found). Please retake in brighter light straight from above with the whole card visible.",
+    errGridCols: "Could not detect vertical grid lines. Please adjust the 4 corners.",
+    errGridColPitch: "Vertical grid spacing did not match. Please adjust the 4 corners.",
+    savedZipTitle: "Saved ZIP Available",
+    savedZipDesc: "{zipName} ({count} employee(s)) is ready to save or share again.",
+    btnRedownloadZip: "Save / Share This ZIP",
+    btnDismissZip: "Dismiss",
+    lockedPeriodBanner: "Target month: {ym} (locked for current session)",
+    errTemplateLoad: "Could not load Excel template.",
+    errTemplateCell: "Template is missing cell {ref}.",
+    errZipLib: "ZIP library is not loaded.",
+    errExcelMissing: "Excel file not found: {fileName}",
+    weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    helpSteps: [
+      ["Step 1: Month & Period", "Choose the target year, month, and pay period (e.g. 21st–20th or 1st–31st). Locked once an employee's Excel is created."],
+      ["Step 2: Employee Name", "Enter the employee's name or pick from recent names. Used for the Excel filename and sheet header."],
+      ["Step 3: Card Type", "Choose SEIKO C20 Card or E Card for this employee."],
+      ["Step 4: Capture / Photo", "Tap \"Take Photo\" to shoot straight from above, or \"Choose Photo\" to pick an existing photo. Adjust the 4 blue corner circles if needed, then tap \"Scan This Area\"."],
+      ["Step 5: Review & Edit", "Yellow cells need review; tap any time to inspect the cropped image and edit it. Red indicates missing punches. When ready, tap \"Create Excel\"."],
+      ["Excel & ZIP", "Continue with \"Next Employee\", or tap \"Finish & Create ZIP\" to bundle all Excel files into one ZIP archive and save/share via Files, email, or messaging apps."],
+    ],
+  };
+
+  const DICTS = { ja: JA, en: EN };
+
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "ja" || saved === "en") return saved;
+    } catch {
+      // worker or storage unavailable
+    }
+    const navLang = (typeof navigator !== "undefined" && (navigator.language || (navigator.languages && navigator.languages[0]))) || "ja";
+    return String(navLang).toLowerCase().startsWith("ja") ? "ja" : "en";
+  }
+
+  let currentLang = detectLang();
+
+  function getLang() {
+    return currentLang;
+  }
+
+  function setLang(lang) {
+    currentLang = lang === "en" ? "en" : "ja";
+    try {
+      localStorage.setItem(STORAGE_KEY, currentLang);
+    } catch {
+      // ignore
+    }
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = currentLang;
+      document.title = t("pageTitle");
+    }
+  }
+
+  function t(key, params) {
+    const dict = DICTS[currentLang] || JA;
+    let str = dict[key];
+    if (str === undefined) str = JA[key];
+    if (typeof str !== "string") return str;
+    if (!params) return str;
+    return str.replace(/\{(\w+)\}/g, (_, k) => (params[k] !== undefined ? String(params[k]) : `{${k}}`));
+  }
+
+  function cardLabel(kindId) {
+    return kindId === "E" ? t("cardE") : t("cardC20");
+  }
+
+  function faceTitle(kindId, index) {
+    return t(`face${kindId}_${index}`);
+  }
+
+  function faceShort(kindId, index) {
+    return t(`faceShort${kindId}_${index}`);
+  }
+
+  function formatDateLabel(kindId, day, year, month, startDay, endDay) {
+    const d = global.CardDefs.dateOf(kindId, day, year, month, startDay, endDay);
+    if (!d) return currentLang === "en" ? `Day ${day}` : `${day}日`;
+    const wd = (DICTS[currentLang] || JA).weekdays[d.dow];
+    return `${d.month}/${d.day}(${wd})`;
+  }
+
+  function folderName(year, month) {
+    return currentLang === "en"
+      ? `${year}-${String(month).padStart(2, "0")}`
+      : `${year}年${month}月`;
+  }
+
+  function excelFileName(month, employee) {
+    const safe = global.CardDefs.safeFileName(employee);
+    return currentLang === "en"
+      ? `${String(month).padStart(2, "0")}_${safe}.xlsx`
+      : `${month}月_${safe}.xlsx`;
+  }
+
+  function translateNote(noteCode) {
+    if (!noteCode) return "";
+    const map = {
+      order: "noteOrder",
+      check: "noteCheck",
+      unstable: "noteUnstable",
+      unreadable: "noteUnreadable",
+      handwriting: "noteHandwriting",
+    };
+    return map[noteCode] ? t(map[noteCode]) : noteCode;
+  }
+
+  global.I18n = {
+    getLang,
+    setLang,
+    t,
+    cardLabel,
+    faceTitle,
+    faceShort,
+    formatDateLabel,
+    folderName,
+    excelFileName,
+    translateNote,
+  };
+})(typeof self !== "undefined" ? self : window);

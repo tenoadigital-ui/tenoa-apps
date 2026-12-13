@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { DEFAULT_LOCALE, getLocaleInfo, localePath, SUPPORTED_LOCALES } from '../i18n';
+import { DEFAULT_LOCALE, getLocaleInfo, localePath, SUPPORTED_LOCALES, withBase } from '../i18n';
 import { getAllApps } from '../lib/apps';
 
 function escapeXml(value: string): string {
@@ -47,10 +47,33 @@ export const GET: APIRoute = async ({ site }) => {
     }),
   );
 
+  // Include internally hosted Web Apps (PWAs) under /web/<slug>/
+  const hostedWebPaths = new Set<string>();
+  const webAppEntries = apps.flatMap((app) => {
+    const candidates = [app.platforms.ios.pwaUrl, app.platforms.web?.url].filter(
+      (u): u is string => Boolean(u && !/^https?:/i.test(u.trim())),
+    );
+    return candidates.flatMap((relUrl) => {
+      const normalized = relUrl.trim().replace(/^\/+/, '');
+      if (hostedWebPaths.has(normalized)) return [];
+      hostedWebPaths.add(normalized);
+      const loc = `${origin}${withBase(normalized)}`;
+      return [
+        [
+          '  <url>',
+          `    <loc>${escapeXml(loc)}</loc>`,
+          `    <lastmod>${escapeXml(app.updatedAt)}</lastmod>`,
+          '  </url>',
+        ].join('\n'),
+      ];
+    });
+  });
+
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...urlEntries,
+    ...webAppEntries,
     '</urlset>',
     '',
   ].join('\n');

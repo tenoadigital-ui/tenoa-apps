@@ -1,6 +1,6 @@
 ---
 import { SITE_CONFIG } from '../config/site';
-import { getMessages, interpolate, localePath, pickLocalized, type Locale } from '../i18n';
+import { getMessages, interpolate, localePath, pickLocalized, resolveAppUrl, type Locale } from '../i18n';
 import type { AppData } from '../lib/apps';
 
 interface Props {
@@ -12,6 +12,10 @@ const { app, locale } = Astro.props;
 const t = getMessages(locale);
 const { android, ios, web } = app.platforms;
 const betaGroupUrl = android.playBetaGroupUrl || SITE_CONFIG.playBetaCommunityUrl;
+const apkHref = resolveAppUrl(android.apkUrl);
+const pwaHref = resolveAppUrl(ios.pwaUrl);
+const webHref = resolveAppUrl(web?.url);
+const showSeparateWebButton = Boolean(web?.available && webHref && webHref !== pwaHref);
 const iosNote = pickLocalized(ios.pwaNote, locale);
 const iosCaution = pickLocalized(ios.cautionNote, locale);
 const webNote = pickLocalized(web?.note, locale);
@@ -82,10 +86,10 @@ const webNote = pickLocalized(web?.note, locale);
         </>
       ) : null}
 
-      {android.apkUrl ? (
+      {apkHref ? (
         <a
           class="btn btn-secondary btn-block"
-          href={android.apkUrl}
+          href={apkHref}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -97,7 +101,7 @@ const webNote = pickLocalized(web?.note, locale);
         </span>
       ) : null}
 
-      {android.apkUrl && android.apkSha256 && (
+      {apkHref && android.apkSha256 && (
         <details class="checksum-box">
           <summary>{t.detail.apkVerifyTitle}</summary>
           <code>{android.apkSha256}</code>
@@ -105,7 +109,7 @@ const webNote = pickLocalized(web?.note, locale);
       )}
 
       <p class="platform-note">
-        {android.apkUrl ? t.detail.apkNote : t.detail.playBetaNote}{' '}
+        {apkHref ? t.detail.apkNote : t.detail.playBetaNote}{' '}
         <a
           href={localePath(locale, 'guide/')}
           style="color: var(--brand); font-weight: 700; text-decoration: underline;"
@@ -144,10 +148,10 @@ const webNote = pickLocalized(web?.note, locale);
         </a>
       )}
 
-      {ios.pwaUrl && (
+      {pwaHref && (
         <a
           class="btn btn-primary btn-block"
-          href={ios.pwaUrl}
+          href={pwaHref}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -155,15 +159,37 @@ const webNote = pickLocalized(web?.note, locale);
         </a>
       )}
 
-      {web?.available && web.url && (
+      {showSeparateWebButton && (
         <a
           class="btn btn-secondary btn-block"
-          href={web.url}
+          href={webHref}
           target="_blank"
           rel="noopener noreferrer"
         >
           {t.detail.btnOpenWeb}
         </a>
+      )}
+
+      {ios.status === 'pwa' && (
+        <div>
+          <span class="badge badge-purple" style="margin-bottom: 6px;">
+            {t.badges.iosPwa}
+          </span>
+          {iosNote && <p class="platform-note">{iosNote}</p>}
+          {iosCaution && (
+            <p
+              class="platform-note"
+              style="margin-top: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--hinoki-light); border-left: 3px solid var(--hinoki-mid); color: var(--text-primary); font-weight: 600;"
+            >
+              {iosCaution}
+            </p>
+          )}
+          {webNote && (
+            <p class="platform-note" style="margin-top: 8px;">
+              {webNote}
+            </p>
+          )}
+        </div>
       )}
 
       {ios.status === 'browser-companion' && (
@@ -191,7 +217,7 @@ const webNote = pickLocalized(web?.note, locale);
         </div>
       )}
 
-      {ios.status === 'coming-soon' && !ios.appStoreUrl && !ios.testFlightUrl && !ios.pwaUrl && (
+      {ios.status === 'coming-soon' && !ios.appStoreUrl && !ios.testFlightUrl && !pwaHref && (
         <div>
           <span class="badge badge-neutral" style="margin-bottom: 6px;">
             {t.badges.iosSoon}

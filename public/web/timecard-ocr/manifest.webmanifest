@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "タイムカードOCR",
+  "short_name": "タイムカードOCR",
+  "description": "タイムカードを撮影して、端末内だけでExcel勤務表とZIPを作成するアプリ（完全オフライン処理）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#5B3FA5",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

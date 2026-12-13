@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>タイムカードOCR（Web版）</title>
+  <meta name="description" content="紙のタイムカードを撮影して、端末内だけでExcel勤務表とZIPを作成する無料Webアプリ（iPhone・iPad・PC対応）" />
+  <meta name="theme-color" content="#5B3FA5" />
+
+  <!-- iOS Safari PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="タイムカードOCR" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="loading-center">
+      <div class="spinner"></div>
+      <p>Loading…</p>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs for iOS Camera & Photo Library -->
+  <input id="input-camera" type="file" accept="image/*" capture="environment" class="sr-only" />
+  <input id="input-gallery" type="file" accept="image/*" class="sr-only" />
+
+  <!-- Modal root -->
+  <div id="modal-root"></div>
+
+  <script src="./vendor/fflate.min.js"></script>
+  <script src="./js/carddefs.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/xlsx-export.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

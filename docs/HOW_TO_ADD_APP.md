@@ -37,19 +37,38 @@
   Get-FileHash .\app-release.apk -Algorithm SHA256
   ```
 
-### iPhone / iPad（PWA / TestFlight / App Store）を追加するとき
-同じ JSON の `platforms.ios` を更新します。
+### iPhone / iPad 向け Webアプリ（PWA）を `tenoa-apps` 内に組み込む手順（複数アプリ対応）
 
-```json
-"ios": {
-  "available": true,
-  "minOs": "iOS 16+",
-  "appStoreUrl": "",
-  "testFlightUrl": "https://testflight.apple.com/join/XXXXXXXX",
-  "pwaUrl": "https://...",
-  "status": "pwa"
-}
-```
+Tenoa Apps では、複数の Webアプリ（PWA）を **`public/web/<slug>/`** に独立配置できる構成になっています。
+
+1. **同期スクリプトで取り込む（初回追加・アップデート共通）**
+   ```powershell
+   node scripts/sync-web-app.mjs <slug> <Webアプリのソースフォルダ>
+   # 例:
+   node scripts/sync-web-app.mjs timecard-ocr C:\dev\TimecardOcr_web
+   ```
+   - `public/web/<slug>/` にクリーンコピーされます（`README.md` や `.git` は自動除外）。
+   - 複数 PWA が同一ドメイン上で競合しないよう、`manifest.webmanifest` に `"id": "./"` を自動付与し、`sw.js` のキャッシュ削除範囲もそのアプリ専用プレフィックス（`CACHE_PREFIX`）に自動限定します。
+   - **重要（将来作る Webアプリのルール）**：`localStorage` や `IndexedDB` のキー名にはアプリ固有のプレフィックス（例：`tc_`、`cdc_` 等）を付け、画像や JS のパスは必ず `./` の相対パスにしてください。
+2. **アプリ定義 JSON（`src/data/apps/<slug>.json`）に相対パスを登録する**
+   ```json
+   "ios": {
+     "available": true,
+     "minOs": "iOS / iPadOS Safari・PCブラウザ",
+     "pwaUrl": "web/<slug>/",
+     "status": "pwa",
+     "pwaNote": {
+       "ja": "Safari の共有 →「ホーム画面に追加」でアプリのように使えます。",
+       "en": "Tap Share → 'Add to Home Screen' in Safari for an app-like experience."
+     }
+   },
+   "web": {
+     "available": true,
+     "url": "web/<slug>/"
+   }
+   ```
+   - `"web/<slug>/"` と書くだけで、本番（`/tenoa-apps/web/<slug>/`）でもローカル確認（`/web/<slug>/`）でもリンクと `sitemap.xml` が自動解決されます。
+   - 外部リポジトリや別ドメインでホストする場合は、そのまま `"https://..."` を記入すれば外部リンクとして動作します。
 
 ---
 

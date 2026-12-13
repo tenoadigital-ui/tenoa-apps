@@ -8,9 +8,9 @@
   "accentColor": "#7c3aed",
   "packageId": "app.timecardocr",
   "version": "0.13.3",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-13",
   "sizeLabel": "~28 MB",
-  "supportedAppLanguages": ["ja"],
+  "supportedAppLanguages": ["ja", "en"],
   "safety": {
     "offlineOnly": true,
     "noAds": true,
@@ -29,8 +29,18 @@
       "status": "beta"
     },
     "ios": {
-      "available": false,
-      "status": "coming-soon"
+      "available": true,
+      "minOs": "iOS / iPadOS Safari・PCブラウザ",
+      "pwaUrl": "web/timecard-ocr/",
+      "status": "pwa",
+      "pwaNote": {
+        "ja": "iPhone・iPad の Safari や PC ブラウザからインストール不要ですぐ使えます。すべてのOCR処理・Excel/ZIP作成は端末内だけで完結します。Safari の「共有 → ホーム画面に追加」でアプリのように起動できます。",
+        "en": "Run directly in iPhone / iPad Safari or any desktop browser with no app store download. All OCR and Excel/ZIP creation stays 100% on-device. In Safari, tap Share → 'Add to Home Screen' for an app-like experience."
+      }
+    },
+    "web": {
+      "available": true,
+      "url": "web/timecard-ocr/"
     }
   },
   "screenshots": [
@@ -63,22 +73,30 @@
   "locales": {
     "ja": {
       "name": "タイムカードOCR",
-      "subtitle": "紙タイムカードを撮影して自動集計＆Excel/ZIP出力",
-      "shortDescription": "紙のタイムカード（C20・Eカード）を3枚連続撮影で高精度読み取り。確認・修正から従業員別Excel作成・月次ZIPまとめまで端末内完結で行えます。",
+      "subtitle": "紙タイムカードを撮影して自動集計＆Excel/ZIP出力（Android・iPhone/Web対応）",
+      "shortDescription": "紙のタイムカード（C20・Eカード）を撮影して自動読み取り。確認・修正から従業員別Excel作成・月次ZIPまとめまで端末内完結。Androidアプリに加え、iPhone・iPad・PC向けWeb版（PWA）にも対応しました。",
       "description": [
         "タイムカードOCRは、毎月の紙タイムカード集計作業をスマホ1台で大幅に時短する業務向けオフラインOCRアプリです。",
-        "「①年月 → ②氏名 → ③カード種類 → ④撮影 → ⑤確認・訂正」の5ステップで迷わず操作可能。3枚連続撮影による多数決と薄い印字対応アルゴリズムで読み取り精度を高め、要確認セルは黄色でひと目でわかります。",
-        "従業員ごとの勤怠Excelファイル自動生成、複数人の連続処理、対象月フォルダのZIP一括出力に対応。インターネット権限を持たず、撮影したカード画像や氏名データは端末外へ一切送信されません。"
+        "「①年月 → ②氏名 → ③カード種類 → ④撮影 → ⑤確認・訂正」の5ステップで迷わず操作可能。高精度な読み取りと薄い印字対応アルゴリズムにより、要確認セルは黄色でひと目でわかります。",
+        "従業員ごとの勤怠Excelファイル自動生成、複数人の連続処理、対象月フォルダのZIP一括出力に対応。Androidアプリ版に加え、iPhone・iPad・PCのブラウザでそのまま動作する完全オフラインWeb版（PWA・日英対応）も無料で利用できます。"
       ],
       "features": [
         "迷わない5ステップ設計と大きな文字・ボタンで現場でもかんたん操作",
-        "3連続撮影の多数決＋薄い印字対応ロジック＋端末内「見本追加」学習機能",
+        "Androidアプリ版に加え、iPhone・iPad・PCでそのまま使えるWebアプリ（PWA・日英切替対応）を提供",
         "要確認セルを色とアイコン（✓・⚠・✕）で強調し、元の写真を見ながら素早く修正",
         "従業員別の勤怠Excel出力（出勤・休憩・退勤を自動割り当て）＆月次ZIP一括作成",
         "C20（21日〜翌20日）・Eカード（1日〜末日）に対応",
-        "インターネット権限なし・完全ローカル処理で勤怠データを安全に保護"
+        "完全端末内処理（オフライン動作）で撮影したカード画像や氏名データを外部送信せず安全に保護"
       ],
       "changelog": [
+        {
+          "version": "Web PWA v3 / Android 0.13.3",
+          "date": "2026-12-13",
+          "changes": [
+            "iPhone・iPad・PC向けWeb版（PWA）を公開（日本語・英語対応、完全端末内オフライン処理）",
+            "Service Worker の Network-First 化により、オフライン動作と最新版の即時反映を両立"
+          ]
+        },
         {
           "version": "0.13-beta",
           "date": "2026-12-01",
@@ -88,33 +106,51 @@
           ]
         }
       ],
-      "privacySummary": "タイムカードOCRはインターネット権限を持たず、撮影したタイムカード画像や従業員氏名・勤怠Excelを外部サーバーへ送信することはありません。",
+      "privacySummary": "タイムカードOCRは Android版・Web版ともに撮影したタイムカード画像や従業員氏名・勤怠Excelを外部サーバーへ一切送信せず、すべて端末内だけで完結します。",
       "privacyDetails": [
-        "画像処理・文字認識・Excel/ZIP生成はすべて端末内でオフライン実行されます。",
+        "画像処理・文字認識・Excel/ZIP生成はすべてお使いの端末内（Androidアプリ内／ブラウザ内）で完結します。",
         "外部へのデータ送信、広告表示、トラッキングは一切ありません。"
       ],
       "permissions": [
         "カメラ（タイムカード撮影およびライト切替のため）"
+      ],
+      "faq": [
+        {
+          "q": "iPhone や iPad でも使えますか？",
+          "a": "はい。「Webアプリを開く（iPhone / PC）」ボタンから Safari でそのまま利用できます。Safari の共有ボタン →「ホーム画面に追加」をしておくと、通常のアプリのようにすぐ起動できます。"
+        },
+        {
+          "q": "Web版でもタイムカードの写真や氏名はサーバーに送信されませんか？",
+          "a": "送信されません。画像処理（OpenCV）からExcel・ZIP作成まで、すべてブラウザ内部だけで処理される完全端末内設計です。"
+        }
       ]
     },
     "en": {
       "name": "Timecard OCR",
-      "subtitle": "Scan Paper Timecards to Excel & Monthly ZIP — 100% Offline",
-      "shortDescription": "Photograph paper timecards (Japanese C20 / E-card formats) with 3-shot voting OCR, quickly verify highlighted cells, and export per-employee Excel sheets bundled as a monthly ZIP.",
+      "subtitle": "Scan Paper Timecards to Excel & Monthly ZIP (Android & iPhone/Web)",
+      "shortDescription": "Photograph paper timecards (Japanese C20 / E-card formats), verify highlighted cells next to the original photo, and export per-employee Excel sheets & monthly ZIP — now available on Android and iPhone/iPad/PC Web App (PWA).",
       "description": [
-        "Timecard OCR streamlines monthly paper timecard tallying for small businesses completely offline on your Android device.",
-        "A clear 5-step guided flow walks through Month, Employee Name, Card Type, 3-shot Capture, and Verification. Faint-print detection and multi-shot voting improve accuracy, while uncertain cells are clearly highlighted in yellow alongside the original photo.",
-        "Exports individual attendance Excel spreadsheets and bundles an entire team's monthly sheets into a single ZIP archive—with zero internet permission so employee records never leave your device."
+        "Timecard OCR streamlines monthly paper timecard tallying for small businesses completely on-device.",
+        "A clear 5-step guided flow walks through Month, Employee Name, Card Type, Capture, and Verification. Faint-print detection improves accuracy, while uncertain cells are clearly highlighted in yellow alongside the original photo.",
+        "Exports individual attendance Excel spreadsheets and bundles an entire team's monthly sheets into a single ZIP archive. In addition to the Android app, a free 100% on-device Web App (PWA with Japanese & English UI) runs directly on iPhone, iPad, and desktop browsers."
       ],
       "features": [
         "Clear 5-step guided workflow with large text and accessible buttons",
-        "3-shot majority voting OCR, faint-ink support, and on-device template learning",
+        "Available on Android plus an instant-launch Web App (PWA) for iPhone, iPad, and PC (Japanese & English UI)",
         "Color and icon badges (✓ / ⚠ / ✕) for instant review next to the original photo",
         "Automatic Excel attendance export per employee and one-tap monthly ZIP bundling",
         "Supports Japanese C20 and E-card paper timecard layouts",
-        "No internet permission — all OCR and payroll data stays strictly on device"
+        "100% on-device processing — scanned photos and employee records never leave your device"
       ],
       "changelog": [
+        {
+          "version": "Web PWA v3 / Android 0.13.3",
+          "date": "2026-12-13",
+          "changes": [
+            "Launched Web App (PWA) for iPhone, iPad, and PC with Japanese & English UI and 100% on-device OCR",
+            "Added Network-First Service Worker for instant updates with offline resilience"
+          ]
+        },
         {
           "version": "0.13-beta",
           "date": "2026-12-01",
@@ -124,13 +160,23 @@
           ]
         }
       ],
-      "privacySummary": "Timecard OCR does not request internet permission. All scanned timecard images, employee names, and generated Excel files stay strictly on your device.",
+      "privacySummary": "Both the Android app and Web App run 100% locally on your device. Scanned timecard images, employee names, and generated Excel/ZIP files are never uploaded to external servers.",
       "privacyDetails": [
-        "Computer vision, digit recognition, and Excel/ZIP creation run 100% locally on device.",
+        "Computer vision, digit recognition, and Excel/ZIP creation run strictly locally inside your device or browser.",
         "Zero external servers, zero ads, and zero analytics."
       ],
       "permissions": [
         "Camera (to capture paper timecards and toggle flash)"
+      ],
+      "faq": [
+        {
+          "q": "Can I use Timecard OCR on iPhone or iPad?",
+          "a": "Yes! Tap 'Open Web App (iPhone / PC)' to run it directly in Safari. You can also tap Share → 'Add to Home Screen' in Safari to launch it like a native app."
+        },
+        {
+          "q": "Does the Web App upload my photos or employee names to a server?",
+          "a": "No. OpenCV image processing, OCR, and Excel/ZIP generation all run locally inside your browser—nothing is ever transmitted to any server."
+        }
       ]
     }
   }
