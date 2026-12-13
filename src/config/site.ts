@@ -1,6 +1,10 @@
 export const SITE_CONFIG = {
   brandName: 'Tenoa Apps',
   developerName: 'Tenoa',
+  /** Legal / individual operator name displayed on Privacy Policy pages (Google Play compliance) */
+  operatorName: '宮﨑亮槙',
+  /** Official contact email address displayed on Privacy Policy pages */
+  contactEmail: 'tenoa.digital@gmail.com',
   /** Official GitHub repository URL */
   githubUrl: 'https://github.com/tenoadigital-ui/tenoa-apps',
   /**

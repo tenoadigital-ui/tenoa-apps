@@ -130,9 +130,14 @@ export const ja: Messages = {
     detailsTitle: '詳細ポリシー',
     permissionsTitle: '使用する端末権限',
     noPermissions: 'このアプリは特別な端末権限を使用しません。',
-    contactTitle: 'お問い合わせ',
+    policyChangesTitle: 'プライバシーポリシーの変更',
+    policyChangesBody:
+      '法令の変更や機能追加に伴い、本ポリシーの内容を改定する場合があります。重要な変更がある場合は本ページにて告知します。',
+    contactTitle: 'お問い合わせ先',
     contactBody:
-      '本プライバシーポリシーやデータの取り扱いに関するご質問は、Tenoa Apps 公式ページのお問い合わせ窓口よりご連絡ください。',
+      '本プライバシーポリシーやデータの取り扱いに関するご質問は、以下までご連絡ください。',
+    operatorLabel: '運営者名',
+    emailLabel: 'メールアドレス',
   },
   guide: {
     pageTitle: 'インストール方法ガイド',

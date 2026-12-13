@@ -92,8 +92,32 @@ const pageTitle = interpolate(t.privacy.pageTitle, { appName: content.name });
         </p>
       )}
 
+      <h2>{t.privacy.policyChangesTitle}</h2>
+      <p style="margin: 0 0 18px; color: var(--text-secondary);">{t.privacy.policyChangesBody}</p>
+
       <h2>{t.privacy.contactTitle}</h2>
-      <p style="margin: 0 0 16px; color: var(--text-secondary);">{t.privacy.contactBody}</p>
+      <p style="margin: 0 0 12px; color: var(--text-secondary);">{t.privacy.contactBody}</p>
+      <div
+        style="background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 16px; display: grid; gap: 6px; font-size: 0.95rem;"
+      >
+        <div>
+          <strong>{t.privacy.operatorLabel}{locale === 'ja' ? '：' : ': '}</strong>
+          <span>
+            {locale === 'ja'
+              ? `${SITE_CONFIG.operatorName}（${SITE_CONFIG.developerName}）`
+              : `${SITE_CONFIG.operatorName} (${SITE_CONFIG.developerName})`}
+          </span>
+        </div>
+        <div>
+          <strong>{t.privacy.emailLabel}{locale === 'ja' ? '：' : ': '}</strong>
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}`}
+            style="color: var(--brand); font-weight: 700; text-decoration: underline;"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>
+        </div>
+      </div>
       {SITE_CONFIG.contactUrl && (
         <p style="margin: 0 0 20px;">
           <a

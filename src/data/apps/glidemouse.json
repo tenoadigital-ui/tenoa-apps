@@ -8,7 +8,7 @@
   "accentColor": "#0284c7",
   "packageId": "jp.tenoa.glidemouse",
   "version": "1.0.0",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-13",
   "sizeLabel": "~5 MB",
   "supportedAppLanguages": ["en", "ja", "zh-Hans", "zh-Hant", "ko", "es", "fr", "de", "pt"],
   "safety": {
@@ -33,77 +33,136 @@
       "status": "coming-soon"
     }
   },
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": {
+        "ja": "assets/apps/glidemouse/screenshots/01-trackball-ja.png",
+        "en": "assets/apps/glidemouse/screenshots/01-trackball-en.png"
+      },
+      "alt": {
+        "ja": "慣性スピン＆エッジ振動対応トラックボールモード",
+        "en": "Inertia trackball mode with edge haptics"
+      },
+      "device": "phone"
+    },
+    {
+      "src": {
+        "ja": "assets/apps/glidemouse/screenshots/02-touchpad-ja.png",
+        "en": "assets/apps/glidemouse/screenshots/02-touchpad-en.png"
+      },
+      "alt": {
+        "ja": "ノートPC感覚のタッチパッドモード",
+        "en": "Laptop-style precision touchpad mode"
+      },
+      "device": "phone"
+    },
+    {
+      "src": {
+        "ja": "assets/apps/glidemouse/screenshots/03-connection-ja.png",
+        "en": "assets/apps/glidemouse/screenshots/03-connection-en.png"
+      },
+      "alt": {
+        "ja": "PCを自動判別するワンタップBluetooth接続画面",
+        "en": "One-tap Bluetooth connection with instant PC recognition"
+      },
+      "device": "phone"
+    },
+    {
+      "src": {
+        "ja": "assets/apps/glidemouse/screenshots/04-shortcuts-layout-ja.png",
+        "en": "assets/apps/glidemouse/screenshots/04-shortcuts-layout-en.png"
+      },
+      "alt": {
+        "ja": "ボタン配置カスタマイズ＆OS連動ショートカット設定",
+        "en": "Custom button layouts and OS-aware PC shortcuts"
+      },
+      "device": "phone"
+    },
+    {
+      "src": {
+        "ja": "assets/apps/glidemouse/screenshots/05-settings-tuning-ja.png",
+        "en": "assets/apps/glidemouse/screenshots/05-settings-tuning-en.png"
+      },
+      "alt": {
+        "ja": "感度・加速・慣性・スクロールの細かな調整画面",
+        "en": "Fine-tuned sensitivity, acceleration, inertia, and scroll settings"
+      },
+      "device": "phone"
+    }
+  ],
   "locales": {
     "ja": {
       "name": "GlideMouse",
       "subtitle": "PC側ソフト不要のBluetooth無線マウス＆トラックボール",
-      "shortDescription": "Android標準のBluetooth HIDでスマホをそのまま無線マウス＆慣性トラックボール化。PCへの専用ソフト導入不要・完全オフライン・広告ゼロ。",
+      "shortDescription": "PCソフト不要！スマホがBluetoothトラックボール＆タッチパッドに。慣性スピン・エッジ振動・ショートカット対応。完全オフライン＆広告ゼロ。",
       "description": [
-        "GlideMouse は、PC側に専用受信ソフトを一切インストールせず、Android標準の BluetoothHidDevice API を使ってスマートフォンを標準Bluetoothマウスとして使えるツールアプリです。",
-        "全面タッチパッドモードと、親指での精密操作・60Hzフリースピン慣性スクロールに対応したトラックボールモードをワンタップで切替可能。Windows・Mac・タブレット・Fire TVなど幅広い機器に直接つながります。",
-        "片手操作向けの専用縦スクロールバー（右・左・非表示）、ドラッグロック、切断時の全ボタン自動解放など、実用性を突き詰めた設計です。"
+        "GlideMouse は、PC側に専用受信ソフトやドライバを一切インストールせず、Android標準の Bluetooth HID プロファイルでスマートフォンをそのまま無線マウス＆トラックボールとして使えるツールアプリです。",
+        "慣性スピン＆エッジ振動（画面端に近づくほど振動が強くなる境界ガイド）に対応した「トラックボールモード」と、1本指移動・2本指スクロール・2本指右クリック・ダブルタップ＆ドラッグ対応の「タッチパッドモード」をワンタップで切り替え可能。Windows・macOS・Linux・Chromebook・タブレット等に直接つながります。",
+        "ペアリング済み機器からPCを自動判別して優先表示し、起動時自動接続にも対応。ボタン配置（下部・上部・左端・右端・左右入れ替え）や、中ボタン・3本指タップへのPCショートカット（戻る/進む/コピー/貼り付け/元に戻す等、Windows⇔macOS自動切替）まで自在にカスタマイズできます。"
       ],
       "features": [
-        "PC側ソフト一切不要 — 標準Bluetooth HID 3ボタン＋縦ホイールマウスとして直接接続",
-        "タッチパッドモード（1本指移動・タップクリック・2本指スクロール/右クリック）とトラックボールモードをワンタップ切替",
-        "親指特化トラックボール：ゆっくり精密操作＆勢いよく弾くと60Hz慣性回転＋触覚フィードバック",
-        "利き手対応の縦スクロールバー＆片手でウィンドウ移動できるドラッグロック",
-        "9言語UI対応・ネットワーク権限不要・位置情報権限不要・広告ゼロ"
+        "PC側ソフト一切不要 — 標準Bluetooth HIDマウスとしてWindows・Mac・Linux・タブレットに直接接続",
+        "慣性スピン＆エッジ振動対応のトラックボールモードと、ダブルタップ＆ドラッグ対応のタッチパッドモード",
+        "ペアリング済み機器からPCを自動判別して優先表示＆前回のPCへの起動時自動接続に対応",
+        "ボタン配置（下/上/左/右・左右入替）＆中ボタン/3本指タップのOS連動ショートカットを自在にカスタム",
+        "9言語UI対応・ネットワーク権限なし・位置情報権限なし・広告ゼロの完全オフライン設計"
       ],
       "changelog": [
         {
           "version": "1.0.0-beta",
-          "date": "2026-12-01",
+          "date": "2026-12-13",
           "changes": [
-            "Tenoa Apps 公式カタログへ初回掲載",
-            "タッチパッド／慣性トラックボール切替・9言語対応・完全オフライン設計"
+            "Play Store 向けアプリアイコン・日英スクリーンショット5枚を掲載",
+            "エッジ振動・ダブルタップ＆ドラッグ・PC自動判別・OS連動ショートカット対応"
           ]
         }
       ],
       "privacySummary": "GlideMouse はネットワーク権限も位置情報権限も一切持たない完全オフラインアプリです。Bluetooth経由のマウス操作信号のみを送信します。",
       "privacyDetails": [
-        "インターネット権限・位置情報権限は一切要求しません。",
-        "感度やスクロール設定は Jetpack DataStore により端末内のみに保存されます。",
-        "広告や外部送信機能は一切ありません。"
+        "インターネット権限・位置情報権限は一切要求しません。広告SDKや解析SDKもゼロです。",
+        "操作設定（感度・加速・慣性・スクロール・ボタン配置等）および前回接続したBluetoothデバイス名・アドレスのみを Jetpack DataStore で端末内に保存します（クラウド自動バックアップは無効）。",
+        "アプリのアンインストールまたは端末のストレージ消去により、保存された全設定データが削除されます。"
       ],
       "permissions": [
-        "Bluetooth接続（PC・タブレット等と標準Bluetooth HIDマウスとして接続するため）"
+        "Bluetooth（BLUETOOTH_CONNECT / BLUETOOTH_ADVERTISE：ペアリング済み機器の一覧取得、新規ペアリング検出、標準Bluetooth HIDマウス通信のため）",
+        "バイブレーション（VIBRATE：クリックやトラックボール操作・エッジ振動の触覚フィードバックのため／設定でOFF可）"
       ]
     },
     "en": {
       "name": "GlideMouse",
-      "subtitle": "Zero-Server Bluetooth Wireless Mouse & Inertia Trackball",
-      "shortDescription": "Turn your Android phone into a standard Bluetooth HID mouse and free-spin trackball—no companion software needed on Windows, Mac, tablets, or Fire TV.",
+      "subtitle": "Bluetooth HID Trackball & Touchpad — Zero PC Software",
+      "shortDescription": "Turn your Android phone into a Bluetooth HID trackball & touchpad for PC/Mac. Inertia spin, edge haptics, OS-aware shortcuts, 100% offline, and zero ads.",
       "description": [
-        "GlideMouse uses Android's built-in BluetoothHidDevice API so your phone pairs directly with PCs, Macs, tablets, and streaming devices as a standard wireless mouse—no receiver software required on the host.",
-        "Switch with one tap between a full-screen Touchpad mode (with two-finger scroll and right-click) and a thumb-friendly Trackball mode featuring precision low-speed control and 60Hz free-spin inertia with subtle haptics.",
-        "Designed for one-handed dark-mode comfort with a customizable left/right scroll rail, drag lock, and automatic button-release protection on disconnect."
+        "GlideMouse turns your Android phone into a responsive wireless trackball and touchpad for Windows, macOS, Linux, Chromebook, and tablets—with zero receiver software or drivers required on the host.",
+        "Switch with one tap between Trackball Mode (featuring 60Hz free-spin inertia and progressive edge haptics near screen boundaries) and laptop-style Touchpad Mode (1-finger move, tap-to-click, 2-finger scroll/right-click, and zero-lag double-tap-and-drag).",
+        "Automatically separates PCs from earbuds or watches in your paired list with optional auto-reconnect, customizable button placement (bottom/top/left/right and left-handed swap), and middle-button / 3-finger shortcuts that automatically adapt between Windows/Linux (Ctrl/Alt) and macOS (⌘)."
       ],
       "features": [
-        "Zero companion software on PC/Mac — connects directly via standard Bluetooth HID",
-        "One-tap toggle between Touchpad mode and 60Hz inertia Trackball mode",
-        "One-handed UI with left/right scroll rail, drag-lock toggle, and tactile feedback",
-        "Customizable cursor sensitivity, acceleration, inertia strength, and scroll direction",
+        "Zero companion software on PC/Mac — connects natively via standard Bluetooth HID",
+        "Inertia Trackball Mode with progressive edge haptics plus laptop-style Touchpad Mode with double-tap-and-drag",
+        "Instant PC recognition in paired Bluetooth devices with optional auto-reconnect on launch",
+        "Custom button placement (bottom/top/left/right) and OS-aware PC shortcuts (Back, Forward, Copy, Paste, Undo, Close Tab, Reload, Esc)",
         "9 UI languages, zero ads, no internet permission, and no location permission"
       ],
       "changelog": [
         {
           "version": "1.0.0-beta",
-          "date": "2026-12-01",
+          "date": "2026-12-13",
           "changes": [
-            "Initial listing on Tenoa Apps",
-            "Touchpad & inertia trackball modes, 9 languages, and 100% offline Bluetooth HID operation"
+            "Added official 512px icon and 5 localized EN/JA screenshots",
+            "Includes edge haptics, double-tap-and-drag, instant PC recognition, and OS-aware shortcuts"
           ]
         }
       ],
       "privacySummary": "GlideMouse has no internet permission and no location permission. It operates 100% offline and only sends standard Bluetooth HID mouse inputs to your paired device.",
       "privacyDetails": [
-        "No network access, no location access, no ads, and no telemetry.",
-        "All user preferences are stored locally via Android Jetpack DataStore."
+        "No internet permission, no location permission, zero ads, and zero analytics SDKs.",
+        "Only app preferences (sensitivity, acceleration, inertia, scroll, button layout) and the last connected Bluetooth device name/address are stored locally via Android Jetpack DataStore (cloud auto-backup disabled).",
+        "Uninstalling the app or clearing app storage removes all locally stored preferences."
       ],
       "permissions": [
-        "Bluetooth (to pair and send standard HID mouse input to your host device)"
+        "Bluetooth (BLUETOOTH_CONNECT / BLUETOOTH_ADVERTISE: to display paired devices, allow pairing discovery, and communicate as a standard Bluetooth HID mouse)",
+        "Vibration (VIBRATE: optional haptic feedback for clicks, trackball movement, and edge haptics)"
       ]
     }
   }

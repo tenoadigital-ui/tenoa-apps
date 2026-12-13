@@ -128,9 +128,14 @@ export const en = {
     detailsTitle: 'Policy Details',
     permissionsTitle: 'Device Permissions Used',
     noPermissions: 'This app requires no special device permissions.',
-    contactTitle: 'Contact',
+    policyChangesTitle: 'Changes to This Privacy Policy',
+    policyChangesBody:
+      'We may update this Privacy Policy from time to time due to legal changes or feature updates. Significant changes will be posted on this page.',
+    contactTitle: 'Contact Information',
     contactBody:
-      'If you have questions about this privacy policy or how this app handles data, please contact the developer via the official Tenoa Apps page.',
+      'If you have any questions about this Privacy Policy or how this app handles data, please contact us below.',
+    operatorLabel: 'Operator',
+    emailLabel: 'Email',
   },
   guide: {
     pageTitle: 'Install Guide',
@@ -300,8 +305,12 @@ export type Messages = {
     detailsTitle: string;
     permissionsTitle: string;
     noPermissions: string;
+    policyChangesTitle: string;
+    policyChangesBody: string;
     contactTitle: string;
     contactBody: string;
+    operatorLabel: string;
+    emailLabel: string;
   };
   guide: {
     pageTitle: string;
