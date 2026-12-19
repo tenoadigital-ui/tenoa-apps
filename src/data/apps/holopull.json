@@ -1,0 +1,194 @@
+{
+  "slug": "holopull",
+  "order": 70,
+  "featured": false,
+  "category": "tools",
+  "status": "beta",
+  "icon": "assets/apps/holopull/icon.png",
+  "accentColor": "#0891b2",
+  "packageId": "jp.tenoa.holopull",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19",
+  "sizeLabel": "~55 MB",
+  "supportedAppLanguages": ["ja", "en"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 10+",
+      "playStoreUrl": "",
+      "playBetaUrl": "",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": false,
+      "status": "coming-soon"
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/holopull/screenshots/01-auto-scan-holo-menu.png",
+      "alt": {
+        "ja": "空中ホロメニュー展開・オート巡回＆パー決定",
+        "en": "Floating air-gesture Holo Menu with Auto-Scan & Open-Palm Lock-On"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/holopull/screenshots/02-app-icons-shortcuts.png",
+      "alt": {
+        "ja": "アプリアイコン付きショートカット編集画面",
+        "en": "Full-color app icon shortcuts and custom action editor"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/holopull/screenshots/03-landscape-video-control.png",
+      "alt": {
+        "ja": "横画面2列コンパクト表示＆ダイレクト・メディア操作",
+        "en": "Compact 2-column landscape mode and direct palm media gestures"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/holopull/screenshots/04-smart-controls-settings.png",
+      "alt": {
+        "ja": "巡回スピード・起動ジェスチャー・テーマ設定画面",
+        "en": "Auto-scan speed, trigger gesture, and theme customization"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/holopull/screenshots/05-offline-privacy.png",
+      "alt": {
+        "ja": "INTERNET権限なし・完全オフライン端末内処理のプライバシー設計",
+        "en": "100% offline on-device processing with zero INTERNET permission"
+      },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "ホロプル（HoloPull）",
+      "subtitle": "画面に触らず手をかざすだけ。完全オフライン空中ホロメニュー",
+      "shortDescription": "料理中や動画視聴中に便利！内カメラの空中ジェスチャーで半透明ホロメニューを展開。オート巡回×パー決定、完全オフライン＆広告ゼロ。",
+      "description": [
+        "ホロプル（HoloPull）は、料理中や洗い物中、食事しながらの動画視聴など「画面を触りたくないけれど操作したい」場面を、内カメラの空中ジェスチャーで解決する完全オフラインのオーバーレイメニューアプリです。",
+        "内カメラの前で手を上から下へスワイプすると、他のアプリの上に半透明のホロメニューが浮かび上がります。指が疲れにくい「オート巡回 × パー決定」方式を採用しており、自動で巡回するカーソルが目的の項目に来た瞬間に「パー」を見せるだけでロックオン決定できます（音量＋/−の連続調整や、横払いでの即クローズにも対応）。",
+        "よく使うアプリを実アイコン付きで最大5つまで登録できるほか、再生/一時停止・次の曲・音量調整・明るさ切替・ライトON/OFFに対応。横画面時の2列コンパクト表示やメニューを開かずに使えるダイレクト・メディア操作、遠距離オート補正、純正カメラ起動時の自動一時停止など、毎日快適に使える工夫を凝縮しています。"
+      ],
+      "features": [
+        "内カメラの前で上から下へスワイプするだけで他アプリ上に空中ホロメニューを展開（2本指＋パー／パーのみ／2本指のみ選択可）",
+        "指が疲れない「オート巡回 × パー決定」（0.55秒〜1.50秒の速度調整・音量連続調整・横払いで即クローズ対応）",
+        "お気に入りアプリをフルカラーの実アイコン付きで最大5つ登録＋メディア再生・音量・明るさ・ライト操作",
+        "横画面の2列コンパクト表示＆メニューを開かずに使えるダイレクト・メディア操作（パー静止で再生/一時停止、左右スワイプで曲送り/戻し）",
+        "50〜80cm離れたキッチンでも反応しやすい遠距離オート補正、他カメラ起動時の自動一時停止、クイック設定タイル＆常駐通知の1タップON/OFF",
+        "INTERNET権限を明示的に除去した100%オフライン設計。手の認識AI推論は端末内のみで完結し、映像の保存・送信ゼロ＆広告ゼロ"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載",
+            "上から下スワイプで展開する空中ホロメニューとオート巡回×パー決定を搭載",
+            "実アイコン付きアプリショートカット、横画面2列コンパクト表示、ダイレクト・メディア操作に対応"
+          ]
+        }
+      ],
+      "privacySummary": "ホロプルは Android の INTERNET 権限を一切宣言しない完全オフラインアプリです。すべての手認識AI推論は端末内のみで完結し、カメラ映像の保存や外部送信は一切行いません。",
+      "privacyDetails": [
+        "本アプリは Android の INTERNET 権限および ACCESS_NETWORK_STATE 権限を明示的に除去しており、外部サーバーへのデータ送信、広告配信、利用状況トラッキングを一切行いません。",
+        "内カメラの低解像度映像フレームは、端末内メモリ上で MediaPipe HandLandmarker による手の21関節座標推定に使用した直後に破棄されます。画像・動画の保存、外部送信、ログ出力は一切行いません。",
+        "感度パラメータ、オート巡回設定、メニュー構成、省電力・演出設定のみを端末内の Jetpack DataStore に保存します（クラウド自動バックアップは無効化しています）。",
+        "アプリのアンインストールまたは端末のストレージ消去により、端末内に保存されたすべての設定データが削除されます。"
+      ],
+      "permissions": [
+        "カメラ（CAMERA：内カメラによる手のジェスチャー認識のためにのみ使用。映像の録画・保存・送信は一切行いません）",
+        "他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW：他アプリ使用中にホログラム風オーバーレイメニューを表示するため）",
+        "フォアグラウンドサービス（FOREGROUND_SERVICE_CAMERA）／通知（POST_NOTIFICATIONS）：バックグラウンド監視中に常駐ステータスと1タップ停止ボタンを通知バーへ表示するため",
+        "システム設定の変更（WRITE_SETTINGS・任意：メニューの「明るさ切替」アクションを実行する場合のみ使用）",
+        "ユーザー補助（AccessibilityService・任意：ユーザーが明示的に有効化した場合のみ、指定アプリ上でジェスチャーによるスクロール・戻る／ホーム・中央タップを実行。画面の文字内容取得 canRetrieveWindowContent は無効化しています）"
+      ],
+      "faq": [
+        {
+          "q": "カメラ映像が録画されたり外部に送信されたりしませんか？",
+          "a": "一切ありません。本アプリは INTERNET 権限自体を持たない完全オフライン設計で、カメラフレームは端末内メモリで手の座標推定に使われた直後に即時破棄されます。"
+        },
+        {
+          "q": "ユーザー補助（AccessibilityService）を有効にしなくても使えますか？",
+          "a": "はい。メニュー展開・オート巡回選択・アプリアイコン起動・音量／メディア／ライト操作といった主要機能はすべてユーザー補助権限なしで動作します。"
+        },
+        {
+          "q": "他のカメラアプリを使いたいときはどうなりますか？",
+          "a": "純正カメラなど他のカメラアプリが起動すると自動で一時停止し、カメラ終了後に自動で監視へ復帰します。また、通知バーやクイック設定タイルから1タップでいつでも停止できます。"
+        }
+      ]
+    },
+    "en": {
+      "name": "HoloPull",
+      "subtitle": "100% Offline Air-Gesture Holographic Overlay Menu",
+      "shortDescription": "Control your phone without touching the screen—perfect while cooking or watching videos. On-device air-gesture Holo Menu with Auto-Scan, 100% offline & zero ads.",
+      "description": [
+        "HoloPull lets you control your Android phone without touching the screen—ideal while cooking, washing dishes, eating, or watching videos hands-free.",
+        "Swipe downward in front of your front camera to summon a translucent holographic menu over any app. Designed with a fatigue-free Auto-Scan & Open-Palm Lock-On workflow: the highlight automatically scans through menu items so you simply show an open palm when your target is highlighted (hold palm for continuous volume adjustment, or sweep sideways to dismiss).",
+        "Pin up to 5 favorite apps with their real full-color icons alongside media playback, volume, brightness, and flashlight controls. Automatically adapts to a compact 2-column layout in landscape mode and supports direct palm media gestures, distance-invariant scaling (50–80 cm), auto-pause when another camera app opens, and 1-tap Quick Settings tile control."
+      ],
+      "features": [
+        "Pull down in mid-air in front of the front camera to float the Holo Menu over any app (2-Finger + Palm, Palm Only, or 2-Finger Only triggers)",
+        "Fatigue-free Auto-Scan & Open-Palm Lock-On (customizable 0.55s–1.50s scan speed, hold-to-repeat volume, sideways sweep to close)",
+        "Pin up to 5 favorite apps with real full-color icons plus Play/Pause, Next Track, Volume, Brightness, and Flashlight controls",
+        "Compact 2-column landscape mode plus Direct Media Gestures without opening the menu (hold open palm to Play/Pause, swipe left/right for tracks)",
+        "Distance-invariant scaling for 50–80 cm kitchen use, automatic pause when other camera apps open, and 1-tap Quick Settings tile / notification toggle",
+        "100% offline by design with INTERNET permission explicitly removed—all MediaPipe hand tracking runs strictly on-device with zero recording and zero ads"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "changes": [
+            "Initial listing on Tenoa Apps",
+            "Added air-gesture Holo Menu with Auto-Scan & Open-Palm Lock-On confirmation",
+            "Full-color app icon shortcuts, compact 2-column landscape layout, and direct palm media gestures"
+          ]
+        }
+      ],
+      "privacySummary": "HoloPull declares ZERO INTERNET permission and operates 100% offline. All hand-pose AI inference runs strictly on-device; camera frames are never recorded, stored, or transmitted.",
+      "privacyDetails": [
+        "HoloPull explicitly removes INTERNET and ACCESS_NETWORK_STATE permissions from its manifest, with zero external communication, zero ads, and zero analytics or tracking SDKs.",
+        "Low-resolution front camera frames are processed solely in volatile on-device memory via MediaPipe HandLandmarker to estimate 21 hand landmarks and are immediately discarded—no images or videos are ever saved, transmitted, or logged.",
+        "Only user preferences (sensitivity, auto-scan timing, menu items, and theme/power settings) are stored locally via Android Jetpack DataStore with cloud auto-backup disabled.",
+        "Uninstalling the app or clearing app storage removes all locally stored settings."
+      ],
+      "permissions": [
+        "Camera (CAMERA: used strictly for on-device front-camera hand gesture recognition; frames are never saved or sent)",
+        "Display over other apps (SYSTEM_ALERT_WINDOW: to show the floating holographic overlay menu over active apps)",
+        "Foreground Service (FOREGROUND_SERVICE_CAMERA) & Notifications (POST_NOTIFICATIONS): to display the active monitoring status and a 1-tap Stop button while monitoring is enabled",
+        "Modify system settings (WRITE_SETTINGS, optional: used only if you trigger the Brightness Toggle action)",
+        "Accessibility Service (AccessibilityService, optional: only when explicitly enabled by the user for touchless scroll, back/home, or center tap; window content reading canRetrieveWindowContent is disabled)"
+      ],
+      "faq": [
+        {
+          "q": "Are camera images ever recorded or uploaded?",
+          "a": "Never. HoloPull declares no INTERNET permission at all, and every camera frame is processed in on-device memory for hand landmark detection and discarded immediately."
+        },
+        {
+          "q": "Do I need to enable Accessibility Service?",
+          "a": "No. All core features—opening the Holo Menu, Auto-Scan selection, launching app shortcuts, and controlling media, volume, and flashlight—work without Accessibility Service."
+        },
+        {
+          "q": "What happens when I open my regular Camera app?",
+          "a": "HoloPull detects when another app needs the camera, automatically pauses monitoring, and resumes once you finish. You can also toggle monitoring anytime from the Quick Settings tile or notification."
+        }
+      ]
+    }
+  }
+}

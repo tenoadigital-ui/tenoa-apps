@@ -1,0 +1,222 @@
+{
+  "slug": "temoto-pad",
+  "order": 80,
+  "featured": false,
+  "category": "tools",
+  "status": "beta",
+  "icon": "assets/apps/temoto-pad/icon.png",
+  "accentColor": "#4f46e5",
+  "packageId": "app.temotopad.client",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19",
+  "sizeLabel": "~3 MB",
+  "supportedAppLanguages": ["ja"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 8.0+",
+      "playStoreUrl": "",
+      "playBetaUrl": "",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": true,
+      "minOs": "iOS / iPadOS Safari (No Install)",
+      "status": "browser-companion",
+      "pwaNote": {
+        "ja": "同じWi-Fi上のWindows PCサーバーが表示する接続用QRコードをiPhone / iPadの標準カメラで読み取るだけで、アプリを入れずにSafariからそのままマクロパッドとして利用できます。Safariの共有 →「ホーム画面に追加」で全画面アプリのように使えます。",
+        "en": "Scan the connection QR code shown by the Windows PC server on the same Wi-Fi using your iPhone / iPad camera to open Temoto Pad directly in Safari—no app install required. Tap Share → 'Add to Home Screen' for a full-screen app experience."
+      },
+      "cautionNote": {
+        "ja": "※ Android版・iPhone/iPad Safari版ともに、操作対象のWindows PC上で専用のローカルPCサーバーを起動して同じWi-Fi（またはUSB）で接続する必要があります。",
+        "en": "Note: Both the Android app and iPhone/iPad Safari PWA require running the lightweight local PC server on your Windows PC over the same Wi-Fi (or USB)."
+      }
+    },
+    "web": {
+      "available": true,
+      "note": {
+        "ja": "Windows PC側のブラウザ管理画面（/admin）からページ構成・ボタン配置・色・アイコン・自動切替対象アプリをGUIで自由に編集し、接続中のスマホ／タブレットへ即時配信できます。",
+        "en": "Customize pages, button grids, colors, icons, and active-app auto-switch rules in your PC browser (/admin) and push updates live to all connected phones and tablets."
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/temoto-pad/screenshots/01-home-deck.png",
+      "alt": {
+        "ja": "スマホがPCの専用ショートカットパッドになるホームデッキ画面",
+        "en": "Customizable PC shortcut deck on your phone"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/temoto-pad/screenshots/02-volume-mixer.png",
+      "alt": {
+        "ja": "PCのアプリ別音量を手元でスライダー調整できるミキサー画面",
+        "en": "Per-app Windows volume mixer and mute controls"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/temoto-pad/screenshots/03-auto-connect.png",
+      "alt": {
+        "ja": "同じWi-FiのPCを自動検出・QRコードでワンタップ接続",
+        "en": "Auto-discover PCs on local Wi-Fi and one-tap QR pairing"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/temoto-pad/screenshots/04-auto-switch.png",
+      "alt": {
+        "ja": "PCで使っているアプリに合わせて自動でページ切替",
+        "en": "Automatic deck page switching synced to your active PC app"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/temoto-pad/screenshots/05-pc-custom.png",
+      "alt": {
+        "ja": "PC管理画面からボタンやレイアウトを自由にカスタマイズ",
+        "en": "Visual button and layout customization via PC browser admin"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/temoto-pad/screenshots/06-tablet-deck.png",
+      "alt": {
+        "ja": "横画面・タブレット向けのデスク横コントロールパッド表示",
+        "en": "Landscape tablet control deck layout for your desk"
+      },
+      "device": "tablet"
+    },
+    {
+      "src": "assets/apps/temoto-pad/screenshots/07-tablet-mixer.png",
+      "alt": {
+        "ja": "タブレット横画面でのアプリ操作＆アプリ別音量ミキサー表示",
+        "en": "Landscape tablet view with instant per-app volume mixer"
+      },
+      "device": "tablet"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "てもとパッド（Temoto Pad）",
+      "subtitle": "スマホ・タブレットがPC専用の多機能マクロパッド＆音量ミキサーに",
+      "shortDescription": "同じWi-FiやUSBでWindows PCとつながる完全ローカル完結マクロパッド。アプリ別音量ミキサー、アクティブアプリ自動ページ切替、PC管理画面カスタム対応。",
+      "description": [
+        "てもとパッド（Temoto Pad）は、お手持ちのAndroidスマホやタブレット（さらにiPhone / iPad の Safari）を、Windows PC専用の多機能マクロパッド＆コントロールデッキに変える完全ローカル完結型ユーティリティです。",
+        "同じWi-Fi上のPCを自動検出またはQRコード読み取りで素早く接続でき、USB接続（adb reverse）にも対応。ショートカットキー実行・アプリ起動・定型文貼り付け・連続マクロ・サウンドボード・長押しアクションまで手元でワンタップ実行できます。",
+        "Windowsのアプリ別音量ミキサー、最前面アプリに応じた自動ページ切替、CPU / RAMリアルタイム表示、スマホからPCへのクリップボード／URL送信、生体認証ロック機能を搭載。クラウドや外部サーバーを一切使わず、自宅やオフィスのLAN内だけで安全・低遅延に動作します。"
+      ],
+      "features": [
+        "同じWi-Fi上のPC自動検出・QRコード読み取り・USB接続（adb reverse）に対応し、IP変更時も自動再検出",
+        "Windowsのマスター音量＆起動中アプリ別の音量スライダー・ミュートを手元でリアルタイム操作",
+        "PCの最前面アプリ（ブラウザ・エディタ・配信ソフト等）に合わせてデッキページを自動で切替",
+        "ホットキー・メディア操作・アプリ起動・URLオープン・日本語定型文貼り付け・連続マクロ・サウンドボード・長押し（500ms）アクション対応",
+        "CPU/RAM使用率タイル・作業タイマー・スマホからPCへのクリップボード＆URL送信・重要ボタンの生体認証保護を搭載",
+        "PCブラウザ管理画面（/admin）でボタン配置・色・アイコンを自由に編集して全端末へ即時配信。iPhone/iPad Safari PWA対応・クラウド不要＆広告ゼロ"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載",
+            "ローカルWi-Fi自動検出・QR接続・USB接続、アプリ別音量ミキサー、アクティブアプリ自動ページ切替を搭載",
+            "スマホ・横画面タブレット・iPhone/iPad Safari PWA に対応"
+          ]
+        }
+      ],
+      "privacySummary": "てもとパッドは外部クラウドサーバーや外部APIを一切使用せず、同一LAN（Wi-Fi）またはUSB上のユーザー自身のPCとだけ通信します。広告やトラッキングSDKもゼロです。",
+      "privacyDetails": [
+        "本アプリは外部サーバーへのデータ送信、広告配信、アクセス解析・トラッキングを一切行いません。",
+        "通信はユーザーが指定したローカルネットワーク（Wi-Fi）またはUSB上のPCサーバーとの間でのみ行われ、トークン（PIN）認証により保護されます。",
+        "接続先ホスト・ポート・トークン・表示設定のみを端末内の Jetpack DataStore に保存します（クラウド自動バックアップは無効化しています）。",
+        "アプリのアンインストールまたは端末のストレージ消去により、端末内に保存されたすべての接続情報と設定が削除されます。"
+      ],
+      "permissions": [
+        "ネットワーク接続（INTERNET：同じWi-FiまたはUSB上のローカルPCサーバーとのWebSocket / REST通信のためのみ使用。外部サーバーとは通信しません）",
+        "カメラ（CAMERA：PCサーバーが表示する接続用QRコードを読み取るためのみ使用。写真・動画の保存や送信は行いません）",
+        "バイブレーション（VIBRATE：ボタン押下時の触覚フィードバックのため）"
+      ],
+      "faq": [
+        {
+          "q": "インターネット回線やクラウドアカウントは必要ですか？",
+          "a": "いいえ。アカウント登録やクラウド契約は一切不要で、同じローカルWi-Fi（またはUSB接続）上のWindows PCと直接通信します。"
+        },
+        {
+          "q": "iPhone や iPad でも使えますか？",
+          "a": "はい。Windows PCサーバーが表示する接続用QRコードを標準カメラで読み取ってSafariで開くだけで、アプリを入れずに利用できます。「ホーム画面に追加」すると全画面アプリのように使えます。"
+        },
+        {
+          "q": "タブレットの横画面でも使えますか？",
+          "a": "はい。横画面レイアウトとタブレットの大画面に最適化されており、デスク横の常設コントロールパッドやアプリ別音量ミキサーとして快適に使えます。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Temoto Pad",
+      "subtitle": "Local Wi-Fi & USB PC Macro Deck & Per-App Volume Mixer",
+      "shortDescription": "Turn your phone or tablet into a dedicated Windows PC macro pad and per-app volume mixer over local Wi-Fi or USB. Active-app auto switching, zero cloud, zero ads.",
+      "description": [
+        "Temoto Pad transforms your Android phone, tablet, or iPhone/iPad (via Safari PWA) into a responsive wireless macro pad and control deck for your Windows PC—running 100% on your local network with zero cloud dependency.",
+        "Connect effortlessly via automatic local Wi-Fi PC discovery, QR code scanning, or ultra-low-latency USB (adb reverse). Trigger hotkeys, launch apps, paste canned text snippets, run multi-step macros, play soundboard clips, and assign secondary long-press actions.",
+        "Includes a live per-app Windows volume mixer, automatic deck page switching synced to your active PC window, real-time CPU/RAM monitor tiles, phone-to-PC clipboard/URL sharing, biometric confirmation for sensitive buttons, and a visual PC browser editor (/admin) that pushes layout changes instantaneously."
+      ],
+      "features": [
+        "Automatic local Wi-Fi PC discovery, instant QR code pairing, and low-latency USB (adb reverse) support",
+        "Live Windows master & per-app volume sliders and mute toggles right from your phone or tablet",
+        "Automatic page switching synced to the active Windows foreground app (browsers, editors, streaming tools, etc.)",
+        "Hotkeys, media controls, app launch, URL launch, text snippet paste, multi-step macros, soundboard clips, and 500ms long-press actions",
+        "Real-time CPU/RAM tiles, work timer, phone-to-PC clipboard & URL sender, and biometric lock for critical buttons",
+        "Visual PC browser editor (/admin) with live sync to Android, landscape tablets, and iPhone/iPad Safari PWA — zero cloud, zero ads"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "changes": [
+            "Initial listing on Tenoa Apps",
+            "Local Wi-Fi auto-discovery, QR pairing, USB support, per-app volume mixer, and active-app auto page switching",
+            "Optimized for phones, landscape tablets, and iPhone/iPad Safari PWA"
+          ]
+        }
+      ],
+      "privacySummary": "Temoto Pad uses zero cloud servers or external APIs. It communicates solely with your own Windows PC server over your local Wi-Fi or USB, with zero ads and zero analytics.",
+      "privacyDetails": [
+        "No external cloud servers, no advertisements, and no analytics or tracking SDKs.",
+        "All communication occurs strictly between your device and your own PC server over local Wi-Fi or USB, authenticated via your local token (PIN).",
+        "Only connection settings (host, port, token, UI preferences) are stored locally via Android Jetpack DataStore with cloud auto-backup disabled.",
+        "Uninstalling the app or clearing app storage deletes all saved connection details and preferences."
+      ],
+      "permissions": [
+        "Network access (INTERNET: used strictly for local WebSocket/REST communication with your Windows PC server over LAN or USB; never contacts external servers)",
+        "Camera (CAMERA: used solely to scan the local PC server's pairing QR code; no photos or videos are saved or uploaded)",
+        "Vibration (VIBRATE: optional tactile feedback when pressing deck buttons)"
+      ],
+      "faq": [
+        {
+          "q": "Does Temoto Pad require a cloud account or external internet?",
+          "a": "No. There is no account sign-up and no cloud relay—your device connects directly to your Windows PC over your local Wi-Fi or USB."
+        },
+        {
+          "q": "Can I use Temoto Pad on iPhone or iPad?",
+          "a": "Yes. Scan the connection QR code displayed by the Windows PC server using the built-in Camera app to open Temoto Pad in Safari with no app installation. Add it to your Home Screen for full-screen use."
+        },
+        {
+          "q": "Does it support landscape tablets?",
+          "a": "Yes. Temoto Pad adapts cleanly to landscape tablets, turning them into a permanent desktop control pad and per-app volume mixer."
+        }
+      ]
+    }
+  }
+}
