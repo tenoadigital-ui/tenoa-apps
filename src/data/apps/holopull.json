@@ -8,7 +8,7 @@
   "accentColor": "#0891b2",
   "packageId": "jp.tenoa.holopull",
   "version": "1.0.0",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "sizeLabel": "~55 MB",
   "supportedAppLanguages": ["ja", "en"],
   "safety": {
@@ -109,14 +109,14 @@
         "本アプリは Android の INTERNET 権限および ACCESS_NETWORK_STATE 権限を明示的に除去しており、外部サーバーへのデータ送信、広告配信、利用状況トラッキングを一切行いません。",
         "内カメラの低解像度映像フレームは、端末内メモリ上で MediaPipe HandLandmarker による手の21関節座標推定に使用した直後に破棄されます。画像・動画の保存、外部送信、ログ出力は一切行いません。",
         "感度パラメータ、オート巡回設定、メニュー構成、省電力・演出設定のみを端末内の Jetpack DataStore に保存します（クラウド自動バックアップは無効化しています）。",
+        "本アプリはユーザー補助権限（AccessibilityService）を使用しません。",
         "アプリのアンインストールまたは端末のストレージ消去により、端末内に保存されたすべての設定データが削除されます。"
       ],
       "permissions": [
         "カメラ（CAMERA：内カメラによる手のジェスチャー認識のためにのみ使用。映像の録画・保存・送信は一切行いません）",
         "他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW：他アプリ使用中にホログラム風オーバーレイメニューを表示するため）",
         "フォアグラウンドサービス（FOREGROUND_SERVICE_CAMERA）／通知（POST_NOTIFICATIONS）：バックグラウンド監視中に常駐ステータスと1タップ停止ボタンを通知バーへ表示するため",
-        "システム設定の変更（WRITE_SETTINGS・任意：メニューの「明るさ切替」アクションを実行する場合のみ使用）",
-        "ユーザー補助（AccessibilityService・任意：ユーザーが明示的に有効化した場合のみ、指定アプリ上でジェスチャーによるスクロール・戻る／ホーム・中央タップを実行。画面の文字内容取得 canRetrieveWindowContent は無効化しています）"
+        "システム設定の変更（WRITE_SETTINGS・任意：メニューの「明るさ切替」アクションを実行する場合のみ使用）"
       ],
       "faq": [
         {
@@ -124,8 +124,8 @@
           "a": "一切ありません。本アプリは INTERNET 権限自体を持たない完全オフライン設計で、カメラフレームは端末内メモリで手の座標推定に使われた直後に即時破棄されます。"
         },
         {
-          "q": "ユーザー補助（AccessibilityService）を有効にしなくても使えますか？",
-          "a": "はい。メニュー展開・オート巡回選択・アプリアイコン起動・音量／メディア／ライト操作といった主要機能はすべてユーザー補助権限なしで動作します。"
+          "q": "ユーザー補助（AccessibilityService）権限は必要ですか？",
+          "a": "いいえ。本アプリはユーザー補助権限（AccessibilityService）を一切使用しません。メニュー展開・オート巡回選択・アプリアイコン起動・音量／メディア／明るさ／ライト操作まですべてユーザー補助権限なしで動作します。"
         },
         {
           "q": "他のカメラアプリを使いたいときはどうなりますか？",
@@ -166,14 +166,14 @@
         "HoloPull explicitly removes INTERNET and ACCESS_NETWORK_STATE permissions from its manifest, with zero external communication, zero ads, and zero analytics or tracking SDKs.",
         "Low-resolution front camera frames are processed solely in volatile on-device memory via MediaPipe HandLandmarker to estimate 21 hand landmarks and are immediately discarded—no images or videos are ever saved, transmitted, or logged.",
         "Only user preferences (sensitivity, auto-scan timing, menu items, and theme/power settings) are stored locally via Android Jetpack DataStore with cloud auto-backup disabled.",
+        "HoloPull does not declare or use Android's AccessibilityService permission.",
         "Uninstalling the app or clearing app storage removes all locally stored settings."
       ],
       "permissions": [
         "Camera (CAMERA: used strictly for on-device front-camera hand gesture recognition; frames are never saved or sent)",
         "Display over other apps (SYSTEM_ALERT_WINDOW: to show the floating holographic overlay menu over active apps)",
         "Foreground Service (FOREGROUND_SERVICE_CAMERA) & Notifications (POST_NOTIFICATIONS): to display the active monitoring status and a 1-tap Stop button while monitoring is enabled",
-        "Modify system settings (WRITE_SETTINGS, optional: used only if you trigger the Brightness Toggle action)",
-        "Accessibility Service (AccessibilityService, optional: only when explicitly enabled by the user for touchless scroll, back/home, or center tap; window content reading canRetrieveWindowContent is disabled)"
+        "Modify system settings (WRITE_SETTINGS, optional: used only if you trigger the Brightness Toggle action)"
       ],
       "faq": [
         {
@@ -181,8 +181,8 @@
           "a": "Never. HoloPull declares no INTERNET permission at all, and every camera frame is processed in on-device memory for hand landmark detection and discarded immediately."
         },
         {
-          "q": "Do I need to enable Accessibility Service?",
-          "a": "No. All core features—opening the Holo Menu, Auto-Scan selection, launching app shortcuts, and controlling media, volume, and flashlight—work without Accessibility Service."
+          "q": "Does HoloPull use Accessibility Service?",
+          "a": "No. HoloPull does not declare or use Android's AccessibilityService permission at all. All features—opening the Holo Menu, Auto-Scan selection, launching app shortcuts, and controlling media, volume, brightness, and flashlight—work without it."
         },
         {
           "q": "What happens when I open my regular Camera app?",
