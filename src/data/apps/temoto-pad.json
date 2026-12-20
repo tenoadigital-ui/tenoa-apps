@@ -8,7 +8,7 @@
   "accentColor": "#4f46e5",
   "packageId": "app.temotopad.client",
   "version": "1.0.0",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "sizeLabel": "~3 MB",
   "supportedAppLanguages": ["ja"],
   "safety": {
@@ -22,7 +22,7 @@
       "available": true,
       "minOs": "Android 8.0+",
       "playStoreUrl": "",
-      "playBetaUrl": "",
+      "playBetaUrl": "https://play.google.com/store/apps/details?id=app.temotopad.client",
       "playBetaGroupUrl": "",
       "apkUrl": "",
       "apkSha256": "",
