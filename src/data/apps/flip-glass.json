@@ -1,0 +1,198 @@
+{
+  "slug": "flip-glass",
+  "order": 90,
+  "featured": false,
+  "category": "tools",
+  "status": "beta",
+  "icon": "assets/apps/flip-glass/icon.png",
+  "accentColor": "#c58f5b",
+  "packageId": "app.flipglass.timer",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-26",
+  "sizeLabel": "~1.1 MB",
+  "supportedAppLanguages": ["ja", "en"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 8.0+",
+      "playStoreUrl": "",
+      "playBetaUrl": "https://play.google.com/store/apps/details?id=app.flipglass.timer",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": false,
+      "status": "coming-soon"
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/flip-glass/screenshots/01-flip-start.png",
+      "alt": {
+        "ja": "スマホを180度ひっくり返すだけで始まるミニマルな砂時計メイン画面",
+        "en": "Minimalist hourglass main screen that starts with a 180-degree phone flip"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/flip-glass/screenshots/02-dark-oled.png",
+      "alt": {
+        "ja": "夜間や有機EL端末でも目にやさしいダークモード＆4色の砂カラーテーマ",
+        "en": "OLED dark theme with glowing sand and four customizable sand colors"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/flip-glass/screenshots/03-presets-custom.png",
+      "alt": {
+        "ja": "クイックプリセットと10秒〜60分のカスタム時間設定シート",
+        "en": "Quick presets and custom 10-second to 60-minute duration picker sheet"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/flip-glass/screenshots/04-smart-motion.png",
+      "alt": {
+        "ja": "リアル反転・画面伏せ一時停止・完了通知のカスタマイズ設定画面",
+        "en": "Settings for realistic flip reversal, face-down pause, and completion alerts"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/flip-glass/screenshots/05-offline-minimal.png",
+      "alt": {
+        "ja": "完全オフライン・広告ゼロ・実行時権限ダイアログなしのミニマル設計",
+        "en": "100% offline, zero ads, and zero runtime permission prompts"
+      },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "くるっと砂時計（FlipGlass）",
+      "subtitle": "スマホを180°ひっくり返すだけで始まるミニマルな砂時計",
+      "shortDescription": "実物の砂時計を置きたくない人のためのミニマル砂時計アプリ。ひっくり返すだけで即スタート、リアル反転・画面伏せ一時停止・完全オフライン＆広告ゼロ。",
+      "description": [
+        "くるっと砂時計（FlipGlass）は、「机の上に実物の砂時計を置きたくない」「細かいタイマー操作が面倒」という人のために生まれた、ひっくり返すだけで使えるミニマルな砂時計アプリです。",
+        "スマホを上下180°ひっくり返して約0.4秒キープするだけで、軽いクリック振動とともに砂が落ち始めます。デバウンスとヒステリシスを備えたセンサー設計により誤動作を抑えつつ、計測中に反転したときは本物の砂時計のように「すでに落ちた分の砂」だけを戻して落とすリアル反転モード（または毎回リセットモード）を選べます。",
+        "画面を下向きに伏せると一時停止・起こすと自動再開するほか、机に置いたまま使えるタップ操作にも対応。ライト／有機ELダークテーマ、4色の砂カラー、3段階のデジタル残り時間表示（非表示モード含む）、チャイム音・バイブレーション・やわらかい画面点滅通知を備え、通信権限ゼロ・完全オフライン・広告なしで静かに使えます。"
+      ],
+      "features": [
+        "スマホを180°ひっくり返すだけで即スタート（誤動作を防ぐデバウンス＆ヒステリシス設計、机上でのタップ操作にも対応）",
+        "計測中の反転で落ちた分の砂だけを戻す「リアル反転」と「常に最初からリセット」を切替可能",
+        "画面を下向きに伏せるだけで一時停止し、起こすと自動再開（設定でON/OFF切替可）",
+        "クイックプリセット（1・3・5・10・15・30分／編集可）＋10秒〜60分のカスタム時間設定＆前回時間の自動記憶",
+        "ライト／有機ELダーク／システム連動テーマ、4色の砂（サンドベージュ・オーシャンブルー・テラコッタ・ミントグリーン）、残り時間表示（大きく／控えめ／非表示）",
+        "控えめな内蔵チャイム音・バイブレーション・会議中向けのやわらかい画面点滅通知・砂落下時の微細ハプティクス対応",
+        "計測中のみ画面常時点灯（完了・停止後30秒で自動スリープ復帰）、完全オフライン・広告ゼロ・実行時権限ダイアログなし"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載",
+            "180°反転スタート・リアル反転／毎回リセット切替・画面伏せ一時停止を搭載",
+            "ベクターCanvas砂時計描画、ライト／有機ELダークテーマ、4色の砂カラー、内蔵チャイム・振動・画面点滅通知、日英ローカライズに対応"
+          ]
+        }
+      ],
+      "privacySummary": "くるっと砂時計（FlipGlass）はインターネット通信権限を一切持たない完全オフラインアプリです。広告・アクセス解析・個人情報の収集や外部送信を一切行いません。",
+      "privacyDetails": [
+        "本アプリは Android の INTERNET 権限およびネットワーク関連権限を一切宣言しておらず、外部サーバーへのデータ送信、広告配信、アクセス解析・トラッキングを一切行いません。",
+        "重力センサー（非対応端末は加速度センサー）の数値は、180°反転・画面伏せ・傾き演出の判定のために端末内メモリ上でのみリアルタイム処理され、保存・記録・送信されることは一切ありません。",
+        "選択した時間、カスタムプリセット、テーマ・砂の色、通知設定のみを端末内の Jetpack DataStore に保存します（クラウド自動バックアップは無効化しています）。",
+        "実行時に許可を求める危険権限（位置情報・カメラ・マイク・連絡先・ストレージ等）は一切使用しません。",
+        "アプリのアンインストールまたは端末のストレージ消去により、端末内に保存されたすべての設定データが完全に削除されます。"
+      ],
+      "permissions": [
+        "バイブレーション（VIBRATE：180°反転時のクリック感、完了時のパターン振動、任意の砂落下ハプティクスのためのみ使用。実行時許可ダイアログは表示されません）"
+      ],
+      "faq": [
+        {
+          "q": "インターネット接続やアカウント登録は必要ですか？",
+          "a": "いいえ。通信権限自体を持たない完全オフライン設計のため、アカウント登録不要・広告ゼロで、インストール後すぐに使えます。"
+        },
+        {
+          "q": "スマホを机に置いたままひっくり返さずに使うこともできますか？",
+          "a": "はい。砂時計の画面タップや下部の補助ボタンでスタート・一時停止・再開・リセットができます。"
+        },
+        {
+          "q": "計測中に画面が暗くなって止まってしまいませんか？",
+          "a": "計測中（砂が落ちている間）のみ自動で画面を常時点灯します。完了・一時停止・待機状態になって30秒経つと自動で通常のスリープ制御に戻る省電力設計です。"
+        },
+        {
+          "q": "音を鳴らせない会議中や図書館でも使えますか？",
+          "a": "はい。設定シートからチャイム音をOFFにし、バイブレーションや「画面のやわらかい点滅」だけをONにして静かに完了を確認できます。"
+        }
+      ]
+    },
+    "en": {
+      "name": "FlipGlass",
+      "subtitle": "Minimalist Hourglass — Just Flip Your Phone 180° to Start",
+      "shortDescription": "A calm, tactile hourglass timer for a clutter-free desk. Flip upside down to start, realistic sand reversal, face-down pause, 100% offline & zero ads.",
+      "description": [
+        "FlipGlass is a minimalist hourglass app designed for anyone who wants the effortless calm of a real sandglass without cluttering their desk or fumbling with tiny timer buttons.",
+        "Simply turn your phone 180° upside down and hold briefly (~0.4s) to start counting down with a subtle tactile click. Built with debouncing and angle hysteresis to prevent accidental triggers, FlipGlass also supports realistic mid-run reversal—letting only the already-fallen sand flow back like real glass—or always resetting to full duration.",
+        "Place your phone face down to pause and lift to resume automatically, or tap the hourglass when keeping your device on a desk. Customize light or OLED dark mode, 4 sand colors, 3 digital time display styles (including pure sand-only mode), and gentle chime, vibration, or soft screen-flash completion alerts—100% offline with zero ads and zero runtime permission dialogs."
+      ],
+      "features": [
+        "Flip your phone 180° upside down to start immediately (with debounce & hysteresis protection, plus desk-friendly tap controls)",
+        "Switch between Realistic reversal (only fallen sand flows back) and Always Reset on mid-run flips",
+        "Place screen face down to pause automatically and lift to resume (can be toggled in settings)",
+        "Customizable quick presets (1 / 3 / 5 / 10 / 15 / 30 min) plus 10s–60m custom durations with automatic memory of your last choice",
+        "Light, OLED Dark, and System themes, 4 sand colors (Sand Beige, Ocean Blue, Terracotta, Mint Green), and Large / Subtle / Hidden digital countdown modes",
+        "Built-in gentle glass chime, pattern vibration, silent-friendly soft screen flash, and optional subtle falling-sand haptics",
+        "Keeps screen awake only while running (auto-releases 30s after idle/pause/finish), 100% offline, zero ads, and zero runtime permission prompts"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-26",
+          "changes": [
+            "Initial listing on Tenoa Apps",
+            "180° flip start with debounce & hysteresis, realistic reversal vs. always-reset toggle, and face-down auto-pause",
+            "Pure vector Compose Canvas hourglass, Light/OLED Dark themes, 4 sand colors, built-in chime/vibration/flash alerts, and English/Japanese localization"
+          ]
+        }
+      ],
+      "privacySummary": "FlipGlass declares zero INTERNET permission and runs 100% offline. It contains no ads, no analytics, and never collects or transmits personal data.",
+      "privacyDetails": [
+        "FlipGlass does not declare Android INTERNET or network state permissions, and performs zero external network communication, advertising, or analytics tracking.",
+        "Gravity sensor readings (or accelerometer fallback) are processed strictly in volatile device memory in real time to detect 180° flips, face-down pauses, and subtle sand tilt—never stored, logged, or transmitted.",
+        "Only your timer duration, custom presets, theme/sand color, and alert preferences are saved locally in Android Jetpack DataStore with cloud auto-backup disabled.",
+        "No dangerous runtime permissions (location, camera, microphone, contacts, storage, etc.) are requested.",
+        "Uninstalling the app or clearing app storage completely removes all locally stored preferences."
+      ],
+      "permissions": [
+        "Vibration (VIBRATE: used solely for flip click confirmation, completion vibration patterns, and optional falling-sand haptics; requires no runtime permission dialog)"
+      ],
+      "faq": [
+        {
+          "q": "Does FlipGlass require an internet connection or account?",
+          "a": "No. FlipGlass declares no network permissions at all and runs 100% offline with zero ads and zero sign-up."
+        },
+        {
+          "q": "Can I use it while keeping my phone flat on a desk?",
+          "a": "Yes. You can tap the hourglass or use the subtle play/pause and reset buttons at the bottom anytime."
+        },
+        {
+          "q": "Will my screen turn off while the sand is falling?",
+          "a": "FlipGlass keeps the screen awake only while the timer is actively running, then automatically returns to normal sleep control 30 seconds after pausing, resetting, or finishing."
+        },
+        {
+          "q": "Can I use it silently in meetings or a library?",
+          "a": "Yes. Turn off the chime in Settings and rely on gentle vibration or the soft breathing screen flash instead."
+        }
+      ]
+    }
+  }
+}
