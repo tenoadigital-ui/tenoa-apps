@@ -7,8 +7,8 @@
   "icon": "assets/apps/temoto-pad/icon.png",
   "accentColor": "#4f46e5",
   "packageId": "app.temotopad.client",
-  "version": "1.0.0",
-  "updatedAt": "2026-12-20",
+  "version": "1.0.1",
+  "updatedAt": "2026-12-26",
   "sizeLabel": "~3 MB",
   "supportedAppLanguages": ["ja"],
   "safety": {
@@ -37,8 +37,8 @@
         "en": "Scan the connection QR code shown by the Windows PC server on the same Wi-Fi using your iPhone / iPad camera to open Temoto Pad directly in Safari—no app install required. Tap Share → 'Add to Home Screen' for a full-screen app experience."
       },
       "cautionNote": {
-        "ja": "※ Android版・iPhone/iPad Safari版ともに、操作対象のWindows PC上で専用のローカルPCサーバーを起動して同じWi-Fi（またはUSB）で接続する必要があります。",
-        "en": "Note: Both the Android app and iPhone/iPad Safari PWA require running the lightweight local PC server on your Windows PC over the same Wi-Fi (or USB)."
+        "ja": "※ Android版・iPhone/iPad Safari版ともに、操作対象のWindows PC上で専用のローカルPCサーバー（TemotoPad.exe）を起動して同じWi-Fi（またはUSB）で接続する必要があります。",
+        "en": "Note: Both the Android app and iPhone/iPad Safari PWA require running the local Windows PC server (TemotoPad.exe) on your PC over the same Wi-Fi (or USB)."
       }
     },
     "web": {
@@ -127,6 +127,15 @@
       ],
       "changelog": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "changes": [
+            "Windows PCサーバーの単一実行ファイル（TemotoPad.exe）ビルドに対応（Python不要で起動可能）",
+            "タスクトレイのスタートアップ登録・データフォルダ管理を改善",
+            "プライバシーポリシーおよび権限説明を更新"
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-19",
           "changes": [
@@ -139,19 +148,26 @@
       "privacySummary": "てもとパッドは外部クラウドサーバーや外部APIを一切使用せず、同一LAN（Wi-Fi）またはUSB上のユーザー自身のPCとだけ通信します。広告やトラッキングSDKもゼロです。",
       "privacyDetails": [
         "本アプリは外部サーバーへのデータ送信、広告配信、アクセス解析・トラッキングを一切行いません。",
-        "通信はユーザーが指定したローカルネットワーク（Wi-Fi）またはUSB上のPCサーバーとの間でのみ行われ、トークン（PIN）認証により保護されます。",
+        "通信はユーザーが指定したローカルネットワーク（Wi-Fi）またはUSB上のPCサーバー（TemotoPad.exe）との間でのみ行われ、トークン（PIN）認証により保護されます。",
         "接続先ホスト・ポート・トークン・表示設定のみを端末内の Jetpack DataStore に保存します（クラウド自動バックアップは無効化しています）。",
+        "アプリ起動時ロック機能を有効にした場合、Android OS標準の生体認証（BiometricPrompt）のみを使用し、指紋・顔などの生体情報を本アプリが取得・保存・送信することはありません。",
+        "Windows PC側サーバーの設定（config.json）や音声ファイルは、ユーザー自身のPC内（%APPDATA%\\TemotoPad 等）にのみ保存されます。",
         "アプリのアンインストールまたは端末のストレージ消去により、端末内に保存されたすべての接続情報と設定が削除されます。"
       ],
       "permissions": [
         "ネットワーク接続（INTERNET：同じWi-FiまたはUSB上のローカルPCサーバーとのWebSocket / REST通信のためのみ使用。外部サーバーとは通信しません）",
         "カメラ（CAMERA：PCサーバーが表示する接続用QRコードを読み取るためのみ使用。写真・動画の保存や送信は行いません）",
+        "生体認証（USE_BIOMETRIC：アプリ起動時ロックをONにした場合のみ、OS標準の生体認証画面の呼び出しに使用。生体情報は取得しません）",
         "バイブレーション（VIBRATE：ボタン押下時の触覚フィードバックのため）"
       ],
       "faq": [
         {
           "q": "インターネット回線やクラウドアカウントは必要ですか？",
           "a": "いいえ。アカウント登録やクラウド契約は一切不要で、同じローカルWi-Fi（またはUSB接続）上のWindows PCと直接通信します。"
+        },
+        {
+          "q": "PC側でソフトの起動は必要ですか？",
+          "a": "はい。操作したいWindows PC上でローカルサーバー（TemotoPad.exe）を起動して同じWi-FiまたはUSBで接続します。単一EXEのためPythonなどの環境構築は不要です。"
         },
         {
           "q": "iPhone や iPad でも使えますか？",
@@ -182,6 +198,15 @@
       ],
       "changelog": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-26",
+          "changes": [
+            "Added standalone Windows executable (TemotoPad.exe) build support with no Python installation required",
+            "Improved Windows system tray startup registration and user data folder management",
+            "Updated privacy policy and permission disclosures"
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-19",
           "changes": [
@@ -194,19 +219,26 @@
       "privacySummary": "Temoto Pad uses zero cloud servers or external APIs. It communicates solely with your own Windows PC server over your local Wi-Fi or USB, with zero ads and zero analytics.",
       "privacyDetails": [
         "No external cloud servers, no advertisements, and no analytics or tracking SDKs.",
-        "All communication occurs strictly between your device and your own PC server over local Wi-Fi or USB, authenticated via your local token (PIN).",
+        "All communication occurs strictly between your device and your own Windows PC server (TemotoPad.exe) over local Wi-Fi or USB, authenticated via your local token (PIN).",
         "Only connection settings (host, port, token, UI preferences) are stored locally via Android Jetpack DataStore with cloud auto-backup disabled.",
+        "When the optional app-launch biometric lock is enabled, authentication is handled solely by Android OS BiometricPrompt; the app never accesses, stores, or transmits biometric data.",
+        "Windows PC server configuration (config.json) and soundboard files are stored strictly locally on your PC (e.g., %APPDATA%\\TemotoPad).",
         "Uninstalling the app or clearing app storage deletes all saved connection details and preferences."
       ],
       "permissions": [
         "Network access (INTERNET: used strictly for local WebSocket/REST communication with your Windows PC server over LAN or USB; never contacts external servers)",
         "Camera (CAMERA: used solely to scan the local PC server's pairing QR code; no photos or videos are saved or uploaded)",
+        "Biometric authentication (USE_BIOMETRIC: used only when the optional app-launch lock is enabled to invoke Android OS BiometricPrompt; biometric data is never accessed)",
         "Vibration (VIBRATE: optional tactile feedback when pressing deck buttons)"
       ],
       "faq": [
         {
           "q": "Does Temoto Pad require a cloud account or external internet?",
           "a": "No. There is no account sign-up and no cloud relay—your device connects directly to your Windows PC over your local Wi-Fi or USB."
+        },
+        {
+          "q": "Do I need to run software on my Windows PC?",
+          "a": "Yes. Run the standalone local server (TemotoPad.exe) on your Windows PC over the same Wi-Fi or USB—no Python setup is required."
         },
         {
           "q": "Can I use Temoto Pad on iPhone or iPad?",
