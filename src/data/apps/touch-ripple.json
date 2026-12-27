@@ -1,0 +1,208 @@
+{
+  "slug": "touch-ripple",
+  "order": 100,
+  "featured": false,
+  "category": "tools",
+  "status": "beta",
+  "icon": "assets/apps/touch-ripple/icon.png",
+  "accentColor": "#0284c7",
+  "packageId": "app.touchripple.overlay",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "sizeLabel": "~2.4 MB",
+  "supportedAppLanguages": ["ja", "en"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 10+",
+      "playStoreUrl": "",
+      "playBetaUrl": "https://play.google.com/store/apps/details?id=app.touchripple.overlay",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": false,
+      "status": "coming-soon"
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/touch-ripple/screenshots/01-system-ripple.png",
+      "alt": {
+        "ja": "普段の操作を邪魔せずタップ位置に波紋が広がるシステムワイド波紋オーバーレイ",
+        "en": "System-wide touch-through ripple overlay animating smoothly at tapped UI positions"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/touch-ripple/screenshots/02-fullscreen-wave.png",
+      "alt": {
+        "ja": "画面の端まで大きく広がる画面全体モードと3重さざ波スタイル",
+        "en": "Full-Screen Spread mode and Triple Wave ripple animation"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/touch-ripple/screenshots/03-custom-styles.png",
+      "alt": {
+        "ja": "5種類の波紋スタイル・5カラー・サイズや速度をリアルタイムプレビューで調整",
+        "en": "Customize 5 ripple styles, 5 colors, size, and speed with instant live preview"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/touch-ripple/screenshots/04-quick-tile-exclude.png",
+      "alt": {
+        "ja": "クイック設定タイルの1タップON/OFFとアプリごとの除外設定",
+        "en": "One-tap Quick Settings tile toggle and per-app Excluded Apps controls"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/touch-ripple/screenshots/05-offline-privacy.png",
+      "alt": {
+        "ja": "INTERNET権限なし・文字情報非取得・完全オフラインのプライバシー設計",
+        "en": "100% offline privacy design with zero INTERNET permission and no text reading"
+      },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "TouchRipple（タッチリップル）",
+      "subtitle": "タップするたび、心地よい波紋。完全オフラインのシステムワイド波紋オーバーレイ",
+      "shortDescription": "ホーム画面や他アプリでのタップ操作に、美しい波紋エフェクトをそっと重ねる視覚フィードバックアプリ。完全タッチ透過・画面全体モード・ゼロ待機省電力・完全オフライン＆広告ゼロ。",
+      "description": [
+        "TouchRipple（タッチリップル）は、ホーム画面や他のアプリでボタン・アイコン・フォルダなどをタップした位置に、美しい波紋アニメーションを重ねて表示するシステムワイドの視覚フィードバックアプリです。",
+        "Android 標準のユーザー補助オーバーレイ（TYPE_ACCESSIBILITY_OVERLAY）を採用しているため、追加の「他のアプリの上に重ねて表示」権限やPC接続は不要。すべてのタッチイベントを下のアプリへ完全に透過するため、普段のタップ・スワイプ・スクロール操作を一切妨げません。",
+        "1重リング・2重リング・3重さざ波・光彩グロー・塗りつぶしの5スタイル、5種類のカラープリセット、画面の端まで大きく広がる「画面全体に広げる」モード、サイズ・速度・不透明度・線の太さの調整まで、リアルタイムプレビューを見ながら自在にカスタマイズ可能。待機中は描画ループを完全停止するゼロ待機設計と、INTERNET 権限ゼロの完全オフライン構成で、軽快かつ安心して毎日使えます。"
+      ],
+      "features": [
+        "普段の操作を一切邪魔しない完全タッチ透過（FLAG_NOT_TOUCHABLE / FLAG_NOT_FOCUSABLE）のシステムワイド波紋オーバーレイ",
+        "5種類のスタイル（1重リング / 2重リング / 3重さざ波 / 光彩グロー / 塗りつぶし）と5カラー（シアン / ホワイト / ゴールド / 桜ピンク / ランダム）",
+        "タップ位置から画面の端まで大きく広がる「画面全体に広げる」モードと、サイズ・速度・不透明度・線幅の細かなカスタマイズ",
+        "設定画面上部のリアルタイムプレビューで、変更した波紋の見た目をその場ですぐに確認可能",
+        "通知シェードのクイック設定タイルから1タップでON/OFF切替、ゲームや動画アプリなどを指定できる「除外アプリ設定」を搭載",
+        "パスワード入力欄での自動抑止、待機時CPU負荷ほぼゼロのChoreographerオンデマンド描画、完全オフライン・広告ゼロ・追加の重ね表示権限不要"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-27",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載",
+            "完全タッチ透過のシステムワイド波紋オーバーレイ、5スタイル・5カラー、画面全体に広げるモード、リアルタイムプレビューを搭載",
+            "クイック設定タイル、除外アプリ設定、パスワード欄自動抑止、明白な開示ダイアログ、日英ローカライズに対応"
+          ]
+        }
+      ],
+      "privacySummary": "TouchRipple はインターネット通信権限（INTERNET）を一切持たない完全オフラインアプリです。AccessibilityService は波紋の描画位置と除外アプリ判定のみに使用し、入力文字・パスワード・画面内容の読み取り・保存・外部送信は一切行いません。",
+      "privacyDetails": [
+        "本アプリは Android の INTERNET 権限およびネットワーク関連権限を一切宣言しておらず、外部サーバーへのデータ送信、広告配信、アクセス解析・クラッシュ収集を一切行いません。",
+        "ユーザー補助サービス（AccessibilityService API）は以下の2つの目的のみに使用します：(1) タップ・長押しされたUI要素の画面座標（getBoundsInScreen）のみを取得して TYPE_ACCESSIBILITY_OVERLAY 上に波紋エフェクトを描画するため、(2) 前面アプリのパッケージ名（TYPE_WINDOW_STATE_CHANGED）のみを確認し、ユーザーが設定した「除外アプリ」の使用中は波紋描画を自動一時停止するため。",
+        "画面上のテキスト、入力内容、パスワード、個人情報、操作履歴の読み取り・収集・保存・ログ出力・外部送信は一切行いません。また、パスワード入力欄では波紋表示を自動的に抑止します。",
+        "ユーザー補助設定へ誘導する前には、必ずアプリ内で明白な開示（Prominent Disclosure）ダイアログを表示し、ユーザーの明示的な同意を得た場合のみ設定画面を開きます。",
+        "波紋の外観設定および除外アプリリストは端末内の Jetpack DataStore のみに保存され、クラウド自動バックアップおよび端末間転送は無効化（allowBackup=false）しています。",
+        "アプリのアンインストールまたは端末のストレージ消去により、端末内に保存されたすべての設定データが完全に削除されます。"
+      ],
+      "permissions": [
+        "ユーザー補助サービス（AccessibilityService / TYPE_ACCESSIBILITY_OVERLAY：タップされたUI要素の画面座標取得による波紋の透過描画と、除外アプリ判定のためのみ使用。文字情報やパスワードの取得・保存・送信は一切行いません。追加の SYSTEM_ALERT_WINDOW 権限も不要です）",
+        "インストール済みランチャーアプリの参照（AndroidManifest の <queries> による ACTION_MAIN / CATEGORY_LAUNCHER のみ：ユーザーが除外アプリ一覧から選択するためのみ使用。広域権限 QUERY_ALL_PACKAGES は使用しません）"
+      ],
+      "faq": [
+        {
+          "q": "なぜユーザー補助（AccessibilityService）を有効にする必要があるのですか？",
+          "a": "他のアプリ上でタップされたUI要素の位置を取得し、操作を妨げない透過オーバーレイ（TYPE_ACCESSIBILITY_OVERLAY）として波紋を描画するためです。文字情報やパスワードの読み取りは一切行わず、INTERNET 権限も持たない完全オフライン設計のため安心してご利用いただけます。"
+        },
+        {
+          "q": "波紋が表示されることで、他のアプリの操作やタップが反応しにくくなりませんか？",
+          "a": "いいえ。波紋オーバーレイは完全タッチ透過（FLAG_NOT_TOUCHABLE / FLAG_NOT_FOCUSABLE）で描画されるため、すべてのタッチイベントはそのまま下のアプリへ届きます。"
+        },
+        {
+          "q": "バッテリー消費は増えませんか？",
+          "a": "波紋が表示されている瞬間だけ描画フレームを動かし、アニメーションが終わると即座に描画ループを完全停止するゼロ待機設計です。さらに通信も行わないため、待機中のバッテリー消費はほとんどありません。"
+        },
+        {
+          "q": "Chrome などの Web ブラウザ内やゲーム内で波紋が出ないことがありますか？",
+          "a": "Android の仕様上、WebView／Chrome 内の Web コンテンツや独自の Canvas 描画を使う一部ゲームでは、標準のユーザー補助クリックイベントが発行されないため波紋が出ない場合があります。これは下のアプリの操作やプライバシーを保護するための安全な設計によるものです。"
+        },
+        {
+          "q": "特定のアプリ（ゲームや動画など）だけ波紋をオフにできますか？",
+          "a": "はい。設定画面の「除外アプリ設定」から対象アプリを選ぶと、そのアプリを開いている間だけ自動で一時停止します。また、通知パネルのクイック設定タイルからいつでも1タップで全体のON/OFFを切り替えられます。"
+        }
+      ]
+    },
+    "en": {
+      "name": "TouchRipple",
+      "subtitle": "Subtle System-Wide Touch Ripple Overlay — 100% Offline",
+      "shortDescription": "Add customizable, completely touch-through ripple animations wherever you tap across Android. Full-Screen Spread mode, zero-idle battery design, 100% offline & zero ads.",
+      "description": [
+        "TouchRipple is a lightweight visual feedback utility that renders subtle, customizable ripple animations at the position of tapped UI elements—across your home screen, folders, settings, and everyday apps.",
+        "Built on Android's TYPE_ACCESSIBILITY_OVERLAY, TouchRipple requires no separate 'Display over other apps' permission and no PC setup. Every overlay window is completely touch-through, so your taps, swipes, and scrolls pass directly to the app underneath without interference.",
+        "Choose from 5 ripple styles (Single Ring, Double Ring, Triple Wave, Soft Glow, and Fill Fade), 5 color presets, and Full-Screen Spread mode, fine-tuning radius, speed, opacity, and stroke width with an instant live preview. With a zero-idle Choreographer rendering loop and zero INTERNET permission, TouchRipple stays fast, power-efficient, and strictly private."
+      ],
+      "features": [
+        "Completely touch-through (FLAG_NOT_TOUCHABLE / FLAG_NOT_FOCUSABLE) system-wide ripple overlay that never blocks interactions",
+        "5 ripple styles (Single Ring, Double Ring, Triple Wave, Soft Glow, Fill Fade) and 5 color presets (Cyan, White, Gold, Sakura Pink, Random)",
+        "Full-Screen Spread mode that expands waves all the way across the screen, plus adjustable size, duration, opacity, and stroke width",
+        "Built-in interactive Live Preview area at the top of the settings screen to test appearance changes immediately",
+        "One-tap Quick Settings tile toggle and Excluded Apps manager to pause ripples automatically in games or video apps",
+        "Automatic suppression on password fields, zero-idle on-demand rendering loop, 100% offline with zero ads and no SYSTEM_ALERT_WINDOW permission"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-27",
+          "changes": [
+            "Initial listing on Tenoa Apps",
+            "Added touch-through system-wide ripple overlay, 5 ripple styles, 5 colors, Full-Screen Spread mode, and live preview",
+            "Added Quick Settings tile, Excluded Apps, automatic password-field suppression, Prominent Disclosure dialog, and English/Japanese localization"
+          ]
+        }
+      ],
+      "privacySummary": "TouchRipple declares ZERO INTERNET permission and runs 100% offline. AccessibilityService is used strictly to obtain tapped UI coordinates for ripple rendering and to check the foreground app package for Excluded Apps—never reading, storing, or transmitting text, passwords, or screen content.",
+      "privacyDetails": [
+        "TouchRipple does not declare Android INTERNET or network permissions and performs zero external server communication, advertising, analytics, or crash tracking.",
+        "The Android AccessibilityService API is used strictly for two purposes: (1) obtaining only the screen bounding box (getBoundsInScreen) of tapped or long-pressed UI elements to draw a touch-through visual ripple on TYPE_ACCESSIBILITY_OVERLAY, and (2) checking the foreground app package name (TYPE_WINDOW_STATE_CHANGED) to automatically pause ripples when using an app in your Excluded Apps list.",
+        "TouchRipple never reads, collects, logs, stores, or transmits text input, passwords, screen content, or personal data, and automatically suppresses ripples on password fields.",
+        "Before opening Android Accessibility settings, the app always displays a Prominent Disclosure dialog clearly explaining the purpose and requires explicit user consent.",
+        "Only visual customization settings and your Excluded Apps list are saved locally in Android Jetpack DataStore with cloud auto-backup and device transfer disabled (allowBackup=false).",
+        "Uninstalling the app or clearing app storage permanently removes all locally stored preferences."
+      ],
+      "permissions": [
+        "Accessibility Service (AccessibilityService / TYPE_ACCESSIBILITY_OVERLAY: used strictly to obtain tapped UI element bounds for touch-through ripple rendering and to check the foreground package against your Excluded Apps list. Never reads or sends text or passwords, and requires no separate SYSTEM_ALERT_WINDOW permission)",
+        "Launcher App Queries (AndroidManifest <queries> with ACTION_MAIN / CATEGORY_LAUNCHER only: used solely to populate the Excluded Apps picker; does not request QUERY_ALL_PACKAGES)"
+      ],
+      "faq": [
+        {
+          "q": "Why does TouchRipple need Accessibility Service permission?",
+          "a": "Accessibility Service allows TouchRipple to receive the screen coordinates of tapped UI elements and draw a completely touch-through visual overlay (TYPE_ACCESSIBILITY_OVERLAY) without interfering with taps. TouchRipple declares zero INTERNET permission and never reads or collects text or passwords."
+        },
+        {
+          "q": "Will the ripple overlay interfere with tapping or scrolling?",
+          "a": "No. The overlay window uses FLAG_NOT_TOUCHABLE and FLAG_NOT_FOCUSABLE so every touch event passes directly through to the app underneath."
+        },
+        {
+          "q": "Does TouchRipple drain the battery?",
+          "a": "TouchRipple uses an on-demand Choreographer loop that stops completely whenever no ripple is animating, combined with zero background network activity, keeping standby battery usage near zero."
+        },
+        {
+          "q": "Why don't ripples appear on some web pages inside Chrome or custom-rendered games?",
+          "a": "Some web content inside Chrome/WebView and custom-rendered game canvases do not emit standard Android accessibility click events. TouchRipple intentionally respects this platform boundary to keep touch input unobstructed and privacy intact."
+        },
+        {
+          "q": "Can I disable ripples for specific apps?",
+          "a": "Yes. Open 'Excluded Apps' in TouchRipple to automatically pause ripples whenever selected apps are in the foreground, or use the Quick Settings tile to toggle the effect globally in one tap."
+        }
+      ]
+    }
+  }
+}
