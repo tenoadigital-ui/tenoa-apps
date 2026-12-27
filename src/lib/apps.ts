@@ -10,6 +10,15 @@ export async function getAllApps(): Promise<AppData[]> {
   return entries.map((e) => e.data).sort((a, b) => a.order - b.order);
 }
 
+export function getLatestApp(apps: AppData[]): AppData | undefined {
+  if (apps.length === 0) return undefined;
+  return [...apps].sort((a, b) => {
+    const byDate = b.updatedAt.localeCompare(a.updatedAt);
+    if (byDate !== 0) return byDate;
+    return b.order - a.order;
+  })[0];
+}
+
 export function getAppLocaleContent(app: AppData, locale: Locale) {
   const picked = pickLocalized(app.locales, locale);
   if (!picked) {

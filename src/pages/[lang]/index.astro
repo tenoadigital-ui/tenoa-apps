@@ -6,10 +6,16 @@ import {
   interpolate,
   localePath,
   SUPPORTED_LOCALES,
+  withBase,
   type Locale,
 } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllApps } from '../../lib/apps';
+import {
+  getAllApps,
+  getAppLocaleContent,
+  getLatestApp,
+  hasPlayBetaOrStore,
+} from '../../lib/apps';
 
 export function getStaticPaths() {
   return SUPPORTED_LOCALES.map((lang) => ({
@@ -20,6 +26,33 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as Locale;
 const t = getMessages(locale);
 const apps = await getAllApps();
+const latestApp = getLatestApp(apps);
+const latestContent = latestApp ? getAppLocaleContent(latestApp, locale) : null;
+const latestCategoryLabel = latestApp
+  ? latestApp.category === 'senior-life'
+    ? t.store.categorySeniorLife
+    : latestApp.category === 'business'
+      ? t.store.categoryBusiness
+      : t.store.categoryTools
+  : '';
+const latestStatusBadge = latestApp
+  ? latestApp.status === 'release'
+    ? { label: t.badges.statusRelease, cls: 'badge-brand' }
+    : latestApp.status === 'beta'
+      ? { label: t.badges.statusBeta, cls: 'badge-blue' }
+      : { label: t.badges.statusPreview, cls: 'badge-amber' }
+  : null;
+const latestIosBadgeLabel = latestApp
+  ? latestApp.platforms.ios.status === 'browser-companion'
+    ? t.badges.iosBrowser
+    : latestApp.platforms.ios.status === 'pwa'
+      ? t.badges.iosPwa
+      : latestApp.platforms.ios.status === 'testflight'
+        ? t.badges.iosTestFlight
+        : latestApp.platforms.ios.status === 'release'
+          ? 'iPhone / iPad'
+          : null
+  : null;
 const featuredApps = apps.filter((app) => app.featured);
 ---
 
@@ -123,6 +156,68 @@ const featuredApps = apps.filter((app) => app.featured);
     </div>
   </section>
 
+  <!-- New Arrival Section (Latest 1 App) -->
+  {latestApp && latestContent && latestStatusBadge && (
+    <section class="section" data-new-arrival-section>
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{t.store.newArrivalTitle}</h2>
+        </div>
+
+        <a class="new-app-card" href={localePath(locale, `apps/${latestApp.slug}/`)}>
+          <img
+            class="app-icon app-icon-lg"
+            src={withBase(latestApp.icon)}
+            alt={latestContent.name}
+            width="92"
+            height="92"
+            loading="eager"
+          />
+
+          <div class="new-app-body">
+            <div class="new-app-meta-row">
+              <span class="badge badge-new">{t.store.newBadge}</span>
+              <span class:list={['badge', latestStatusBadge.cls]}>{latestStatusBadge.label}</span>
+              <span class="badge badge-neutral">{latestCategoryLabel}</span>
+              <span class="new-app-date">
+                {t.detail.updated}: {latestApp.updatedAt}
+              </span>
+            </div>
+            <h3 class="new-app-name">{latestContent.name}</h3>
+            <p class="new-app-subtitle">{latestContent.subtitle}</p>
+            <p class="new-app-desc">{latestContent.shortDescription}</p>
+            <div class="app-card-badges">
+              {latestApp.platforms.android.available && (
+                <span class="badge badge-brand">{t.badges.android}</span>
+              )}
+              {hasPlayBetaOrStore(latestApp) && (
+                <span class="badge badge-blue">
+                  {latestApp.platforms.android.playStoreUrl
+                    ? t.badges.playStore
+                    : t.badges.playBeta}
+                </span>
+              )}
+              {latestIosBadgeLabel && (
+                <span class="badge badge-purple">{latestIosBadgeLabel}</span>
+              )}
+              {latestApp.safety.offlineOnly && (
+                <span class="badge badge-neutral">{t.badges.offlineOnly}</span>
+              )}
+              {latestApp.safety.noAds && (
+                <span class="badge badge-neutral">{t.badges.noAds}</span>
+              )}
+            </div>
+          </div>
+
+          <div class="new-app-aside">
+            <span class="new-app-version">v{latestApp.version}</span>
+            <span class="btn btn-primary">{t.store.viewDetails} →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
   <!-- Featured Section -->
   {featuredApps.length > 0 && (
     <section class="section" data-featured-section>
@@ -130,7 +225,7 @@ const featuredApps = apps.filter((app) => app.featured);
         <div class="section-header">
           <h2 class="section-title">{t.store.featuredTitle}</h2>
         </div>
-        <div class="app-grid">
+        <div class="app-grid app-grid-featured">
           {featuredApps.map((app) => <AppCard app={app} locale={locale} />)}
         </div>
       </div>
@@ -191,6 +286,7 @@ const featuredApps = apps.filter((app) => app.featured);
     const platButtons = Array.from(document.querySelectorAll('[data-platform-filter]'));
     const grid = document.querySelector('[data-all-apps-grid]');
     const cards = grid ? Array.from(grid.querySelectorAll('[data-app-card]')) : [];
+    const newArrivalSection = document.querySelector('[data-new-arrival-section]');
     const featuredSection = document.querySelector('[data-featured-section]');
     const countEl = document.querySelector('[data-result-count]');
     const emptyState = document.querySelector('[data-empty-state]');
@@ -225,6 +321,9 @@ const featuredApps = apps.filter((app) => app.featured);
       }
 
       const isFiltering = activeCategory !== 'all' || activePlatform !== 'all' || Boolean(normalized);
+      if (newArrivalSection) {
+        newArrivalSection.classList.toggle('hidden', isFiltering);
+      }
       if (featuredSection) {
         featuredSection.classList.toggle('hidden', isFiltering);
       }

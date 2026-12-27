@@ -40,6 +40,8 @@ export const en = {
     platformAndroid: 'Android',
     platformPlayBeta: 'Google Play Beta',
     platformIosWeb: 'iPhone / Web',
+    newArrivalTitle: 'New Arrival',
+    newBadge: 'NEW',
     featuredTitle: 'Featured Apps',
     allAppsTitle: 'All Apps',
     resultCount: '{count} apps',
@@ -227,6 +229,8 @@ export type Messages = {
     platformAndroid: string;
     platformPlayBeta: string;
     platformIosWeb: string;
+    newArrivalTitle: string;
+    newBadge: string;
     featuredTitle: string;
     allAppsTitle: string;
     resultCount: string;

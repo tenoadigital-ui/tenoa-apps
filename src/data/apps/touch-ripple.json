@@ -1,7 +1,7 @@
 {
   "slug": "touch-ripple",
   "order": 100,
-  "featured": false,
+  "featured": true,
   "category": "tools",
   "status": "beta",
   "icon": "assets/apps/touch-ripple/icon.png",

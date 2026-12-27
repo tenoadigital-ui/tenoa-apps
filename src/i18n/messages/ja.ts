@@ -42,6 +42,8 @@ export const ja: Messages = {
     platformAndroid: 'Android',
     platformPlayBeta: 'Google Play β',
     platformIosWeb: 'iPhone / Web',
+    newArrivalTitle: '新着アプリ',
+    newBadge: 'NEW',
     featuredTitle: '注目のアプリ',
     allAppsTitle: 'すべてのアプリ',
     resultCount: '{count}件のアプリ',
