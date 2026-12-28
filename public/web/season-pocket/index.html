@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.open-meteo.com;" />
   <meta name="theme-color" content="#dbe8f5" />
   <title>きせつだまり - 季節がたまる癒やしアプリ</title>
   <style>
@@ -194,6 +194,16 @@
       border-radius: 999px;
       background: rgba(30, 41, 59, 0.1);
       color: var(--ink-body);
+    }
+
+    .weather-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      color: #0369a1;
+      white-space: nowrap;
     }
 
     #idle-time-label {
@@ -723,6 +733,69 @@
     .pill-toggle.on { background: #059669; color: #ffffff; }
     .pill-toggle.off { background: #e2e8f0; color: var(--ink-strong); }
 
+    .weather-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .weather-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .weather-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .weather-select-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .weather-select {
+      flex: 1;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-strong);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 7px 10px;
+      min-width: 0;
+    }
+
+    .weather-refresh-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .weather-refresh-btn:hover { background: #bae6fd; }
+    .weather-refresh-btn:disabled { opacity: 0.55; cursor: default; }
+
+    .weather-status-text {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
     .reset-row {
       padding-top: 10px;
       border-top: 1px solid #e2e8f0;
@@ -790,6 +863,7 @@
         <div class="season-meta">
           <div class="season-name-row">
             <span id="season-name">冬・雪</span>
+            <span id="weather-badge" class="weather-pill hidden"></span>
           </div>
           <div id="idle-time-label">すっきり</div>
         </div>
@@ -827,16 +901,15 @@
       </div>
     </div>
 
-    <!-- 中央のガイドメッセージ -->
+    <!-- 初回のみ表示するガイドメッセージ -->
     <div id="center-hint">
       <div class="glass hint-card">
-        <p id="hint-title">季節のたまり場</p>
+        <p id="hint-title">きせつだまり</p>
         <p id="hint-desc">
-          画面を閉じてしばらくスマホを休ませると、<br />次に開いたとき季節のものがふんわり積もっています。
+          画面を閉じてしばらく休ませると、<br />次に開いたとき季節のものがふんわり積もっています。
         </p>
         <div class="hint-actions">
-          <button id="btn-hint-zukan" type="button" class="hint-pill-btn">📖 図鑑を見る</button>
-          <button id="btn-hint-settings" type="button" class="hint-pill-btn secondary">⚙️ 設定</button>
+          <button id="btn-hint-dismiss" type="button" class="hint-pill-btn">はじめる</button>
         </div>
       </div>
     </div>
@@ -902,6 +975,23 @@
           <button id="btn-toggle-onetap" type="button" class="pill-toggle on" aria-pressed="true">ON</button>
         </div>
 
+        <div class="weather-card">
+          <div class="weather-card-head">
+            <div>
+              <div class="toggle-label">天気連動（地域選択・GPSなし）</div>
+              <div class="toggle-desc">雨・大雨・大雪・雷雨・雹を無音演出で再現（30分キャッシュ）</div>
+            </div>
+            <button id="btn-toggle-weather" type="button" class="pill-toggle off" aria-pressed="false">OFF</button>
+          </div>
+          <div id="weather-controls" class="weather-controls hidden">
+            <div class="weather-select-row">
+              <select id="select-weather-region" class="weather-select" aria-label="天気連動の地域を選択"></select>
+              <button id="btn-refresh-weather" type="button" class="weather-refresh-btn">今すぐ更新</button>
+            </div>
+            <div id="weather-status-text" class="weather-status-text">取得準備中…</div>
+          </div>
+        </div>
+
         <div class="reset-row">
           <span class="setting-help" style="margin:0">図鑑・放置データを初期化</span>
           <button id="btn-ask-reset" type="button" class="reset-btn">データリセット</button>
@@ -927,8 +1017,9 @@
 
   <script>
     /**
-     * きせつだまり - 完全オフライン完結Webアプリ
-     * - 外部CDN依存なし・CSP厳格適用・DOM安全構築
+     * きせつだまり - Webアプリ
+     * - 外部CDN・広告ゼロ・CSP厳格適用・DOM安全構築
+     * - 天気連動（任意・初期OFF）時のみ Open-Meteo HTTPS API へ手動選択地域の気象を取得（GPSなし）
      * - deltaTime対応60/120Hz均一アニメーション & 非表示時自動休止
      * - ドラッグ払い消し（線分補間）＋ワンタップ一括消去＋隠しキャラ全12種図鑑
      */
@@ -936,8 +1027,93 @@
       'use strict';
 
       // =========================================================================
-      // 1. 季節定義＆隠しキャラデータ（全12種）
+      // 1. 季節定義・天気定義（47都道府県）＆隠しキャラデータ（全12種）
       // =========================================================================
+      const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
+      const WEATHER_STALE_MAX_MS = 6 * 60 * 60 * 1000;
+
+      const WEATHER_REGIONS = [
+        { id: 'hokkaido', name: '北海道（札幌）', lat: 43.0642, lon: 141.3469 },
+        { id: 'aomori', name: '青森県（青森）', lat: 40.8244, lon: 140.7400 },
+        { id: 'iwate', name: '岩手県（盛岡）', lat: 39.7036, lon: 141.1527 },
+        { id: 'miyagi', name: '宮城県（仙台）', lat: 38.2688, lon: 140.8721 },
+        { id: 'akita', name: '秋田県（秋田）', lat: 39.7186, lon: 140.1024 },
+        { id: 'yamagata', name: '山形県（山形）', lat: 38.2404, lon: 140.3633 },
+        { id: 'fukushima', name: '福島県（福島）', lat: 37.7503, lon: 140.4676 },
+        { id: 'ibaraki', name: '茨城県（水戸）', lat: 36.3418, lon: 140.4468 },
+        { id: 'tochigi', name: '栃木県（宇都宮）', lat: 36.5658, lon: 139.8836 },
+        { id: 'gunma', name: '群馬県（前橋）', lat: 36.3911, lon: 139.0608 },
+        { id: 'saitama', name: '埼玉県（さいたま）', lat: 35.8569, lon: 139.6489 },
+        { id: 'chiba', name: '千葉県（千葉）', lat: 35.6047, lon: 140.1233 },
+        { id: 'tokyo', name: '東京都（東京）', lat: 35.6895, lon: 139.6917 },
+        { id: 'kanagawa', name: '神奈川県（横浜）', lat: 35.4478, lon: 139.6425 },
+        { id: 'niigata', name: '新潟県（新潟）', lat: 37.9026, lon: 139.0236 },
+        { id: 'toyama', name: '富山県（富山）', lat: 36.6953, lon: 137.2113 },
+        { id: 'ishikawa', name: '石川県（金沢）', lat: 36.5944, lon: 136.6256 },
+        { id: 'fukui', name: '福井県（福井）', lat: 36.0652, lon: 136.2216 },
+        { id: 'yamanashi', name: '山梨県（甲府）', lat: 35.6642, lon: 138.5684 },
+        { id: 'nagano', name: '長野県（長野）', lat: 36.6513, lon: 138.1810 },
+        { id: 'gifu', name: '岐阜県（岐阜）', lat: 35.3912, lon: 136.7223 },
+        { id: 'shizuoka', name: '静岡県（静岡）', lat: 34.9769, lon: 138.3831 },
+        { id: 'aichi', name: '愛知県（名古屋）', lat: 35.1802, lon: 136.9066 },
+        { id: 'mie', name: '三重県（津）', lat: 34.7303, lon: 136.5086 },
+        { id: 'shiga', name: '滋賀県（大津）', lat: 35.0045, lon: 135.8686 },
+        { id: 'kyoto', name: '京都府（京都）', lat: 35.0214, lon: 135.7556 },
+        { id: 'osaka', name: '大阪府（大阪）', lat: 34.6863, lon: 135.5200 },
+        { id: 'hyogo', name: '兵庫県（神戸）', lat: 34.6913, lon: 135.1830 },
+        { id: 'nara', name: '奈良県（奈良）', lat: 34.6851, lon: 135.8327 },
+        { id: 'wakayama', name: '和歌山県（和歌山）', lat: 34.2260, lon: 135.1675 },
+        { id: 'tottori', name: '鳥取県（鳥取）', lat: 35.5036, lon: 134.2383 },
+        { id: 'shimane', name: '島根県（松江）', lat: 35.4723, lon: 133.0505 },
+        { id: 'okayama', name: '岡山県（岡山）', lat: 34.6618, lon: 133.9344 },
+        { id: 'hiroshima', name: '広島県（広島）', lat: 34.3963, lon: 132.4596 },
+        { id: 'yamaguchi', name: '山口県（山口）', lat: 34.1858, lon: 131.4714 },
+        { id: 'tokushima', name: '徳島県（徳島）', lat: 34.0658, lon: 134.5593 },
+        { id: 'kagawa', name: '香川県（高松）', lat: 34.3401, lon: 134.0434 },
+        { id: 'ehime', name: '愛媛県（松山）', lat: 33.8416, lon: 132.7657 },
+        { id: 'kochi', name: '高知県（高知）', lat: 33.5597, lon: 133.5311 },
+        { id: 'fukuoka', name: '福岡県（福岡）', lat: 33.6064, lon: 130.4183 },
+        { id: 'saga', name: '佐賀県（佐賀）', lat: 33.2494, lon: 130.2988 },
+        { id: 'nagasaki', name: '長崎県（長崎）', lat: 32.7448, lon: 129.8737 },
+        { id: 'kumamoto', name: '熊本県（熊本）', lat: 32.7898, lon: 130.7417 },
+        { id: 'oita', name: '大分県（大分）', lat: 33.2382, lon: 131.6126 },
+        { id: 'miyazaki', name: '宮崎県（宮崎）', lat: 31.9111, lon: 131.4239 },
+        { id: 'kagoshima', name: '鹿児島県（鹿児島）', lat: 31.5602, lon: 130.5581 },
+        { id: 'okinawa', name: '沖縄県（那覇）', lat: 26.2124, lon: 127.6809 }
+      ];
+      const WEATHER_REGION_MAP = new Map(WEATHER_REGIONS.map((r) => [r.id, r]));
+
+      const WEATHER_CONDITIONS = {
+        clear: { label: '晴れ・くもり', icon: '☀️', speedMul: 1.0, pileMul: 1.0, ambientMul: 1.0 },
+        rain: { label: '雨', icon: '🌧️', speedMul: 1.25, pileMul: 1.0, ambientMul: 1.0 },
+        heavy_rain: { label: '大雨', icon: '☔', speedMul: 1.65, pileMul: 1.0, ambientMul: 1.1 },
+        snow: { label: '雪', icon: '❄️', speedMul: 1.35, pileMul: 1.15, ambientMul: 1.3 },
+        heavy_snow: { label: '大雪', icon: '🌨️', speedMul: 2.3, pileMul: 1.35, ambientMul: 1.8 },
+        thunderstorm: { label: '雷雨', icon: '⚡', speedMul: 1.75, pileMul: 1.0, ambientMul: 1.15 },
+        hail: { label: '雹', icon: '🧊', speedMul: 1.9, pileMul: 1.1, ambientMul: 1.2 }
+      };
+
+      function getWeatherRegion(id) {
+        return WEATHER_REGION_MAP.get(id) || WEATHER_REGION_MAP.get('tokyo');
+      }
+
+      function mapWmoToCondition(wmoCode, precipitationMm, snowfallCm, windKmh) {
+        if (wmoCode === 96 || wmoCode === 99 || wmoCode === 77) return 'hail';
+        if (wmoCode === 95) return 'thunderstorm';
+        if (wmoCode === 75 || wmoCode === 86) return 'heavy_snow';
+        if (wmoCode === 71 || wmoCode === 73 || wmoCode === 85) {
+          return (snowfallCm >= 1.5 || windKmh >= 28) ? 'heavy_snow' : 'snow';
+        }
+        if (wmoCode === 65 || wmoCode === 82) return 'heavy_rain';
+        if ((wmoCode >= 51 && wmoCode <= 67) || wmoCode === 80 || wmoCode === 81) {
+          return precipitationMm >= 7.0 ? 'heavy_rain' : 'rain';
+        }
+        if (snowfallCm >= 1.5) return 'heavy_snow';
+        if (snowfallCm > 0.1) return 'snow';
+        if (precipitationMm >= 7.0) return 'heavy_rain';
+        if (precipitationMm > 0.2) return 'rain';
+        return 'clear';
+      }
       const SEASONS = {
         winter: {
           id: 'winter',
@@ -1257,13 +1433,47 @@
         return 'autumn';
       }
 
+      function createDefaultWeather() {
+        return {
+          condition: 'clear',
+          wmoCode: 0,
+          precipitationMm: 0,
+          snowfallCm: 0,
+          windKmh: 0,
+          regionId: 'tokyo',
+          fetchedAtMs: 0
+        };
+      }
+
       function createDefaultState() {
         return {
           lastTimestamp: Date.now(),
           accumulatedMinutes: 0,
           soundEnabled: false,
           oneTapClearEnabled: true,
+          hasSeenIntro: false,
+          weatherSyncEnabled: false,
+          weatherRegionId: 'tokyo',
+          cachedWeather: createDefaultWeather(),
           discovered: {}
+        };
+      }
+
+      function sanitizeWeather(raw, fallbackRegionId) {
+        const base = createDefaultWeather();
+        base.regionId = WEATHER_REGION_MAP.has(fallbackRegionId) ? fallbackRegionId : 'tokyo';
+        if (!raw || typeof raw !== 'object') return base;
+        const cond = WEATHER_CONDITIONS[raw.condition] ? raw.condition : 'clear';
+        const regionId = WEATHER_REGION_MAP.has(raw.regionId) ? raw.regionId : base.regionId;
+        const fetchedAtMs = Number(raw.fetchedAtMs);
+        return {
+          condition: cond,
+          wmoCode: Number.isFinite(Number(raw.wmoCode)) ? Math.floor(Number(raw.wmoCode)) : 0,
+          precipitationMm: Number.isFinite(Number(raw.precipitationMm)) ? Math.max(0, Number(raw.precipitationMm)) : 0,
+          snowfallCm: Number.isFinite(Number(raw.snowfallCm)) ? Math.max(0, Number(raw.snowfallCm)) : 0,
+          windKmh: Number.isFinite(Number(raw.windKmh)) ? Math.max(0, Number(raw.windKmh)) : 0,
+          regionId,
+          fetchedAtMs: Number.isFinite(fetchedAtMs) && fetchedAtMs > 0 ? fetchedAtMs : 0
         };
       }
 
@@ -1298,11 +1508,17 @@
           const ts = Number(parsed.lastTimestamp);
           const safeTs = Number.isFinite(ts) && ts > 0 ? ts : Date.now();
 
+          const safeRegion = WEATHER_REGION_MAP.has(parsed.weatherRegionId) ? parsed.weatherRegionId : 'tokyo';
+
           return {
             lastTimestamp: safeTs,
             accumulatedMinutes: safeMins,
             soundEnabled: Boolean(parsed.soundEnabled),
             oneTapClearEnabled: parsed.oneTapClearEnabled === undefined ? true : Boolean(parsed.oneTapClearEnabled),
+            hasSeenIntro: Boolean(parsed.hasSeenIntro),
+            weatherSyncEnabled: Boolean(parsed.weatherSyncEnabled),
+            weatherRegionId: safeRegion,
+            cachedWeather: sanitizeWeather(parsed.cachedWeather, safeRegion),
             discovered: sanitizeDiscovered(parsed.discovered)
           };
         } catch (e) {
@@ -1311,6 +1527,82 @@
       }
 
       let state = loadState();
+      let isWeatherFetching = false;
+      let weatherErrorText = '';
+
+      function getActiveWeatherCondition() {
+        if (!state.weatherSyncEnabled) return 'clear';
+        const w = state.cachedWeather;
+        if (!w || !w.fetchedAtMs || w.regionId !== state.weatherRegionId) return 'clear';
+        if (Date.now() - w.fetchedAtMs > WEATHER_STALE_MAX_MS) return 'clear';
+        return WEATHER_CONDITIONS[w.condition] ? w.condition : 'clear';
+      }
+
+      function getActiveWeatherInfo() {
+        return WEATHER_CONDITIONS[getActiveWeatherCondition()] || WEATHER_CONDITIONS.clear;
+      }
+
+      async function refreshWeather(force) {
+        if (!state.weatherSyncEnabled || isWeatherFetching) return;
+        const w = state.cachedWeather;
+        const isFresh = w && w.fetchedAtMs > 0 &&
+          w.regionId === state.weatherRegionId &&
+          (Date.now() - w.fetchedAtMs) < WEATHER_CACHE_TTL_MS;
+        if (!force && isFresh) return;
+
+        const region = getWeatherRegion(state.weatherRegionId);
+        isWeatherFetching = true;
+        weatherErrorText = '';
+        renderSettingsUI();
+
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 3000) : null;
+
+        try {
+          const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(region.lat) +
+            '&longitude=' + encodeURIComponent(region.lon) +
+            '&current=weather_code,precipitation,snowfall,wind_speed_10m&timezone=auto';
+          const res = await fetch(url, {
+            method: 'GET',
+            cache: 'no-store',
+            signal: controller ? controller.signal : undefined
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const cur = data && data.current ? data.current : {};
+          const wmoCode = Math.floor(Number(cur.weather_code) || 0);
+          const precipitationMm = Math.max(0, Number(cur.precipitation) || 0);
+          const snowfallCm = Math.max(0, Number(cur.snowfall) || 0);
+          const windKmh = Math.max(0, Number(cur.wind_speed_10m) || 0);
+          const condition = mapWmoToCondition(wmoCode, precipitationMm, snowfallCm, windKmh);
+
+          const prevCond = getActiveWeatherCondition();
+          state.cachedWeather = {
+            condition,
+            wmoCode,
+            precipitationMm,
+            snowfallCm,
+            windKmh,
+            regionId: region.id,
+            fetchedAtMs: Date.now()
+          };
+          saveState();
+          if (prevCond !== condition) {
+            initAmbientParticles();
+            initWeatherEffects();
+            if (state.accumulatedMinutes > 0) {
+              rebuildPileFromMinutes(false);
+            }
+          }
+        } catch (err) {
+          weatherErrorText = '天気を取得できませんでした（前回のデータまたは通常演出を使用します）';
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
+          isWeatherFetching = false;
+          updateHeaderUI();
+          renderSettingsUI();
+        }
+      }
 
       function getActiveSeasonId() {
         return detectCurrentSeason();
@@ -1432,6 +1724,7 @@
 
       const elSeasonIcon = document.getElementById('season-icon');
       const elSeasonName = document.getElementById('season-name');
+      const elWeatherBadge = document.getElementById('weather-badge');
       const elIdleTime = document.getElementById('idle-time-label');
       const elBtnSound = document.getElementById('btn-sound');
       const elSoundIcon = document.getElementById('sound-icon');
@@ -1461,6 +1754,11 @@
       let ambientParticles = [];
       let piledParticles = [];
       let sparkles = [];
+      let weatherDrops = [];
+      let waterRipples = [];
+      let lightningAlpha = 0;
+      let lightningBolt = [];
+      let nextLightningAt = 0;
       let activeCharacter = null; // { data, nx, bottomOffset, x, y, size, uncovered, discovered, el }
       let toastTimer = null;
       let rafId = null;
@@ -1497,13 +1795,14 @@
           }
           if (activeCharacter) {
             positionActiveCharacter();
-            checkCharacterUncovered();
+            checkCharacterUncovered(false);
           }
         }
       }
 
       function initAmbientParticles() {
-        const count = 28;
+        const wInfo = getActiveWeatherInfo();
+        const count = Math.round(28 * wInfo.ambientMul);
         ambientParticles = [];
         for (let i = 0; i < count; i++) {
           ambientParticles.push(createAmbientParticle(true));
@@ -1512,22 +1811,99 @@
 
       function createAmbientParticle(randomY) {
         const seasonId = getActiveSeasonId();
-        const s = SEASONS[seasonId];
+        const wCond = getActiveWeatherCondition();
+        const wInfo = getActiveWeatherInfo();
+        const isSnowOverride = wCond === 'snow' || wCond === 'heavy_snow';
+        const effectiveSeason = isSnowOverride ? 'winter' : seasonId;
+        const s = SEASONS[effectiveSeason];
         const color = s.colors[Math.floor(Math.random() * s.colors.length)];
+        const baseVy = effectiveSeason === 'winter' ? 0.35 + Math.random() * 0.55 : 0.45 + Math.random() * 0.7;
         return {
           x: Math.random() * viewW,
           y: randomY ? Math.random() * viewH : -20 - Math.random() * 40,
-          size: seasonId === 'winter' ? 3 + Math.random() * 5 : 6 + Math.random() * 7,
-          vy: seasonId === 'winter' ? 0.35 + Math.random() * 0.55 : 0.45 + Math.random() * 0.7,
-          swayAmp: seasonId === 'winter' ? 0.3 + Math.random() * 0.4 : 0.6 + Math.random() * 0.9,
+          size: effectiveSeason === 'winter' ? 3 + Math.random() * 5 : 6 + Math.random() * 7,
+          vy: baseVy * wInfo.speedMul,
+          windVx: wCond === 'heavy_snow' ? -(1.4 + Math.random() * 1.1) : (wCond === 'thunderstorm' ? -0.9 : 0),
+          swayAmp: effectiveSeason === 'winter' ? 0.3 + Math.random() * 0.4 : 0.6 + Math.random() * 0.9,
           swayPhase: Math.random() * Math.PI * 2,
           swaySpeed: 0.012 + Math.random() * 0.015,
           rot: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.03,
           color,
           alpha: 0.55 + Math.random() * 0.4,
-          variant: Math.floor(Math.random() * 3)
+          variant: Math.floor(Math.random() * 3),
+          renderSeason: effectiveSeason
         };
+      }
+
+      function createWeatherDrop(kind, randomY) {
+        if (kind === 'hail') {
+          return {
+            kind: 'hail',
+            x: Math.random() * viewW,
+            y: randomY ? Math.random() * viewH : -16 - Math.random() * 80,
+            vx: -0.9 - Math.random() * 0.9,
+            vy: 8.5 + Math.random() * 4.5,
+            size: 3.4 + Math.random() * 3.0,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            bounced: false,
+            alpha: 0.88
+          };
+        }
+        const isHeavy = kind === 'heavy_rain';
+        return {
+          kind: 'rain',
+          x: Math.random() * (viewW + 80),
+          y: randomY ? Math.random() * viewH : -30 - Math.random() * 120,
+          vx: isHeavy ? -2.6 : -1.2,
+          vy: isHeavy ? 13.5 + Math.random() * 5.0 : 8.5 + Math.random() * 3.5,
+          len: isHeavy ? 20 + Math.random() * 16 : 13 + Math.random() * 10,
+          alpha: isHeavy ? 0.44 + Math.random() * 0.24 : 0.28 + Math.random() * 0.18
+        };
+      }
+
+      function initWeatherEffects() {
+        weatherDrops = [];
+        waterRipples = [];
+        lightningAlpha = 0;
+        lightningBolt = [];
+        const cond = getActiveWeatherCondition();
+        if (cond === 'rain') {
+          for (let i = 0; i < 34; i++) weatherDrops.push(createWeatherDrop('rain', true));
+        } else if (cond === 'heavy_rain' || cond === 'thunderstorm') {
+          for (let i = 0; i < 74; i++) weatherDrops.push(createWeatherDrop('heavy_rain', true));
+        } else if (cond === 'hail') {
+          for (let i = 0; i < 36; i++) weatherDrops.push(createWeatherDrop('hail', true));
+        }
+        const now = performance.now();
+        if (cond === 'thunderstorm') {
+          nextLightningAt = now + 2200 + Math.random() * 3600;
+        } else if (cond === 'hail') {
+          nextLightningAt = now + 5000 + Math.random() * 6500;
+        } else {
+          nextLightningAt = 0;
+        }
+      }
+
+      function triggerSilentLightning(now) {
+        lightningAlpha = 0.26;
+        const startX = viewW * (0.18 + Math.random() * 0.64);
+        const pts = [{ x: startX, y: 0 }];
+        let cx = startX;
+        let cy = 0;
+        const steps = 6;
+        const maxH = viewH * (0.34 + Math.random() * 0.18);
+        for (let i = 1; i <= steps; i++) {
+          cx += (Math.random() - 0.5) * 44;
+          cy = (maxH / steps) * i;
+          pts.push({ x: cx, y: cy });
+        }
+        lightningBolt = pts;
+        const cond = getActiveWeatherCondition();
+        nextLightningAt = cond === 'thunderstorm'
+          ? now + 3800 + Math.random() * 4800
+          : now + 7500 + Math.random() * 6500;
       }
 
       function rebuildPileFromMinutes(shouldRollCharacter) {
@@ -1541,9 +1917,11 @@
         }
 
         const seasonId = getActiveSeasonId();
+        const wInfo = getActiveWeatherInfo();
         const ratio = Math.min(1, mins / 360);
-        const count = Math.max(18, Math.min(280, Math.floor(30 + ratio * 250)));
-        const maxPileHeight = Math.min(viewH * 0.46, 75 + ratio * (viewH * 0.32));
+        const baseCount = Math.floor(30 + ratio * 250);
+        const count = Math.max(18, Math.min(340, Math.floor(baseCount * wInfo.pileMul)));
+        const maxPileHeight = Math.min(viewH * 0.50, (75 + ratio * (viewH * 0.32)) * wInfo.pileMul);
         const s = SEASONS[seasonId];
 
         for (let i = 0; i < count; i++) {
@@ -1571,7 +1949,7 @@
           rollHiddenCharacter(mins, maxPileHeight);
         } else if (activeCharacter) {
           positionActiveCharacter();
-          checkCharacterUncovered();
+          checkCharacterUncovered(false);
         }
 
         updateEmptyHints();
@@ -1643,7 +2021,7 @@
           hintBadge
         };
         positionActiveCharacter();
-        checkCharacterUncovered();
+        checkCharacterUncovered(false);
       }
 
       function positionActiveCharacter() {
@@ -1657,7 +2035,7 @@
         activeCharacter.el.style.top = (cy - activeCharacter.size / 2) + 'px';
       }
 
-      function checkCharacterUncovered() {
+      function checkCharacterUncovered(autoDiscover) {
         if (!activeCharacter || activeCharacter.discovered) return;
         let coverCount = 0;
         const radiusSq = 46 * 46;
@@ -1674,6 +2052,9 @@
         if (isNowUncovered !== activeCharacter.uncovered) {
           activeCharacter.uncovered = isNowUncovered;
           activeCharacter.hintBadge.classList.toggle('hidden', !isNowUncovered);
+        }
+        if (autoDiscover && isNowUncovered) {
+          triggerCharacterDiscovery();
         }
       }
 
@@ -1823,19 +2204,125 @@
         lastFrameTime = now;
 
         const seasonId = getActiveSeasonId();
+        const weatherCond = getActiveWeatherCondition();
 
         bgCtx.clearRect(0, 0, viewW, viewH);
+
+        // 無音の雷フラッシュ＆稲妻（雷雨・雹）
+        if ((weatherCond === 'thunderstorm' || weatherCond === 'hail') && nextLightningAt > 0 && now >= nextLightningAt) {
+          triggerSilentLightning(now);
+        }
+        if (lightningAlpha > 0.01) {
+          bgCtx.save();
+          bgCtx.fillStyle = 'rgba(224, 242, 254, ' + lightningAlpha.toFixed(3) + ')';
+          bgCtx.fillRect(0, 0, viewW, viewH);
+          if (lightningBolt.length > 1 && lightningAlpha > 0.07) {
+            bgCtx.strokeStyle = 'rgba(255, 255, 255, ' + Math.min(0.85, lightningAlpha * 3.1).toFixed(3) + ')';
+            bgCtx.lineWidth = 2.2;
+            bgCtx.lineJoin = 'round';
+            bgCtx.beginPath();
+            bgCtx.moveTo(lightningBolt[0].x, lightningBolt[0].y);
+            for (let i = 1; i < lightningBolt.length; i++) {
+              bgCtx.lineTo(lightningBolt[i].x, lightningBolt[i].y);
+            }
+            bgCtx.stroke();
+          }
+          bgCtx.restore();
+          lightningAlpha *= Math.pow(0.84, dt);
+        }
+
         for (let i = 0; i < ambientParticles.length; i++) {
           const p = ambientParticles[i];
           p.swayPhase += p.swaySpeed * dt;
-          p.x += Math.sin(p.swayPhase) * p.swayAmp * dt;
+          p.x += (Math.sin(p.swayPhase) * p.swayAmp + (p.windVx || 0)) * dt;
           p.y += p.vy * dt;
           p.rot += p.vRot * dt;
 
+          if (p.x < -20) p.x = viewW + 15;
+          if (p.x > viewW + 20) p.x = -15;
           if (p.y > viewH + 20) {
             ambientParticles[i] = createAmbientParticle(false);
           }
-          drawSeasonalItem(bgCtx, p, seasonId);
+          drawSeasonalItem(bgCtx, p, p.renderSeason || seasonId);
+        }
+
+        // 雨・大雨・雷雨・雹パーティクル
+        if (weatherDrops.length > 0) {
+          const isHeavy = weatherCond === 'heavy_rain' || weatherCond === 'thunderstorm';
+          bgCtx.save();
+          for (let i = 0; i < weatherDrops.length; i++) {
+            const d = weatherDrops[i];
+            d.x += d.vx * dt;
+            d.y += d.vy * dt;
+
+            if (d.kind === 'hail') {
+              d.rot += d.vRot * dt;
+              if (d.bounced) {
+                d.vy += 0.35 * dt;
+                d.alpha -= 0.045 * dt;
+                if (d.alpha <= 0.02 || d.y > viewH + 20) {
+                  weatherDrops[i] = createWeatherDrop('hail', false);
+                  continue;
+                }
+              } else if (d.y >= viewH - 12) {
+                d.y = viewH - 12;
+                d.vy = -d.vy * 0.38;
+                d.vx = (Math.random() - 0.5) * 3.2;
+                d.bounced = true;
+              }
+              bgCtx.save();
+              bgCtx.translate(d.x, d.y);
+              bgCtx.rotate(d.rot);
+              bgCtx.globalAlpha = d.alpha;
+              bgCtx.fillStyle = '#e0f2fe';
+              bgCtx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+              bgCtx.lineWidth = 1;
+              bgCtx.beginPath();
+              bgCtx.moveTo(0, -d.size);
+              bgCtx.lineTo(d.size * 0.85, 0);
+              bgCtx.lineTo(0, d.size);
+              bgCtx.lineTo(-d.size * 0.85, 0);
+              bgCtx.closePath();
+              bgCtx.fill();
+              bgCtx.stroke();
+              bgCtx.restore();
+            } else {
+              if (d.y > viewH + 10) {
+                if (waterRipples.length < 24 && Math.random() < (isHeavy ? 0.32 : 0.14)) {
+                  waterRipples.push({
+                    x: Math.max(12, Math.min(viewW - 12, d.x)),
+                    y: viewH - 6 - Math.random() * 14,
+                    r: 3,
+                    maxR: isHeavy ? 20 + Math.random() * 12 : 13 + Math.random() * 8,
+                    alpha: isHeavy ? 0.5 : 0.34
+                  });
+                }
+                weatherDrops[i] = createWeatherDrop(isHeavy ? 'heavy_rain' : 'rain', false);
+                continue;
+              }
+              bgCtx.strokeStyle = 'rgba(125, 180, 224, ' + d.alpha.toFixed(2) + ')';
+              bgCtx.lineWidth = isHeavy ? 1.6 : 1.1;
+              bgCtx.beginPath();
+              bgCtx.moveTo(d.x, d.y);
+              bgCtx.lineTo(d.x - d.vx * (d.len / d.vy), d.y - d.len);
+              bgCtx.stroke();
+            }
+          }
+          for (let i = waterRipples.length - 1; i >= 0; i--) {
+            const rp = waterRipples[i];
+            rp.r += 0.65 * dt;
+            rp.alpha -= 0.022 * dt;
+            if (rp.alpha <= 0.01 || rp.r >= rp.maxR) {
+              waterRipples.splice(i, 1);
+              continue;
+            }
+            bgCtx.strokeStyle = 'rgba(186, 230, 253, ' + rp.alpha.toFixed(2) + ')';
+            bgCtx.lineWidth = 1.2;
+            bgCtx.beginPath();
+            bgCtx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.32, 0, 0, Math.PI * 2);
+            bgCtx.stroke();
+          }
+          bgCtx.restore();
         }
 
         pileCtx.clearRect(0, 0, viewW, viewH);
@@ -1908,15 +2395,35 @@
         };
       }
 
+      let clearTipTimer = null;
+
+      function showClearedBottomNotice() {
+        if (clearTipTimer) clearTimeout(clearTipTimer);
+        elBottomTipText.textContent = 'すっきりしました';
+        elBottomTip.classList.remove('hidden-tip');
+        clearTipTimer = setTimeout(() => {
+          clearTipTimer = null;
+          updateEmptyHints();
+        }, 2500);
+      }
+
+      function dismissIntroHint() {
+        if (!state.hasSeenIntro) {
+          state.hasSeenIntro = true;
+          saveState();
+        }
+        elCenterHint.classList.remove('visible');
+      }
+
       function markPileClearedIfEmpty() {
         const left = piledParticles.some((p) => p.state === 'piled');
         if (!left) {
           state.accumulatedMinutes = 0;
-          const hintTitle = document.getElementById('hint-title');
-          if (hintTitle) hintTitle.textContent = 'すっきりしました';
+          state.hasSeenIntro = true;
           saveState();
           updateHeaderUI();
           updateEmptyHints();
+          showClearedBottomNotice();
         }
       }
 
@@ -1962,7 +2469,7 @@
         if (sweptAny) {
           playBrushSound(false);
           if (Math.random() < 0.35) spawnSparkles(x2, y2, 2);
-          checkCharacterUncovered();
+          checkCharacterUncovered(true);
           markPileClearedIfEmpty();
         }
       }
@@ -1986,7 +2493,9 @@
         if (sweptAny) {
           playBrushSound(true);
           spawnSparkles(originX, originY, 14);
-          checkCharacterUncovered();
+          if (activeCharacter && !activeCharacter.discovered) {
+            clearActiveCharacter();
+          }
           markPileClearedIfEmpty();
         }
       }
@@ -2043,7 +2552,9 @@
           const pt = getCanvasPoint(e);
           const elapsed = performance.now() - pointerDownTime;
           if (!hasDragged && elapsed < 400) {
-            if (!checkCharacterTap(pt.x, pt.y) && state.oneTapClearEnabled) {
+            if (!state.hasSeenIntro && elCenterHint.classList.contains('visible')) {
+              dismissIntroHint();
+            } else if (!checkCharacterTap(pt.x, pt.y) && state.oneTapClearEnabled) {
               clearAllWithWind(pt.x, pt.y);
             }
           }
@@ -2078,6 +2589,15 @@
 
         elSeasonIcon.textContent = s.icon;
         elSeasonName.textContent = s.name;
+        if (elWeatherBadge) {
+          if (state.weatherSyncEnabled && state.cachedWeather && state.cachedWeather.fetchedAtMs > 0) {
+            const wInfo = getActiveWeatherInfo();
+            elWeatherBadge.textContent = wInfo.icon + ' ' + wInfo.label;
+            elWeatherBadge.classList.remove('hidden');
+          } else {
+            elWeatherBadge.classList.add('hidden');
+          }
+        }
         elIdleTime.textContent = formatIdleTime(state.accumulatedMinutes);
         elSoundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
         elBtnSound.setAttribute('aria-pressed', String(state.soundEnabled));
@@ -2085,18 +2605,33 @@
         const foundCount = Object.keys(state.discovered).length;
         elZukanCount.textContent = foundCount + '/' + CHARACTERS.length;
 
-        elBottomTipText.textContent = state.oneTapClearEnabled
-          ? 'なぞって払う ／ タップで一気に消す'
-          : 'なぞってやさしく払う';
+        if (!clearTipTimer) {
+          elBottomTipText.textContent = state.oneTapClearEnabled
+            ? 'なぞって払う ／ タップで一気に消す'
+            : 'なぞってやさしく払う';
+        }
       }
 
       function updateEmptyHints() {
         const hasPile = piledParticles.some((p) => p.state === 'piled');
         const hasUndiscoveredChar = Boolean(activeCharacter && !activeCharacter.discovered);
         if (!hasPile && !hasUndiscoveredChar) {
-          elCenterHint.classList.add('visible');
-          elBottomTip.classList.add('hidden-tip');
+          if (!state.hasSeenIntro) {
+            elCenterHint.classList.add('visible');
+          } else {
+            elCenterHint.classList.remove('visible');
+          }
+          if (!clearTipTimer) {
+            elBottomTip.classList.add('hidden-tip');
+          }
         } else {
+          if (clearTipTimer) {
+            clearTimeout(clearTipTimer);
+            clearTipTimer = null;
+          }
+          elBottomTipText.textContent = state.oneTapClearEnabled
+            ? 'なぞって払う ／ タップで一気に消す'
+            : 'なぞってやさしく払う';
           elCenterHint.classList.remove('visible');
           elBottomTip.classList.remove('hidden-tip');
         }
@@ -2190,6 +2725,52 @@
         oneTapBtn.textContent = state.oneTapClearEnabled ? 'ON' : 'OFF';
         oneTapBtn.className = 'pill-toggle ' + (state.oneTapClearEnabled ? 'on' : 'off');
         oneTapBtn.setAttribute('aria-pressed', String(state.oneTapClearEnabled));
+
+        const weatherBtn = document.getElementById('btn-toggle-weather');
+        const weatherControls = document.getElementById('weather-controls');
+        const regionSelect = document.getElementById('select-weather-region');
+        const refreshBtn = document.getElementById('btn-refresh-weather');
+        const statusText = document.getElementById('weather-status-text');
+
+        if (weatherBtn) {
+          weatherBtn.textContent = state.weatherSyncEnabled ? 'ON' : 'OFF';
+          weatherBtn.className = 'pill-toggle ' + (state.weatherSyncEnabled ? 'on' : 'off');
+          weatherBtn.setAttribute('aria-pressed', String(state.weatherSyncEnabled));
+        }
+        if (weatherControls) {
+          weatherControls.classList.toggle('hidden', !state.weatherSyncEnabled);
+        }
+        if (regionSelect && regionSelect.options.length === 0) {
+          WEATHER_REGIONS.forEach((r) => {
+            const opt = document.createElement('option');
+            opt.value = r.id;
+            opt.textContent = r.name;
+            regionSelect.appendChild(opt);
+          });
+        }
+        if (regionSelect) {
+          regionSelect.value = state.weatherRegionId;
+        }
+        if (refreshBtn) {
+          refreshBtn.disabled = isWeatherFetching;
+          refreshBtn.textContent = isWeatherFetching ? '取得中…' : '今すぐ更新';
+        }
+        if (statusText) {
+          const region = getWeatherRegion(state.weatherRegionId);
+          if (isWeatherFetching) {
+            statusText.textContent = region.name + ' の天気を取得中…';
+          } else if (weatherErrorText) {
+            statusText.textContent = weatherErrorText;
+          } else if (state.cachedWeather && state.cachedWeather.fetchedAtMs > 0 && state.cachedWeather.regionId === state.weatherRegionId) {
+            const wInfo = getActiveWeatherInfo();
+            const d = new Date(state.cachedWeather.fetchedAtMs);
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            statusText.textContent = '現在: ' + wInfo.icon + ' ' + wInfo.label + '（' + region.name + '・' + hh + ':' + mm + '更新 / Open-Meteo）';
+          } else {
+            statusText.textContent = '地域を選んで「今すぐ更新」で天気を取得できます（位置情報なし）';
+          }
+        }
       }
 
       function openModal(modal) {
@@ -2213,15 +2794,14 @@
       });
 
       document.getElementById('btn-zukan').addEventListener('click', () => {
+        dismissIntroHint();
         zukanCurrentTab = getActiveSeasonId();
         renderZukan();
         openModal(modalZukan);
       });
 
-      document.getElementById('btn-hint-zukan').addEventListener('click', () => {
-        zukanCurrentTab = getActiveSeasonId();
-        renderZukan();
-        openModal(modalZukan);
+      document.getElementById('btn-hint-dismiss').addEventListener('click', () => {
+        dismissIntroHint();
       });
 
       document.getElementById('btn-close-zukan').addEventListener('click', () => {
@@ -2236,11 +2816,7 @@
       });
 
       document.getElementById('btn-settings').addEventListener('click', () => {
-        renderSettingsUI();
-        openModal(modalSettings);
-      });
-
-      document.getElementById('btn-hint-settings').addEventListener('click', () => {
+        dismissIntroHint();
         renderSettingsUI();
         openModal(modalSettings);
       });
@@ -2256,6 +2832,35 @@
         renderSettingsUI();
       });
 
+      document.getElementById('btn-toggle-weather').addEventListener('click', () => {
+        state.weatherSyncEnabled = !state.weatherSyncEnabled;
+        weatherErrorText = '';
+        saveState();
+        initAmbientParticles();
+        initWeatherEffects();
+        updateHeaderUI();
+        renderSettingsUI();
+        if (state.weatherSyncEnabled) {
+          refreshWeather(false);
+        }
+      });
+
+      document.getElementById('select-weather-region').addEventListener('change', (e) => {
+        const nextId = e.target.value;
+        if (!WEATHER_REGION_MAP.has(nextId)) return;
+        state.weatherRegionId = nextId;
+        weatherErrorText = '';
+        saveState();
+        renderSettingsUI();
+        if (state.weatherSyncEnabled) {
+          refreshWeather(true);
+        }
+      });
+
+      document.getElementById('btn-refresh-weather').addEventListener('click', () => {
+        refreshWeather(true);
+      });
+
       document.getElementById('btn-ask-reset').addEventListener('click', () => {
         openModal(modalConfirmReset);
       });
@@ -2266,14 +2871,18 @@
 
       document.getElementById('btn-do-reset').addEventListener('click', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        if (clearTipTimer) {
+          clearTimeout(clearTipTimer);
+          clearTipTimer = null;
+        }
         state = createDefaultState();
-        const hintTitle = document.getElementById('hint-title');
-        if (hintTitle) hintTitle.textContent = '季節のたまり場';
+        weatherErrorText = '';
         saveState();
         closeAllModals();
         updateHeaderUI();
         renderSettingsUI();
         initAmbientParticles();
+        initWeatherEffects();
         rebuildPileFromMinutes(true);
       });
 
@@ -2304,6 +2913,9 @@
           if (state.accumulatedMinutes > prev) {
             rebuildPileFromMinutes(true);
           }
+          if (state.weatherSyncEnabled) {
+            refreshWeather(false);
+          }
           startAnimationLoop();
         }
       });
@@ -2320,7 +2932,11 @@
         renderSettingsUI();
         syncCanvasDimensions();
         initAmbientParticles();
+        initWeatherEffects();
         rebuildPileFromMinutes(true);
+        if (state.weatherSyncEnabled) {
+          refreshWeather(false);
+        }
         startAnimationLoop();
       }
 

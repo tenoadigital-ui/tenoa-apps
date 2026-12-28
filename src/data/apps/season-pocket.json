@@ -12,7 +12,7 @@
   "sizeLabel": "~2.1 MB",
   "supportedAppLanguages": ["ja", "en"],
   "safety": {
-    "offlineOnly": true,
+    "offlineOnly": false,
     "noAds": true,
     "noDataCollection": true,
     "minPermissions": true
@@ -34,16 +34,16 @@
       "pwaUrl": "web/season-pocket/",
       "status": "pwa",
       "pwaNote": {
-        "ja": "Safari の共有 →「ホーム画面に追加」でアプリのように楽しめます。完全オフライン完結の Web 版です。",
-        "en": "Tap Share → 'Add to Home Screen' in Safari for an app-like experience. Runs 100% offline in your browser."
+        "ja": "Safari の共有 →「ホーム画面に追加」でアプリのように楽しめます。初期状態は完全オフラインで動作し、任意の天気連動にも対応しています。",
+        "en": "Tap Share → 'Add to Home Screen' in Safari for an app-like experience. Works offline by default with optional weather sync."
       }
     },
     "web": {
       "available": true,
       "url": "web/season-pocket/",
       "note": {
-        "ja": "ブラウザですぐに季節の堆積・払い消し・図鑑コレクションを体験できます。",
-        "en": "Try seasonal accumulation, gentle sweeping, and the creature collection directly in your browser."
+        "ja": "ブラウザですぐに季節の堆積・払い消し・図鑑コレクション・天気連動を体験できます。",
+        "en": "Try seasonal accumulation, gentle sweeping, creature collection, and optional weather sync directly in your browser."
       }
     }
   },
@@ -83,8 +83,8 @@
     {
       "src": "assets/apps/season-pocket/screenshots/05-settings-privacy.png",
       "alt": {
-        "ja": "最小放置時間・ワンタップ一括消去・通話中自動スキップ・自動フェードアウトなどの安心設定画面",
-        "en": "Settings for minimum idle time, one-tap clear, call auto-skip, auto fade-out, and offline privacy"
+        "ja": "最小放置時間・ワンタップ一括消去・通話中自動スキップ・GPSなし天気連動・自動フェードアウトなどの安心設定画面",
+        "en": "Settings for minimum idle time, one-tap clear, call auto-skip, GPS-free weather sync, auto fade-out, and privacy"
       },
       "device": "phone"
     }
@@ -93,43 +93,48 @@
     "ja": {
       "name": "きせつだまり（Season Pocket）",
       "subtitle": "スマホを休ませた時間だけ、画面に季節がふんわりたまる癒やしアプリ",
-      "shortDescription": "スマホを一定時間放置してロック解除すると、雪・桜・新緑・落ち葉が画面下にふんわり積もるオーバーレイアプリ＆Webアプリ。ワンタップ0.4秒で消せて、全12種の隠しキャラを図鑑に集められます。",
+      "shortDescription": "スマホを一定時間放置してロック解除すると、雪・桜・新緑・落ち葉が画面下にふんわり積もるオーバーレイアプリ＆Webアプリ。ワンタップ0.4秒で消せて、全12種の隠しキャラ図鑑やGPS不要の天気連動（大雨・大雪・雷雨・雹）も楽しめます。",
       "description": [
         "きせつだまり（Season Pocket）は、スマホを一定時間放置したあとにロックを解除すると、放置時間に応じて季節のアイテム（冬の雪・春の桜・夏の新緑・秋の落ち葉）が画面下部にふんわり積もっている癒やし系アプリです。",
-        "急いでスマホを使いたいときは画面をワンタップするだけで、風が吹いたように約0.4秒で一気に舞い散ってオーバーレイが終了するため普段の操作を邪魔しません。少し余裕があるときは指でやさしくなぞって払い消し、奥に隠れている季節のいきもの（全12種）を見つけて図鑑にコレクションできます。",
-        "画面オフ中（スリープ中）はタイマーやアニメーションを一切動かさず、画面オフとロック解除の時刻差分だけで判定する省電力設計を採用。通話・着信中の自動スキップ、無操作時の自動フェードアウト、完全オフライン＆広告ゼロで毎日心地よくお使いいただけます。ブラウザで試せる完全オフライン Web 版も同梱しています。"
+        "急いでスマホを使いたいときは画面をワンタップするだけで、風が吹いたように約0.4秒で一気に舞い散ってオーバーレイが終了するため普段の操作を邪魔しません。少し余裕があるときは指でやさしくなぞって払い消すだけで、奥に隠れている季節のいきもの（全12種）が自動で発見されて図鑑に記録されます。",
+        "さらに、GPSや位置情報権限を使わずに47都道府県から手動で地域を選べる「天気連動（任意・初期値OFF）」を搭載。選んだ地域の天気にあわせて雨・大雨（波紋つき）・雪・大雪（降雪スピード＆積雪量ブースト）・雷雨（控えめな無音稲妻）・雹（跳ね返る氷粒）を再現します。効果音は初期値OFFかつマナーモード時は自動消音のため、電車内や夜間でも驚かせません。",
+        "画面オフ中（スリープ中）はタイマー・アニメーション・通信を一切動かさず、画面オフとロック解除の時刻差分だけで判定する省電力設計を採用。通話・着信中の自動スキップ、無操作時の自動フェードアウト、広告ゼロ＆トラッキングゼロで毎日心地よくお使いいただけます。"
       ],
       "features": [
         "放置時間に応じて冬の雪・春の桜・夏の新緑・秋の落ち葉が画面下部にふんわり積もるシステムオーバーレイ表示",
         "急いでいるときの「ワンタップ一括消去（約0.4秒で自動終了）」と、ゆっくり楽しむ「指でなぞる払い消し」の2操作を両立",
-        "全12種の季節キャラクター（雪うさぎ・シマエナガ・キタキツネ・桜もち猫・アマガエル・ゲンジボタル・森のフクロウなど）を図鑑にコレクション（初発見日時・出会った回数を記録）",
-        "画面オフ中はポーリング・タイマーを一切動かさないバッテリー消費ゼロ設計（画面OFF・ロック解除の時刻差分のみで計測）",
-        "今日の放置時間（デジタルデトックス記録）を自動で集計し、端末カレンダーに合わせて冬・春・夏・秋が自然に移り変わる設計",
-        "通話・着信中の自動スキップ、無操作時の自動フェードアウト（OFF / 5〜30秒）、内蔵シンセサイザー効果音に対応",
-        "完全オフライン・広告ゼロ・トラッキングなし・Android 本体に加えてブラウザで遊べるオフライン Web 版も利用可能"
+        "全12種の季節キャラクター（雪うさぎ・シマエナガ・キタキツネ・桜もち猫・アマガエル・ゲンジボタル・森のフクロウなど）を指で払って見つけるだけで自動図鑑登録（追加タップ不要）",
+        "GPS・位置情報権限不要の「天気連動（任意・初期値OFF）」：47都道府県から手動選択した地域の雨・大雨・大雪（降雪速度＆積雪ブースト）・雷雨・雹を無音演出で再現（30分キャッシュ）",
+        "画面オフ中はポーリング・タイマー・通信を一切動かさないバッテリー消費ゼロ設計（画面OFF・ロック解除の時刻差分のみで計測）",
+        "通話・着信中の自動スキップ、無操作時の自動フェードアウト（OFF / 5〜30秒）、初期値OFF＆マナーモード自動消音の内蔵効果音に対応",
+        "位置情報権限なし・広告ゼロ・トラッキングなし・Android 本体に加えてブラウザで遊べる Web 版も利用可能"
       ],
       "changelog": [
         {
           "version": "1.0.0",
           "date": "2026-12-28",
           "changes": [
-            "Tenoa Apps 公式カタログへ初回掲載（Android オーバーレイ版 & 完全オフライン Web 版）",
-            "四季のオーバーレイ描画、ワンタップ0.4秒一括消去・スワイプ払い消し、全12種の隠しキャラ図鑑（Room DB）を搭載",
-            "通話中自動スキップ、無操作自動フェードアウト、内蔵シンセ効果音、日英ローカライズに対応"
+            "Tenoa Apps 公式カタログへ掲載（Android オーバーレイ版 & Web 版）",
+            "四季のオーバーレイ描画、ワンタップ0.4秒一括消去・スワイプ払い消し、全12種の隠しキャラ自動発見＆図鑑（Room DB）を搭載",
+            "GPS不要・47都道府県手動選択の天気連動（雨・大雨・大雪スピード増加・無音雷雨・跳ね返る雹）およびマナーモード自動消音に対応",
+            "通話中自動スキップ、無操作自動フェードアウト、日英ローカライズに対応"
           ]
         }
       ],
-      "privacySummary": "きせつだまり（Season Pocket）はインターネット通信権限を一切持たない完全オフラインアプリです。他アプリの画面内容の読み取り、広告配信、アクセス解析、個人情報の収集や外部送信を一切行いません。",
+      "privacySummary": "きせつだまり（Season Pocket）は位置情報権限・広告・アクセス解析を一切含まないプライバシー重視アプリです。初期状態では外部通信を行わず、任意の「天気連動」をONにした場合のみ、手動選択した都道府県代表地点の気象データを Open-Meteo から HTTPS で取得します。",
       "privacyDetails": [
-        "本アプリは Android の INTERNET 権限およびネットワーク関連権限を一切宣言しておらず、外部サーバーへのデータ送信、広告配信、アクセス解析・トラッキングを一切行いません。Web 版も外部 CDN や外部フォントへの通信を完全に排除しています。",
+        "本アプリは初期状態（天気連動 OFF）では一切の外部通信を行いません。広告SDK、アクセス解析、クラッシュ収集、個人情報の外部送信は一切含みません。",
+        "ユーザーが設定画面で「天気連動（任意・初期値OFF）」をONにした場合のみ、手動で選択した47都道府県の代表地点（緯度・経度）を Open-Meteo 気象API（https://api.open-meteo.com）へ HTTPS で送信し、現在の天気情報のみを取得します。GPS や端末の位置情報（ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION）は一切使用・要求しません。",
+        "取得した天気情報は端末内に30分間キャッシュされ、画面オフ中（スリープ中）のバックグラウンド通信や定期ポーリングは一切行いません。",
         "「他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW）」権限は、放置後のロック解除時にホーム画面等の上に季節パーティクルとキャラクターを描画するためのみに使用します。他のアプリの画面内容、入力文字、通知内容を読み取ることは一切ありません。",
         "通話中スキップ機能は Android 標準の AudioManager.getMode() による音声モード判定のみで行い、通話履歴や電話番号へアクセスする権限（READ_PHONE_STATE 等）は一切要求しません。",
-        "図鑑の発見履歴・放置時間記録（Room データベース）および各種設定（Jetpack DataStore）はすべて端末内のみに保存され、クラウド自動バックアップは無効化しています（allowBackup=\"false\"）。",
+        "図鑑の発見履歴・放置時間記録（Room データベース）および各種設定・天気キャッシュ（Jetpack DataStore）はすべて端末内のみに保存され、クラウド自動バックアップは無効化しています（allowBackup=\"false\"）。",
         "アプリ内の「データリセット」またはアンインストールにより、端末内に保存されたすべてのデータを完全に削除できます。"
       ],
       "permissions": [
         "他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW：放置後のロック解除時に季節レイヤーを重ねて表示するためのみ使用。他アプリの画面読み取りは一切行いません）",
         "フォアグラウンドサービス（FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE：オーバーレイ機能がONの間、省電力で画面オフ・ロック解除イベントを待受し、オーバーレイ表示を安定稼働させるためのみ使用）",
+        "インターネットアクセス（INTERNET：ユーザーが任意の「天気連動（初期値OFF）」をONにした場合のみ、手動選択地域の気象データを Open-Meteo から HTTPS で取得するためのみ使用。広告・解析・個人情報送信は一切ありません）",
         "通知の表示（POST_NOTIFICATIONS・任意：Android 13 以降で待機中サービスの控えめな通知を表示するために使用）"
       ],
       "faq": [
@@ -138,59 +143,68 @@
           "a": "画面のどこかをワンタップするだけで風が吹いたように全アイテムが舞い散り、約0.4秒でオーバーレイが自動終了します。また、通話・着信中は自動スキップし、操作せず一定時間経つと自動で消えるフェードアウト設定も備えています。"
         },
         {
-          "q": "バックグラウンドでバッテリーを消費しませんか？",
-          "a": "画面がオフの間はタイマーやアニメーションを一切動かさず、画面オフ時刻とロック解除時刻の差分だけで放置時間を計算する設計のため、待機中のバッテリー消費は極めて少なく抑えられています。"
+          "q": "天気連動を使うと位置情報（GPS）が追跡されますか？",
+          "a": "いいえ。本アプリは位置情報権限を一切持っていません。天気連動は初期値OFFの任意機能で、ONにした場合もご自身で47都道府県リストから選んだ代表地点の天気だけを Open-Meteo から HTTPS で取得します。"
         },
         {
-          "q": "他のアプリの上に重ねて表示する権限を許可しても安全ですか？",
-          "a": "はい。本アプリはインターネット通信権限を持たず、オーバーレイ表示もタッチフォーカスを奪わない設計です。他のアプリの画面や入力内容を読み取ることは技術的にも一切行っていません。"
+          "q": "雷や効果音で電車内や夜間にびっくりしませんか？",
+          "a": "効果音は初期値OFFで、雷や雨・雹の演出もすべて無音のビジュアル表現です。さらに効果音をONにした場合でも、端末がマナーモード（サイレント／バイブ）のときは自動で消音されます。"
+        },
+        {
+          "q": "バックグラウンドでバッテリーを消費しませんか？",
+          "a": "画面がオフの間はタイマー・アニメーション・通信を一切動かさず、画面オフ時刻とロック解除時刻の差分だけで放置時間を計算する設計のため、待機中のバッテリー消費は極めて少なく抑えられています。"
         },
         {
           "q": "iPhone や PC でも試せますか？",
-          "a": "はい。本ページの Web アプリ版から、インストール不要・完全オフラインで四季の払い消し体験と全12種の図鑑コレクションをお楽しみいただけます。"
+          "a": "はい。本ページの Web アプリ版から、インストール不要で四季の払い消し体験・全12種の図鑑コレクション・任意の天気連動をお楽しみいただけます。"
         }
       ]
     },
     "en": {
       "name": "Season Pocket",
       "subtitle": "Seasons Gently Gather on Your Screen While Your Phone Rests",
-      "shortDescription": "A calm seasonal overlay & offline web app. Unlock your phone after an idle break to find snow, sakura petals, fresh leaves, or autumn foliage settled at the bottom—clear in 0.4s with one tap or brush gently to collect 12 hidden creatures.",
+      "shortDescription": "A calm seasonal overlay & web app. Unlock your phone after an idle break to find snow, sakura petals, fresh leaves, or autumn foliage settled at the bottom—clear in 0.4s with one tap, collect 12 creatures, and optionally sync live weather without GPS.",
       "description": [
         "Season Pocket brings a quiet touch of nature to your everyday phone unlocks. When you let your phone rest and later unlock it, seasonal items—winter snow, spring sakura petals, summer greenery, or autumn leaves—have softly gathered along the bottom of your screen according to how long you stayed away.",
-        "In a hurry? A single tap sends a breeze across the screen and dismisses the overlay in ~0.4 seconds so it never gets in your way. Have a quiet moment? Gently swipe with your finger to brush away the pile and uncover 12 hidden seasonal creatures to record in your illustrated collection.",
-        "Built with a zero-polling battery-friendly architecture that never runs timers or animations while the screen is off, Season Pocket also includes automatic skip during phone/voice calls, optional auto fade-out, synthesized sound effects, 100% offline privacy with zero ads, and a matching standalone offline Web version."
+        "In a hurry? A single tap sends a breeze across the screen and dismisses the overlay in ~0.4 seconds so it never gets in your way. Have a quiet moment? Gently swipe with your finger to brush away the pile—hidden seasonal creatures (12 total) are discovered and saved to your collection automatically as soon as you uncover them.",
+        "Optional GPS-free Weather Sync (OFF by default) lets you manually pick from 47 Japanese regions to reflect real-time rain, heavy rain with ripples, snow, heavy snow with faster fall speed & deeper drifts, silent thunderstorms, and bouncing hail—all purely visual so unlocks never startle you. Sound effects default to OFF and automatically mute in silent/vibrate mode.",
+        "Built with a zero-polling battery-friendly architecture that never runs timers, animations, or network calls while the screen is off, Season Pocket also includes automatic skip during phone/voice calls, optional auto fade-out, zero ads, and a matching Web version."
       ],
       "features": [
         "Seasonal Android overlay (winter snow, spring sakura, summer leaves, autumn foliage) scaled gently to your idle time",
         "Dual-mode interaction: one-tap instant breeze clear (~0.4s auto-dismiss) when busy, or finger-swipe brushing when relaxing",
-        "Collect all 12 hidden seasonal creatures (Snow Rabbit, Shima-enaga, Red Fox, Sakura Cat, Tree Frog, Genji Firefly, Forest Owl, and more) with first-seen timestamps and encounter counts",
-        "Zero-polling battery design: computes idle duration purely from screen-off and unlock timestamps with zero background animations while asleep",
-        "Tracks today's rest time (digital detox summary) and automatically follows your calendar across winter, spring, summer, and autumn",
-        "Automatic skip during phone/voice calls (without READ_PHONE_STATE), configurable auto fade-out (Off / 5–30s), and built-in synthesized sounds",
-        "100% offline, zero ads, zero tracking, plus a self-contained offline Web version playable on iPhone, iPad, and desktop browsers"
+        "Collect all 12 hidden seasonal creatures (Snow Rabbit, Shima-enaga, Red Fox, Sakura Cat, Tree Frog, Genji Firefly, Forest Owl, and more)—automatically discovered and recorded as soon as brushed clear",
+        "Optional GPS-free Weather Sync (OFF by default): pick a region manually to render rain, heavy rain ripples, heavy snow speed & pile boost, silent lightning, and bouncing hail (30-min cache)",
+        "Zero-polling battery design: computes idle duration purely from screen-off and unlock timestamps with zero background animations or network polling while asleep",
+        "Automatic skip during phone/voice calls (without READ_PHONE_STATE), configurable auto fade-out (Off / 5–30s), and sound effects OFF by default with automatic ringer-mode mute",
+        "Zero location permissions, zero ads, zero tracking, plus a standalone Web version playable on iPhone, iPad, and desktop browsers"
       ],
       "changelog": [
         {
           "version": "1.0.0",
           "date": "2026-12-28",
           "changes": [
-            "Initial listing on Tenoa Apps (Android overlay app & 100% offline Web version)",
-            "Four-season overlay renderer, 0.4s one-tap breeze clear, swipe brushing, and 12-creature Room DB collection",
-            "Call auto-skip, auto fade-out, built-in synthesized sound effects, and English/Japanese localization"
+            "Published on Tenoa Apps (Android overlay app & Web version)",
+            "Four-season overlay renderer, 0.4s one-tap breeze clear, swipe brushing, and automatic 12-creature Room DB collection",
+            "Added optional GPS-free Weather Sync (rain, heavy rain, heavy snow speed boost, silent lightning, bouncing hail) and silent/vibrate auto-mute",
+            "Call auto-skip, auto fade-out, and English/Japanese localization"
           ]
         }
       ],
-      "privacySummary": "Season Pocket declares zero INTERNET permission and operates 100% offline. It never reads other apps' screens, contains zero ads or analytics, and never collects or transmits personal data.",
+      "privacySummary": "Season Pocket has zero location permissions, zero ads, and zero analytics. It makes no network calls by default; only when you opt in to Weather Sync does it fetch public weather data for your manually selected region over HTTPS via Open-Meteo.",
       "privacyDetails": [
-        "Season Pocket declares no Android INTERNET or network permissions and performs zero external network traffic, advertising, or analytics tracking. The Web version is also 100% self-contained with zero external CDNs or web fonts.",
+        "By default (Weather Sync OFF), Season Pocket performs zero external network traffic. It contains no advertising SDKs, analytics, crash reporting, or personal data collection.",
+        "Only if you explicitly enable optional Weather Sync in Settings does the app send the preset coordinates of your manually selected prefecture to the Open-Meteo API (https://api.open-meteo.com) over HTTPS to read current weather conditions. GPS and location permissions (ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION) are never requested or used.",
+        "Fetched weather data is cached locally for 30 minutes, and no network polling ever runs while the screen is off.",
         "The 'Display over other apps' (SYSTEM_ALERT_WINDOW) permission is used exclusively to draw seasonal particles and hidden creatures after unlock. The app never reads, captures, or inspects screen contents or input from other apps.",
         "Call auto-skip relies solely on Android's AudioManager.getMode() audio state and never requests READ_PHONE_STATE or call logs.",
-        "Your creature collection, rest-time records (Room database), and settings (Jetpack DataStore) stay strictly on your device with cloud auto-backup disabled (allowBackup=\"false\").",
+        "Your creature collection, rest-time records (Room database), settings, and weather cache (Jetpack DataStore) stay strictly on your device with cloud auto-backup disabled (allowBackup=\"false\").",
         "Using 'Reset All Data' in Settings or uninstalling the app permanently removes all stored local data."
       ],
       "permissions": [
         "Display over other apps (SYSTEM_ALERT_WINDOW: used solely to render the seasonal overlay upon unlock; never reads other apps' content)",
         "Foreground service (FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: listens for screen-off and unlock events with zero polling while enabled and hosts the overlay window)",
+        "Internet access (INTERNET: used exclusively over HTTPS to fetch public Open-Meteo weather data when you opt in to Weather Sync; zero ads, tracking, or personal data transmission)",
         "Notifications (POST_NOTIFICATIONS, optional: displays a quiet ongoing status notification on Android 13+)"
       ],
       "faq": [
@@ -199,16 +213,20 @@
           "a": "Not at all. One tap blows everything away and dismisses the overlay in ~0.4 seconds. It also skips automatically during phone/voice calls and supports automatic fade-out if untouched."
         },
         {
-          "q": "Does it drain battery while the screen is off?",
-          "a": "No timers or animations run while your screen is off. Idle duration is calculated strictly from the timestamp difference between screen-off and unlock."
+          "q": "Does Weather Sync track my GPS location?",
+          "a": "No. Season Pocket declares zero location permissions. Weather Sync is OFF by default, and when enabled it only checks public weather for the prefecture you choose manually."
         },
         {
-          "q": "Is granting the overlay permission safe?",
-          "a": "Yes. Season Pocket has no internet permission, uses a non-focusable overlay window, and never reads or captures anything displayed by other apps."
+          "q": "Will thunder or sound effects startle me in quiet places?",
+          "a": "No. Sound effects are OFF by default, weather and lightning visuals are completely silent, and even if sound is enabled, Android automatically mutes it in silent or vibrate mode."
+        },
+        {
+          "q": "Does it drain battery while the screen is off?",
+          "a": "No timers, animations, or network calls run while your screen is off. Idle duration is calculated strictly from the timestamp difference between screen-off and unlock."
         },
         {
           "q": "Can I try Season Pocket on iPhone or a PC?",
-          "a": "Yes! Open the offline Web version directly from this page to experience all four seasons, swipe brushing, and the 12-creature collection in your browser."
+          "a": "Yes! Open the Web version directly from this page to experience seasonal brushing, the 12-creature collection, and optional weather sync in your browser."
         }
       ]
     }
