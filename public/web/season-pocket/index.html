@@ -1608,9 +1608,13 @@
         return detectCurrentSeason();
       }
 
-      function saveState() {
+      function saveState(resetTimestamp) {
         try {
-          state.lastTimestamp = Date.now();
+          if (resetTimestamp) {
+            state.lastTimestamp = Date.now();
+          } else if (!Number.isFinite(state.lastTimestamp) || state.lastTimestamp <= 0) {
+            state.lastTimestamp = Date.now();
+          }
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
           // プライベートモード等のストレージ制限時は無視
@@ -1619,13 +1623,22 @@
 
       function applyElapsedIdleTime() {
         const now = Date.now();
-        const diffMs = Math.max(0, now - (state.lastTimestamp || now));
+        const baseTs = Number.isFinite(state.lastTimestamp) && state.lastTimestamp > 0 && state.lastTimestamp <= now
+          ? state.lastTimestamp
+          : now;
+        const diffMs = Math.max(0, now - baseTs);
         const diffMin = Math.floor(diffMs / 60000);
+        const prev = state.accumulatedMinutes;
         if (diffMin > 0) {
           state.accumulatedMinutes = Math.min(720, state.accumulatedMinutes + diffMin);
+          // 1分未満の端数秒を切り捨てず保持する
+          state.lastTimestamp = Math.min(now, baseTs + diffMin * 60000);
+          saveState(false);
+        } else if (state.lastTimestamp !== baseTs) {
+          state.lastTimestamp = baseTs;
+          saveState(false);
         }
-        state.lastTimestamp = now;
-        saveState();
+        return state.accumulatedMinutes > prev;
       }
 
       // =========================================================================
@@ -2429,7 +2442,7 @@
         if (!left) {
           state.accumulatedMinutes = 0;
           state.hasSeenIntro = true;
-          saveState();
+          saveState(true);
           updateHeaderUI();
           updateEmptyHints();
           showClearedBottomNotice();
@@ -2911,25 +2924,68 @@
         }
       });
 
+      let idleCheckTimer = null;
+
+      function syncIdleProgress(shouldRollCharacter) {
+        const grew = applyElapsedIdleTime();
+        if (grew) {
+          updateHeaderUI();
+          rebuildPileFromMinutes(shouldRollCharacter);
+        }
+      }
+
+      function startVisibleIdleTimer() {
+        if (idleCheckTimer !== null) return;
+        idleCheckTimer = setInterval(() => {
+          if (document.visibilityState === 'visible' && activePointerId === null) {
+            syncIdleProgress(true);
+          }
+        }, 15000);
+      }
+
+      function stopVisibleIdleTimer() {
+        if (idleCheckTimer !== null) {
+          clearInterval(idleCheckTimer);
+          idleCheckTimer = null;
+        }
+      }
+
+      function handlePageResume() {
+        syncIdleProgress(true);
+        updateHeaderUI();
+        if (state.weatherSyncEnabled) {
+          refreshWeather(false);
+        }
+        startAnimationLoop();
+        startVisibleIdleTimer();
+      }
+
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
-          saveState();
+          saveState(false);
           stopAnimationLoop();
+          stopVisibleIdleTimer();
         } else {
-          const prev = state.accumulatedMinutes;
-          applyElapsedIdleTime();
-          updateHeaderUI();
-          if (state.accumulatedMinutes > prev) {
-            rebuildPileFromMinutes(true);
-          }
-          if (state.weatherSyncEnabled) {
-            refreshWeather(false);
-          }
-          startAnimationLoop();
+          handlePageResume();
         }
       });
 
-      window.addEventListener('pagehide', saveState);
+      window.addEventListener('focus', () => {
+        if (document.visibilityState === 'visible') {
+          syncIdleProgress(true);
+        }
+      });
+
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          handlePageResume();
+        }
+      });
+
+      window.addEventListener('pagehide', () => {
+        saveState(false);
+        stopVisibleIdleTimer();
+      });
       window.addEventListener('resize', syncCanvasDimensions);
 
       // =========================================================================
@@ -2947,6 +3003,7 @@
           refreshWeather(false);
         }
         startAnimationLoop();
+        startVisibleIdleTimer();
       }
 
       if (document.readyState === 'loading') {
