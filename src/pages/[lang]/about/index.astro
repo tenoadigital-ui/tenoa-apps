@@ -1,0 +1,142 @@
+---
+import { SITE_CONFIG } from '../../../config/site';
+import { getMessages, interpolate, localePath, SUPPORTED_LOCALES, type Locale } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getAllApps } from '../../../lib/apps';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const apps = await getAllApps();
+
+const categoryCounts = {
+  'senior-life': apps.filter((a) => a.category === 'senior-life').length,
+  business: apps.filter((a) => a.category === 'business').length,
+  tools: apps.filter((a) => a.category === 'tools').length,
+};
+
+const focusAreas = [
+  {
+    title: t.store.categorySeniorLife,
+    count: categoryCounts['senior-life'],
+    desc: t.about.focusSeniorDesc,
+  },
+  {
+    title: t.store.categoryBusiness,
+    count: categoryCounts.business,
+    desc: t.about.focusBusinessDesc,
+  },
+  {
+    title: t.store.categoryTools,
+    count: categoryCounts.tools,
+    desc: t.about.focusToolsDesc,
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.about.pageTitle}
+  description={t.about.lead}
+  pageSubPath="about/"
+  activeNav="about"
+>
+  <div class="container page-narrow">
+    <div class="page-top-bar">
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="padding: 0;">
+        <a href={localePath(locale)}>{t.nav.apps}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{t.about.pageTitle}</span>
+      </nav>
+      <a class="btn btn-secondary btn-compact" href={localePath(locale)}>
+        ← {t.nav.apps}
+      </a>
+    </div>
+
+    <div class="hero-card" style="margin-bottom: 20px;">
+      <div class="hero-eyebrow">{t.about.eyebrow}</div>
+      <h1 style="margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2.05rem); line-height: 1.32;">
+        {t.about.heading}
+      </h1>
+      <p class="hero-subtitle" style="margin-bottom: 0;">{t.about.lead}</p>
+    </div>
+
+    <section class="card" aria-labelledby="values-heading">
+      <h2 id="values-heading">{t.about.valuesTitle}</h2>
+      <div class="info-grid">
+        {t.about.values.map((item) => (
+          <div class="safety-item">
+            <div class="safety-item-title">✓ {item.title}</div>
+            <p class="safety-item-desc">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="focus-heading">
+      <h2 id="focus-heading">{t.about.focusTitle}</h2>
+      <div class="focus-grid">
+        {focusAreas.map((area) => (
+          <div class="safety-item">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+              <strong style="font-size: 0.96rem;">{area.title}</strong>
+              <span class="badge badge-brand">
+                {interpolate(t.about.focusCount, { count: area.count })}
+              </span>
+            </div>
+            <p class="safety-item-desc">{area.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="consult-heading">
+      <h2 id="consult-heading">{t.about.consultTitle}</h2>
+      <p style="margin: 0 0 16px; color: var(--text-secondary);">{t.about.consultBody}</p>
+      <a class="btn btn-outline" href={localePath(locale, 'support/')}>
+        {t.about.consultCta} →
+      </a>
+    </section>
+
+    <section class="card" aria-labelledby="operator-heading">
+      <h2 id="operator-heading">{t.about.operatorTitle}</h2>
+      <dl class="kv-list">
+        <div class="kv-row">
+          <dt>{t.about.operatorBrandLabel}</dt>
+          <dd>{SITE_CONFIG.brandName}（{SITE_CONFIG.developerName}）</dd>
+        </div>
+        <div class="kv-row">
+          <dt>{t.about.operatorNameLabel}</dt>
+          <dd>{SITE_CONFIG.operatorName}</dd>
+        </div>
+        {SITE_CONFIG.contactEmail && (
+          <div class="kv-row">
+            <dt>{t.about.operatorEmailLabel}</dt>
+            <dd>
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                style="color: var(--brand); font-weight: 700; text-decoration: underline;"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+            </dd>
+          </div>
+        )}
+        <div class="kv-row">
+          <dt>{t.about.operatorAppsLabel}</dt>
+          <dd>{interpolate(t.about.operatorAppsCount, { count: apps.length })}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <a class="btn btn-primary" href={localePath(locale)}>← {t.nav.apps}</a>
+      <a class="btn btn-secondary" href={localePath(locale, 'support/')}>{t.nav.support}</a>
+    </div>
+  </div>
+</BaseLayout>

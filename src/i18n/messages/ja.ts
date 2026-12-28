@@ -4,20 +4,22 @@ export const ja: Messages = {
   meta: {
     siteTagline: 'Android・iPhone・Web向けのシンプル＆安心アプリストア',
     siteDescription:
-      'Tenoa公式アプリポータル。広告なし・プライバシー重視・オフライン完結の実用アプリを、Google Playベータ版やAPK直接ダウンロード、iPhone/Web対応でお届けします。',
+      'Tenoa公式アプリポータル。広告なし・プライバシー重視・オフライン完結の実用アプリを、Google Playベータ版やiPhone/Web対応でお届けします。',
   },
   nav: {
     apps: 'アプリ一覧',
     guide: '入れ方ガイド',
+    about: 'Tenoaについて',
+    support: 'サポート',
     language: '言語 / Language',
     skipToContent: 'メインコンテンツへ移動',
     homeAria: 'Tenoa Apps ホーム',
   },
   hero: {
-    eyebrow: 'Tenoa 公式アプリ配布サイト',
+    eyebrow: 'Tenoa 公式アプリポータル',
     title: '迷わず使えて、ずっと安心なアプリを。',
     subtitle:
-      '広告ゼロ・個人情報収集なし・オフライン完結にこだわった実用アプリ集。Android（Google Playベータ版／APK直接ダウンロード）や iPhone・Web対応アプリをわかりやすくお届けします。',
+      '広告ゼロ・個人情報収集なし・オフライン完結にこだわった個人開発の実用アプリ集。Android（Google Play ベータ版）を中心に、iPhone・Web対応アプリもわかりやすくお届けします。',
     primaryCta: 'アプリを見る',
     secondaryCta: 'インストール方法',
     trustOffline: 'オフライン完結',
@@ -25,9 +27,9 @@ export const ja: Messages = {
     trustPrivacy: 'プライバシー重視',
   },
   deviceBanner: {
-    android: 'Android端末からアクセス中です — Google Playベータ版またはAPK直接ダウンロードでご利用いただけます。',
-    ios: 'iPhone / iPadからアクセス中です — 各アプリのWebアプリ（PWA）・ブラウザ連携・TestFlight対応状況をご確認ください。',
-    desktop: 'PCからアクセス中です — 各アプリのリンクをスマホに送るか、APKファイルを確認できます。',
+    android: 'Android端末からアクセス中です — テスターグループ参加後、Google Play ベータ版からすぐにお試しいただけます。',
+    ios: 'iPhone / iPadからアクセス中です — 各アプリのWebアプリ（PWA）・Safariブラウザ連携対応をご確認ください。',
+    desktop: 'PCからアクセス中です — アプリの詳細やWeb対応ツールの確認、スマホへのリンク共有ができます。',
     learnMore: 'インストール手順を見る',
   },
   store: {
@@ -121,7 +123,103 @@ export const ja: Messages = {
     faqTitle: 'よくある質問',
     privacyPolicyButton: 'プライバシーポリシーを見る',
     feedbackButton: 'ご要望・お問い合わせ',
+    supportLink: 'サポート・よくある質問',
     relatedTitle: 'Tenoa Apps のほかのアプリ',
+  },
+  about: {
+    pageTitle: 'Tenoaについて',
+    eyebrow: 'ブランド紹介',
+    heading: '日々の暮らしと仕事を、静かに支える実用アプリを。',
+    lead:
+      'Tenoa Apps（テノア アップス）は、Android・Web向けの実用アプリを企画・開発・公開している個人開発ブランドです。日常のちょっとした不便や現場の手間を、広告や余計な機能に頼らずシンプルに解決することを目指しています。',
+    valuesTitle: 'アプリ開発で大切にしていること',
+    values: [
+      {
+        title: '迷わず使えるわかりやすさ',
+        desc: '初めて開いた瞬間から操作に迷わない画面設計を心がけ、見やすい文字と押せるボタンを大切にしています。',
+      },
+      {
+        title: 'オフライン完結・軽快な動作',
+        desc: 'アカウント登録や外部クラウドに依存せず、端末内やローカルWi-Fiだけで安定して動く設計を基本としています。',
+      },
+      {
+        title: '広告ゼロ・プライバシー重視',
+        desc: '広告表示や行動追跡SDKを組み込まず、機能に必要な最小限の端末権限のみを使用する方針を徹底しています。',
+      },
+      {
+        title: '継続的な改善と誠実な公開',
+        desc: '公開して終わりにせず、いただいた声をもとに使いやすさを磨き、データの取り扱いもアプリごとに明示します。',
+      },
+    ],
+    focusTitle: '手がけているアプリの分野',
+    focusCount: '{count}件',
+    focusSeniorDesc: '見やすい時計や毎日のアラーム、Wi-Fi確認など、家族やシニア世代も安心して使える生活アプリ。',
+    focusBusinessDesc: '小規模旅館の清掃共有ボードやタイムカード集計など、月額システムに頼らず現場で使える業務アプリ。',
+    focusToolsDesc: 'Bluetoothマウス・マクロパッド・空中メニュー・視覚フィードバックなど、スマホとPCを快適にするツール。',
+    consultTitle: 'カスタマイズ・小規模開発のご相談について',
+    consultBody:
+      '自社アプリの開発・運営とあわせて、公開中アプリのカスタマイズや小規模な業務改善ツールの制作などについても、状況に応じてご相談を承っています。ご興味がありましたら、お問い合わせフォームよりお気軽にご連絡ください。',
+    consultCta: 'サポート・お問い合わせへ',
+    operatorTitle: '運営情報',
+    operatorBrandLabel: 'ブランド名',
+    operatorNameLabel: '運営者',
+    operatorEmailLabel: '連絡先メール',
+    operatorAppsLabel: '掲載アプリ数',
+    operatorAppsCount: '{count}件 公開・ベータ配布中',
+  },
+  support: {
+    pageTitle: 'サポート・お問い合わせ',
+    eyebrow: 'ヘルプ・窓口',
+    heading: 'サポート・お問い合わせ',
+    lead:
+      'アプリの不具合報告、機能のご要望、よくある質問、各アプリのプライバシーポリシーをこちらにまとめています。',
+    appContactTitle: 'アプリを選んで問い合わせる',
+    appContactDesc:
+      '下のアプリを選ぶと、対象アプリ名が自動入力されたお問い合わせフォームが開きます。',
+    generalContactTitle: '全般のお問い合わせ・その他ご相談',
+    generalContactDesc:
+      'Tenoa Apps 全体に関するご質問や複数アプリにまたがるご要望、小規模な開発・カスタマイズのご相談はこちらからお送りください。',
+    btnGeneralForm: 'お問い合わせフォームを開く',
+    btnInstallGuide: 'インストール方法ガイドを見る',
+    tipsTitle: '不具合報告の際にあると助かる情報',
+    tips: [
+      '対象アプリ名とバージョン（アプリ詳細ページまたはアプリ内で確認できます）',
+      'ご利用の端末名と Android / iOS のバージョン',
+      '発生した状況や、その直前に行った操作',
+    ],
+    replyNote:
+      '個人で企画・開発・運営を行っているため、いただいた内容はすべて確認のうえ順次改善に活かしています。お問い合わせの内容によっては個別の返信をお約束できない場合がありますので、あらかじめご了承ください。',
+    faqTitle: 'よくある質問（全アプリ共通）',
+    faqs: [
+      {
+        q: 'Google Play ベータ版のアプリはどうやって入れますか？',
+        a: '最初にテスターグループへ参加（Google Play と同じGoogleアカウント）したあと、各アプリ詳細ページの「Google Play ベータ版に参加」ボタンを押して通常どおりインストールしてください。詳しい手順はインストール方法ガイドをご覧ください。',
+      },
+      {
+        q: 'アプリは無料ですか？広告は表示されますか？',
+        a: '現在掲載しているアプリはすべて無料・広告なしでご利用いただけます。将来的に有料版や有料機能を追加する場合は、該当アプリの詳細ページに明記します。',
+      },
+      {
+        q: '個人情報の収集や外部サーバーへの送信はありますか？',
+        a: '広告SDKや行動トラッキングは一切使用しておらず、多くのアプリは端末内またはローカルWi-Fiのみで完結します。各アプリの権限やデータ取扱いの詳細は、下記のプライバシーポリシー一覧から確認できます。',
+      },
+      {
+        q: 'iPhone や iPad でも使えますか？',
+        a: '「iPhone / Web」「iPhoneブラウザ対応」のバッジがあるアプリは、Safariからアプリ不要でご利用いただけます。ホーム画面に追加すると全画面アプリのように使えます。',
+      },
+    ],
+    policiesTitle: '各アプリのプライバシーポリシー一覧',
+    policiesDesc: 'すべてのアプリについて、使用権限とデータ取扱いを明記した専用ポリシーを公開しています。',
+    viewPolicy: 'ポリシーを見る',
+  },
+  homeBrand: {
+    sectionTitle: 'Tenoaについて・サポート',
+    aboutTitle: 'Tenoaについて',
+    aboutDesc: '個人開発ブランドとしての考え方、大切にしている設計方針、運営情報をまとめています。',
+    aboutCta: 'ブランド紹介を見る',
+    supportTitle: 'サポート・お問い合わせ',
+    supportDesc: 'アプリ別の不具合報告・ご要望、よくある質問、全アプリのプライバシーポリシー一覧はこちら。',
+    supportCta: 'サポートページを開く',
   },
   privacy: {
     pageTitle: 'プライバシーポリシー — {appName}',
@@ -198,7 +296,9 @@ export const ja: Messages = {
     tagline: '暮らしと仕事に、迷わず使えてずっと安心なアプリを。',
     linksTitle: 'メニュー',
     appsCatalog: 'アプリ一覧',
-    installGuide: 'インストール方法',
+    installGuide: '入れ方ガイド',
+    about: 'Tenoaについて',
+    support: 'サポート・お問い合わせ',
     catalogApi: 'アプリ一覧 JSON API',
     contact: 'お問い合わせ・ご要望',
     copyright: '© {year} {developer}. All rights reserved.',

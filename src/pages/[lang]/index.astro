@@ -259,6 +259,27 @@ const featuredApps = apps.filter((app) => app.featured);
       </div>
     </div>
   </section>
+
+  <!-- Brand & Support Gateway -->
+  <section class="section" aria-labelledby="home-brand-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="home-brand-heading" class="section-title">{t.homeBrand.sectionTitle}</h2>
+      </div>
+      <div class="gateway-grid">
+        <a class="gateway-card" href={localePath(locale, 'about/')}>
+          <h3 class="gateway-title">{t.homeBrand.aboutTitle}</h3>
+          <p class="gateway-desc">{t.homeBrand.aboutDesc}</p>
+          <span class="app-card-cta">{t.homeBrand.aboutCta} →</span>
+        </a>
+        <a class="gateway-card" href={localePath(locale, 'support/')}>
+          <h3 class="gateway-title">{t.homeBrand.supportTitle}</h3>
+          <p class="gateway-desc">{t.homeBrand.supportDesc}</p>
+          <span class="app-card-cta">{t.homeBrand.supportCta} →</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <script is:inline>

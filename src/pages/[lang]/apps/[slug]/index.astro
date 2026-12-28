@@ -20,10 +20,18 @@ import { getAllApps, getAppLocaleContent, type AppData } from '../../../../lib/a
 export async function getStaticPaths() {
   const apps = await getAllApps();
   return SUPPORTED_LOCALES.flatMap((lang) =>
-    apps.map((app) => ({
-      params: { lang, slug: app.slug },
-      props: { app, relatedApps: apps.filter((other) => other.slug !== app.slug).slice(0, 3) },
-    })),
+    apps.map((app) => {
+      const sameCategory = apps.filter(
+        (other) => other.slug !== app.slug && other.category === app.category,
+      );
+      const otherCategory = apps.filter(
+        (other) => other.slug !== app.slug && other.category !== app.category,
+      );
+      return {
+        params: { lang, slug: app.slug },
+        props: { app, relatedApps: [...sameCategory, ...otherCategory].slice(0, 3) },
+      };
+    }),
   );
 }
 
@@ -311,6 +319,12 @@ const jsonLd = {
                 {t.detail.feedbackButton}
               </a>
             )}
+            <a
+              class="btn btn-secondary btn-block"
+              href={localePath(locale, 'support/')}
+            >
+              {t.detail.supportLink}
+            </a>
           </div>
         </div>
       </aside>

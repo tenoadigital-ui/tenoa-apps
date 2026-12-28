@@ -27,11 +27,8 @@ const year = new Date().getFullYear();
       <div class="footer-links" aria-label={t.footer.linksTitle}>
         <a href={localePath(locale)}>{t.footer.appsCatalog}</a>
         <a href={localePath(locale, 'guide/')}>{t.footer.installGuide}</a>
-        {SITE_CONFIG.contactUrl && (
-          <a href={SITE_CONFIG.contactUrl} target="_blank" rel="noopener noreferrer">
-            {t.footer.contact}
-          </a>
-        )}
+        <a href={localePath(locale, 'about/')}>{t.footer.about}</a>
+        <a href={localePath(locale, 'support/')}>{t.footer.support}</a>
       </div>
     </div>
 

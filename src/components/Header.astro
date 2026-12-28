@@ -13,7 +13,7 @@ interface Props {
   locale: Locale;
   /** Route relative to the locale root (e.g. '', 'guide/', 'apps/yadoboard/') */
   pageSubPath?: string;
-  activeNav?: 'apps' | 'guide';
+  activeNav?: 'apps' | 'guide' | 'about' | 'support';
 }
 
 const { locale, pageSubPath = '', activeNav } = Astro.props;
@@ -39,6 +39,18 @@ const t = getMessages(locale);
         href={localePath(locale, 'guide/')}
       >
         {t.nav.guide}
+      </a>
+      <a
+        class:list={['nav-link', { active: activeNav === 'about' }]}
+        href={localePath(locale, 'about/')}
+      >
+        {t.nav.about}
+      </a>
+      <a
+        class:list={['nav-link', { active: activeNav === 'support' }]}
+        href={localePath(locale, 'support/')}
+      >
+        {t.nav.support}
       </a>
 
       <div class="lang-switcher" role="group" aria-label={t.nav.language}>

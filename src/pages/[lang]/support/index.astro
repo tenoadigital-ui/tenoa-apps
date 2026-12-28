@@ -1,0 +1,187 @@
+---
+import { buildContactUrl, SITE_CONFIG } from '../../../config/site';
+import { getMessages, localePath, SUPPORTED_LOCALES, withBase, type Locale } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getAllApps, getAppLocaleContent } from '../../../lib/apps';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const apps = await getAllApps();
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.support.pageTitle}
+  description={t.support.lead}
+  pageSubPath="support/"
+  activeNav="support"
+>
+  <div class="container page-narrow">
+    <div class="page-top-bar">
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="padding: 0;">
+        <a href={localePath(locale)}>{t.nav.apps}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{t.support.pageTitle}</span>
+      </nav>
+      <a class="btn btn-secondary btn-compact" href={localePath(locale)}>
+        ← {t.nav.apps}
+      </a>
+    </div>
+
+    <div class="hero-card" style="margin-bottom: 20px;">
+      <div class="hero-eyebrow">{t.support.eyebrow}</div>
+      <h1 style="margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2.05rem); line-height: 1.32;">
+        {t.support.heading}
+      </h1>
+      <p class="hero-subtitle" style="margin-bottom: 18px;">{t.support.lead}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        {SITE_CONFIG.contactUrl && (
+          <a
+            class="btn btn-primary"
+            href={SITE_CONFIG.contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.support.btnGeneralForm} ↗
+          </a>
+        )}
+        <a class="btn btn-secondary" href={localePath(locale, 'guide/')}>
+          {t.support.btnInstallGuide}
+        </a>
+      </div>
+    </div>
+
+    <!-- App-specific prefilled contact selector -->
+    {SITE_CONFIG.contactUrl && (
+      <section class="card" aria-labelledby="app-contact-heading">
+        <h2 id="app-contact-heading">{t.support.appContactTitle}</h2>
+        <p style="margin: 0 0 16px; color: var(--text-secondary); font-size: 0.94rem;">
+          {t.support.appContactDesc}
+        </p>
+
+        <div class="support-app-grid">
+          {apps.map((app) => {
+            const content = getAppLocaleContent(app, locale);
+            return (
+              <a
+                class="support-app-item"
+                href={buildContactUrl(content.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="app-icon"
+                  src={withBase(app.icon)}
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                />
+                <span class="support-app-name">{content.name}</span>
+                <span class="support-app-arrow" aria-hidden="true">↗</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    <!-- Bug report tips & response notice -->
+    <section class="card" aria-labelledby="tips-heading">
+      <h2 id="tips-heading">{t.support.tipsTitle}</h2>
+      <ul class="feature-list">
+        {t.support.tips.map((tip) => (
+          <li>
+            <span class="feature-check" aria-hidden="true">•</span>
+            <span>{tip}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="callout-note">
+        <p style="margin: 0;">{t.support.replyNote}</p>
+      </div>
+
+      <h3 style="margin-top: 18px;">{t.support.generalContactTitle}</h3>
+      <p style="margin: 0 0 12px; color: var(--text-secondary); font-size: 0.92rem;">
+        {t.support.generalContactDesc}
+      </p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+        {SITE_CONFIG.contactUrl && (
+          <a
+            class="btn btn-outline"
+            href={SITE_CONFIG.contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.support.btnGeneralForm} ↗
+          </a>
+        )}
+        {SITE_CONFIG.contactEmail && (
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}`}
+            style="color: var(--brand); font-weight: 700; font-size: 0.92rem; text-decoration: underline;"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>
+        )}
+      </div>
+    </section>
+
+    <!-- Common FAQ -->
+    <section class="card" aria-labelledby="support-faq-heading">
+      <h2 id="support-faq-heading">{t.support.faqTitle}</h2>
+      {t.support.faqs.map((item) => (
+        <details class="faq-item">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </section>
+
+    <!-- Privacy Policy Directory -->
+    <section class="card" aria-labelledby="policies-heading">
+      <h2 id="policies-heading">{t.support.policiesTitle}</h2>
+      <p style="margin: 0 0 14px; color: var(--text-secondary); font-size: 0.92rem;">
+        {t.support.policiesDesc}
+      </p>
+      <div class="policy-list">
+        {apps.map((app) => {
+          const content = getAppLocaleContent(app, locale);
+          return (
+            <div class="policy-row">
+              <a class="policy-app-link" href={localePath(locale, `apps/${app.slug}/`)}>
+                <img
+                  class="app-icon"
+                  src={withBase(app.icon)}
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                />
+                <span>{content.name}</span>
+              </a>
+              <a
+                class="policy-cta"
+                href={localePath(locale, `apps/${app.slug}/privacy/`)}
+              >
+                {t.support.viewPolicy} →
+              </a>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <a class="btn btn-primary" href={localePath(locale)}>← {t.nav.apps}</a>
+      <a class="btn btn-secondary" href={localePath(locale, 'about/')}>{t.nav.about}</a>
+    </div>
+  </div>
+</BaseLayout>

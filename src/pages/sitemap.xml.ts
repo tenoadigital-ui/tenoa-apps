@@ -18,6 +18,8 @@ export const GET: APIRoute = async ({ site }) => {
   const subPaths: { path: string; lastmod?: string }[] = [
     { path: '' },
     { path: 'guide/' },
+    { path: 'about/' },
+    { path: 'support/' },
     ...apps.flatMap((app) => [
       { path: `apps/${app.slug}/`, lastmod: app.updatedAt },
       { path: `apps/${app.slug}/privacy/`, lastmod: app.updatedAt },
