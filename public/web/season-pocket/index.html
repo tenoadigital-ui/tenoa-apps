@@ -1918,10 +1918,19 @@
 
         const seasonId = getActiveSeasonId();
         const wInfo = getActiveWeatherInfo();
-        const ratio = Math.min(1, mins / 360);
-        const baseCount = Math.floor(30 + ratio * 250);
-        const count = Math.max(18, Math.min(340, Math.floor(baseCount * wInfo.pileMul)));
-        const maxPileHeight = Math.min(viewH * 0.50, (75 + ratio * (viewH * 0.32)) * wInfo.pileMul);
+        let baseCount;
+        let baseHeightRatio;
+        if (mins < 15) {
+          const shortRatio = mins / 15;
+          baseCount = Math.max(14, Math.floor(14 + shortRatio * 20));
+          baseHeightRatio = 0.075 + shortRatio * 0.065;
+        } else {
+          const ratio = Math.min(1, (mins - 15) / 345);
+          baseCount = Math.max(34, Math.min(280, Math.floor(34 + ratio * 246)));
+          baseHeightRatio = Math.min(0.46, 0.14 + ratio * 0.32);
+        }
+        const count = Math.max(14, Math.min(340, Math.floor(baseCount * wInfo.pileMul)));
+        const maxPileHeight = Math.min(viewH * 0.50, viewH * baseHeightRatio * wInfo.pileMul);
         const s = SEASONS[seasonId];
 
         for (let i = 0; i < count; i++) {
