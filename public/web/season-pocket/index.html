@@ -697,52 +697,6 @@
       color: var(--ink-muted);
     }
 
-    .season-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    .season-opt {
-      padding: 9px 4px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--ink-body);
-      font-size: 11.5px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      transition: all 0.18s ease;
-    }
-
-    .season-opt.active {
-      background: #1e293b;
-      color: #ffffff;
-      border-color: #1e293b;
-    }
-
-    .sim-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .sim-btn {
-      padding: 10px 6px;
-      border-radius: 12px;
-      background: #f1f5f9;
-      color: var(--ink-strong);
-      font-size: 12px;
-      font-weight: 700;
-      transition: background-color 0.16s ease, transform 0.12s ease;
-    }
-
-    .sim-btn:hover { background: #e2e8f0; }
-    .sim-btn:active { transform: scale(0.96); }
-
     .toggle-row {
       display: flex;
       align-items: center;
@@ -836,9 +790,8 @@
         <div class="season-meta">
           <div class="season-name-row">
             <span id="season-name">冬・雪</span>
-            <span id="season-auto-pill" class="auto-pill">自動</span>
           </div>
-          <div id="idle-time-label">放置 0分</div>
+          <div id="idle-time-label">すっきり</div>
         </div>
       </div>
 
@@ -853,7 +806,7 @@
           <span id="zukan-count">0/12</span>
         </button>
 
-        <button id="btn-settings" type="button" class="glass icon-btn" aria-label="設定とテストメニューを開く" title="設定 / テスト">
+        <button id="btn-settings" type="button" class="glass icon-btn" aria-label="設定を開く" title="設定">
           <span aria-hidden="true">⚙️</span>
         </button>
       </div>
@@ -877,12 +830,12 @@
     <!-- 中央のガイドメッセージ -->
     <div id="center-hint">
       <div class="glass hint-card">
-        <p id="hint-title">すっきりしました</p>
+        <p id="hint-title">季節のたまり場</p>
         <p id="hint-desc">
-          しばらく放置してまた開くと、<br />季節のものがふんわり積もっています。
+          画面を閉じてしばらくスマホを休ませると、<br />次に開いたとき季節のものがふんわり積もっています。
         </p>
         <div class="hint-actions">
-          <button id="btn-quick-sim" type="button" class="hint-pill-btn">+30分ためて試す</button>
+          <button id="btn-hint-zukan" type="button" class="hint-pill-btn">📖 図鑑を見る</button>
           <button id="btn-hint-settings" type="button" class="hint-pill-btn secondary">⚙️ 設定</button>
         </div>
       </div>
@@ -925,33 +878,20 @@
       </div>
     </div>
 
-    <!-- 設定・テストメニューモーダル -->
+    <!-- 設定モーダル -->
     <div id="modal-settings" class="hidden modal-backdrop glass-dark" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
       <div class="modal-sheet modal-settings-sheet custom-scroll">
         <div class="modal-header">
-          <h2 id="settings-modal-title" class="modal-title"><span aria-hidden="true">⚙️</span> 設定・テストメニュー</h2>
+          <h2 id="settings-modal-title" class="modal-title"><span aria-hidden="true">⚙️</span> 設定</h2>
           <button id="btn-close-settings" type="button" class="close-btn" aria-label="設定を閉じる">✕</button>
         </div>
 
-        <div>
-          <span class="setting-section-title">季節を切り替える</span>
-          <div class="season-grid" id="season-selector">
-            <button type="button" data-season="auto" class="season-opt"><span>🗓️</span><span>自動</span></button>
-            <button type="button" data-season="winter" class="season-opt"><span>❄️</span><span>冬</span></button>
-            <button type="button" data-season="spring" class="season-opt"><span>🌸</span><span>春</span></button>
-            <button type="button" data-season="summer" class="season-opt"><span>🌿</span><span>夏</span></button>
-            <button type="button" data-season="autumn" class="season-opt"><span>🍁</span><span>秋</span></button>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">現在の季節</div>
+            <div id="season-mode-desc" class="toggle-desc">カレンダーに合わせて自動で切り替わります</div>
           </div>
-        </div>
-
-        <div>
-          <span class="setting-section-title">放置時間をシミュレーション</span>
-          <p class="setting-help">待たずに季節が積もった状態や隠しキャラを試せます</p>
-          <div class="sim-grid">
-            <button type="button" data-add-min="30" class="btn-sim-time sim-btn">+30分放置</button>
-            <button type="button" data-add-min="120" class="btn-sim-time sim-btn">+2時間放置</button>
-            <button type="button" data-add-min="360" class="btn-sim-time sim-btn">+6時間放置</button>
-          </div>
+          <span id="settings-current-season" class="auto-pill" style="font-size:12px;padding:6px 12px">❄️ 冬・雪</span>
         </div>
 
         <div class="toggle-row">
@@ -960,14 +900,6 @@
             <div id="onetap-desc" class="toggle-desc">タップで風のように一気に吹き飛ばす</div>
           </div>
           <button id="btn-toggle-onetap" type="button" class="pill-toggle on" aria-pressed="true">ON</button>
-        </div>
-
-        <div class="toggle-row">
-          <div>
-            <div class="toggle-label">隠しキャラ出現率</div>
-            <div id="rate-mode-desc" class="toggle-desc">お試し（高確率）モード（55%〜90%）</div>
-          </div>
-          <button id="btn-toggle-rate" type="button" class="pill-toggle on" aria-pressed="true">高確率 ON</button>
         </div>
 
         <div class="reset-row">
@@ -1006,9 +938,6 @@
       // =========================================================================
       // 1. 季節定義＆隠しキャラデータ（全12種）
       // =========================================================================
-      const VALID_SEASONS = ['winter', 'spring', 'summer', 'autumn'];
-      const VALID_SEASON_MODES = ['auto', 'winter', 'spring', 'summer', 'autumn'];
-
       const SEASONS = {
         winter: {
           id: 'winter',
@@ -1330,11 +1259,9 @@
 
       function createDefaultState() {
         return {
-          seasonMode: 'auto',
           lastTimestamp: Date.now(),
-          accumulatedMinutes: 45, // 初回アクセス時にすぐ体験できる初期値
+          accumulatedMinutes: 0,
           soundEnabled: false,
-          highRateMode: true,
           oneTapClearEnabled: true,
           discovered: {}
         };
@@ -1365,14 +1292,6 @@
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') return base;
 
-          // 旧フォーマット（season のみ保存）からの互換移行
-          let seasonMode = base.seasonMode;
-          if (VALID_SEASON_MODES.includes(parsed.seasonMode)) {
-            seasonMode = parsed.seasonMode;
-          } else if (VALID_SEASONS.includes(parsed.season)) {
-            seasonMode = parsed.season;
-          }
-
           const mins = Number(parsed.accumulatedMinutes);
           const safeMins = Number.isFinite(mins) ? Math.max(0, Math.min(720, Math.floor(mins))) : base.accumulatedMinutes;
 
@@ -1380,11 +1299,9 @@
           const safeTs = Number.isFinite(ts) && ts > 0 ? ts : Date.now();
 
           return {
-            seasonMode,
             lastTimestamp: safeTs,
             accumulatedMinutes: safeMins,
             soundEnabled: Boolean(parsed.soundEnabled),
-            highRateMode: parsed.highRateMode === undefined ? true : Boolean(parsed.highRateMode),
             oneTapClearEnabled: parsed.oneTapClearEnabled === undefined ? true : Boolean(parsed.oneTapClearEnabled),
             discovered: sanitizeDiscovered(parsed.discovered)
           };
@@ -1396,7 +1313,7 @@
       let state = loadState();
 
       function getActiveSeasonId() {
-        return state.seasonMode === 'auto' ? detectCurrentSeason() : state.seasonMode;
+        return detectCurrentSeason();
       }
 
       function saveState() {
@@ -1515,7 +1432,6 @@
 
       const elSeasonIcon = document.getElementById('season-icon');
       const elSeasonName = document.getElementById('season-name');
-      const elSeasonAutoPill = document.getElementById('season-auto-pill');
       const elIdleTime = document.getElementById('idle-time-label');
       const elBtnSound = document.getElementById('btn-sound');
       const elSoundIcon = document.getElementById('sound-icon');
@@ -1674,9 +1590,7 @@
         if (mins < 15) return;
 
         const ratio = Math.min(1, mins / 360);
-        const chance = state.highRateMode
-          ? 0.55 + ratio * 0.35
-          : 0.08 + ratio * 0.27;
+        const chance = 0.08 + ratio * 0.27;
 
         if (Math.random() > chance) return;
 
@@ -1998,6 +1912,8 @@
         const left = piledParticles.some((p) => p.state === 'piled');
         if (!left) {
           state.accumulatedMinutes = 0;
+          const hintTitle = document.getElementById('hint-title');
+          if (hintTitle) hintTitle.textContent = 'すっきりしました';
           saveState();
           updateHeaderUI();
           updateEmptyHints();
@@ -2162,7 +2078,6 @@
 
         elSeasonIcon.textContent = s.icon;
         elSeasonName.textContent = s.name;
-        elSeasonAutoPill.classList.toggle('hidden', state.seasonMode !== 'auto');
         elIdleTime.textContent = formatIdleTime(state.accumulatedMinutes);
         elSoundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
         elBtnSound.setAttribute('aria-pressed', String(state.soundEnabled));
@@ -2265,27 +2180,16 @@
       }
 
       function renderSettingsUI() {
-        document.querySelectorAll('.season-opt').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.season === state.seasonMode);
-        });
+        const currentSeason = SEASONS[getActiveSeasonId()];
+        const currentBadge = document.getElementById('settings-current-season');
+        if (currentBadge) {
+          currentBadge.textContent = currentSeason.icon + ' ' + currentSeason.name;
+        }
 
         const oneTapBtn = document.getElementById('btn-toggle-onetap');
         oneTapBtn.textContent = state.oneTapClearEnabled ? 'ON' : 'OFF';
         oneTapBtn.className = 'pill-toggle ' + (state.oneTapClearEnabled ? 'on' : 'off');
         oneTapBtn.setAttribute('aria-pressed', String(state.oneTapClearEnabled));
-
-        const desc = document.getElementById('rate-mode-desc');
-        const toggleBtn = document.getElementById('btn-toggle-rate');
-        if (state.highRateMode) {
-          desc.textContent = 'お試し（高確率）モード（55%〜90%）';
-          toggleBtn.textContent = '高確率 ON';
-          toggleBtn.className = 'pill-toggle on';
-        } else {
-          desc.textContent = '本番（低確率）モード（8%〜35%）';
-          toggleBtn.textContent = '本番モード';
-          toggleBtn.className = 'pill-toggle off';
-        }
-        toggleBtn.setAttribute('aria-pressed', String(state.highRateMode));
       }
 
       function openModal(modal) {
@@ -2314,6 +2218,12 @@
         openModal(modalZukan);
       });
 
+      document.getElementById('btn-hint-zukan').addEventListener('click', () => {
+        zukanCurrentTab = getActiveSeasonId();
+        renderZukan();
+        openModal(modalZukan);
+      });
+
       document.getElementById('btn-close-zukan').addEventListener('click', () => {
         modalZukan.classList.add('hidden');
       });
@@ -2335,52 +2245,14 @@
         openModal(modalSettings);
       });
 
-      document.getElementById('btn-quick-sim').addEventListener('click', () => {
-        state.accumulatedMinutes = Math.min(720, state.accumulatedMinutes + 30);
-        saveState();
-        updateHeaderUI();
-        rebuildPileFromMinutes(true);
-      });
-
       document.getElementById('btn-close-settings').addEventListener('click', () => {
         modalSettings.classList.add('hidden');
-      });
-
-      document.querySelectorAll('.season-opt').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mode = btn.dataset.season;
-          if (!VALID_SEASON_MODES.includes(mode)) return;
-          state.seasonMode = mode;
-          saveState();
-          updateHeaderUI();
-          initAmbientParticles();
-          rebuildPileFromMinutes(state.accumulatedMinutes > 0);
-          renderSettingsUI();
-        });
-      });
-
-      document.querySelectorAll('.btn-sim-time').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const addMin = parseInt(btn.dataset.addMin, 10);
-          if (!Number.isFinite(addMin) || addMin <= 0) return;
-          state.accumulatedMinutes = Math.min(720, state.accumulatedMinutes + addMin);
-          saveState();
-          updateHeaderUI();
-          rebuildPileFromMinutes(true);
-          modalSettings.classList.add('hidden');
-        });
       });
 
       document.getElementById('btn-toggle-onetap').addEventListener('click', () => {
         state.oneTapClearEnabled = !state.oneTapClearEnabled;
         saveState();
         updateHeaderUI();
-        renderSettingsUI();
-      });
-
-      document.getElementById('btn-toggle-rate').addEventListener('click', () => {
-        state.highRateMode = !state.highRateMode;
-        saveState();
         renderSettingsUI();
       });
 
@@ -2394,13 +2266,13 @@
 
       document.getElementById('btn-do-reset').addEventListener('click', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        state = {
-          ...createDefaultState(),
-          accumulatedMinutes: 0
-        };
+        state = createDefaultState();
+        const hintTitle = document.getElementById('hint-title');
+        if (hintTitle) hintTitle.textContent = '季節のたまり場';
         saveState();
         closeAllModals();
         updateHeaderUI();
+        renderSettingsUI();
         initAmbientParticles();
         rebuildPileFromMinutes(true);
       });
@@ -2436,19 +2308,27 @@
         }
       });
 
+      window.addEventListener('pagehide', saveState);
       window.addEventListener('resize', syncCanvasDimensions);
 
       // =========================================================================
       // 12. 初期化起動
       // =========================================================================
-      window.addEventListener('DOMContentLoaded', () => {
+      function initApp() {
         applyElapsedIdleTime();
         updateHeaderUI();
+        renderSettingsUI();
         syncCanvasDimensions();
         initAmbientParticles();
         rebuildPileFromMinutes(true);
         startAnimationLoop();
-      });
+      }
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', initApp, { once: true });
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>

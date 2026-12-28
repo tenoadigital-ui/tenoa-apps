@@ -75,8 +75,8 @@
     {
       "src": "assets/apps/season-pocket/screenshots/04-home-detox.png",
       "alt": {
-        "ja": "オーバーレイON/OFF、ライブ季節プレビュー、今日の放置時間、シミュレーション機能を備えたホーム画面",
-        "en": "Home screen with overlay toggle, live seasonal preview, today's rest time, and quick simulation"
+        "ja": "オーバーレイON/OFF、ライブ季節プレビュー、今日の放置時間、四季自動切替カレンダーを備えたホーム画面",
+        "en": "Home screen with overlay toggle, live seasonal preview, today's rest time, and automatic seasonal calendar"
       },
       "device": "phone"
     },
@@ -104,8 +104,8 @@
         "急いでいるときの「ワンタップ一括消去（約0.4秒で自動終了）」と、ゆっくり楽しむ「指でなぞる払い消し」の2操作を両立",
         "全12種の季節キャラクター（雪うさぎ・シマエナガ・キタキツネ・桜もち猫・アマガエル・ゲンジボタル・森のフクロウなど）を図鑑にコレクション（初発見日時・出会った回数を記録）",
         "画面オフ中はポーリング・タイマーを一切動かさないバッテリー消費ゼロ設計（画面OFF・ロック解除の時刻差分のみで計測）",
-        "今日の放置時間（デジタルデトックス記録）と、待たずに試せるシミュレーションボタン（+30分 / +2時間 / +6時間）を搭載",
-        "通話・着信中の自動スキップ、無操作時の自動フェードアウト（OFF / 5〜30秒）、内蔵シンセサイザー効果音、季節の手動／自動切替に対応",
+        "今日の放置時間（デジタルデトックス記録）を自動で集計し、端末カレンダーに合わせて冬・春・夏・秋が自然に移り変わる設計",
+        "通話・着信中の自動スキップ、無操作時の自動フェードアウト（OFF / 5〜30秒）、内蔵シンセサイザー効果音に対応",
         "完全オフライン・広告ゼロ・トラッキングなし・Android 本体に加えてブラウザで遊べるオフライン Web 版も利用可能"
       ],
       "changelog": [
@@ -165,8 +165,8 @@
         "Dual-mode interaction: one-tap instant breeze clear (~0.4s auto-dismiss) when busy, or finger-swipe brushing when relaxing",
         "Collect all 12 hidden seasonal creatures (Snow Rabbit, Shima-enaga, Red Fox, Sakura Cat, Tree Frog, Genji Firefly, Forest Owl, and more) with first-seen timestamps and encounter counts",
         "Zero-polling battery design: computes idle duration purely from screen-off and unlock timestamps with zero background animations while asleep",
-        "Tracks today's rest time (digital detox summary) and includes +30m / +2h / +6h simulation buttons to preview anytime",
-        "Automatic skip during phone/voice calls (without READ_PHONE_STATE), configurable auto fade-out (Off / 5–30s), built-in synthesized sounds, and auto/manual season switching",
+        "Tracks today's rest time (digital detox summary) and automatically follows your calendar across winter, spring, summer, and autumn",
+        "Automatic skip during phone/voice calls (without READ_PHONE_STATE), configurable auto fade-out (Off / 5–30s), and built-in synthesized sounds",
         "100% offline, zero ads, zero tracking, plus a self-contained offline Web version playable on iPhone, iPad, and desktop browsers"
       ],
       "changelog": [
