@@ -1,0 +1,216 @@
+{
+  "slug": "season-pocket",
+  "order": 110,
+  "featured": false,
+  "category": "tools",
+  "status": "beta",
+  "icon": "assets/apps/season-pocket/icon.png",
+  "accentColor": "#db2777",
+  "packageId": "app.seasonpocket.overlay",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-28",
+  "sizeLabel": "~2.1 MB",
+  "supportedAppLanguages": ["ja", "en"],
+  "safety": {
+    "offlineOnly": true,
+    "noAds": true,
+    "noDataCollection": true,
+    "minPermissions": true
+  },
+  "platforms": {
+    "android": {
+      "available": true,
+      "minOs": "Android 10+",
+      "playStoreUrl": "",
+      "playBetaUrl": "https://play.google.com/store/apps/details?id=app.seasonpocket.overlay",
+      "playBetaGroupUrl": "",
+      "apkUrl": "",
+      "apkSha256": "",
+      "status": "beta"
+    },
+    "ios": {
+      "available": true,
+      "minOs": "iOS / iPadOS Safari・PCブラウザ",
+      "pwaUrl": "web/season-pocket/",
+      "status": "pwa",
+      "pwaNote": {
+        "ja": "Safari の共有 →「ホーム画面に追加」でアプリのように楽しめます。完全オフライン完結の Web 版です。",
+        "en": "Tap Share → 'Add to Home Screen' in Safari for an app-like experience. Runs 100% offline in your browser."
+      }
+    },
+    "web": {
+      "available": true,
+      "url": "web/season-pocket/",
+      "note": {
+        "ja": "ブラウザですぐに季節の堆積・払い消し・図鑑コレクションを体験できます。",
+        "en": "Try seasonal accumulation, gentle sweeping, and the creature collection directly in your browser."
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "src": "assets/apps/season-pocket/screenshots/01-overlay-winter.png",
+      "alt": {
+        "ja": "スマホを放置したあとにロック解除するとホーム画面の上に雪がふんわり積もるオーバーレイ表示",
+        "en": "Winter snow gently settled over your home screen upon unlocking after an idle break"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/season-pocket/screenshots/02-seasons-swipe.png",
+      "alt": {
+        "ja": "春・桜の花びらを指で払って隠しキャラの桜もち猫を見つける発見演出",
+        "en": "Swiping away spring sakura petals to discover the hidden Sakura Cat with a gentle toast"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/season-pocket/screenshots/03-collection-zukan.png",
+      "alt": {
+        "ja": "冬・春・夏・秋の全12種の季節のいきものを記録するきせつだまり図鑑画面",
+        "en": "Season Collection catalog tracking all 12 seasonal creatures across winter, spring, summer, and autumn"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/season-pocket/screenshots/04-home-detox.png",
+      "alt": {
+        "ja": "オーバーレイON/OFF、ライブ季節プレビュー、今日の放置時間、シミュレーション機能を備えたホーム画面",
+        "en": "Home screen with overlay toggle, live seasonal preview, today's rest time, and quick simulation"
+      },
+      "device": "phone"
+    },
+    {
+      "src": "assets/apps/season-pocket/screenshots/05-settings-privacy.png",
+      "alt": {
+        "ja": "最小放置時間・ワンタップ一括消去・通話中自動スキップ・自動フェードアウトなどの安心設定画面",
+        "en": "Settings for minimum idle time, one-tap clear, call auto-skip, auto fade-out, and offline privacy"
+      },
+      "device": "phone"
+    }
+  ],
+  "locales": {
+    "ja": {
+      "name": "きせつだまり（Season Pocket）",
+      "subtitle": "スマホを休ませた時間だけ、画面に季節がふんわりたまる癒やしアプリ",
+      "shortDescription": "スマホを一定時間放置してロック解除すると、雪・桜・新緑・落ち葉が画面下にふんわり積もるオーバーレイアプリ＆Webアプリ。ワンタップ0.4秒で消せて、全12種の隠しキャラを図鑑に集められます。",
+      "description": [
+        "きせつだまり（Season Pocket）は、スマホを一定時間放置したあとにロックを解除すると、放置時間に応じて季節のアイテム（冬の雪・春の桜・夏の新緑・秋の落ち葉）が画面下部にふんわり積もっている癒やし系アプリです。",
+        "急いでスマホを使いたいときは画面をワンタップするだけで、風が吹いたように約0.4秒で一気に舞い散ってオーバーレイが終了するため普段の操作を邪魔しません。少し余裕があるときは指でやさしくなぞって払い消し、奥に隠れている季節のいきもの（全12種）を見つけて図鑑にコレクションできます。",
+        "画面オフ中（スリープ中）はタイマーやアニメーションを一切動かさず、画面オフとロック解除の時刻差分だけで判定する省電力設計を採用。通話・着信中の自動スキップ、無操作時の自動フェードアウト、完全オフライン＆広告ゼロで毎日心地よくお使いいただけます。ブラウザで試せる完全オフライン Web 版も同梱しています。"
+      ],
+      "features": [
+        "放置時間に応じて冬の雪・春の桜・夏の新緑・秋の落ち葉が画面下部にふんわり積もるシステムオーバーレイ表示",
+        "急いでいるときの「ワンタップ一括消去（約0.4秒で自動終了）」と、ゆっくり楽しむ「指でなぞる払い消し」の2操作を両立",
+        "全12種の季節キャラクター（雪うさぎ・シマエナガ・キタキツネ・桜もち猫・アマガエル・ゲンジボタル・森のフクロウなど）を図鑑にコレクション（初発見日時・出会った回数を記録）",
+        "画面オフ中はポーリング・タイマーを一切動かさないバッテリー消費ゼロ設計（画面OFF・ロック解除の時刻差分のみで計測）",
+        "今日の放置時間（デジタルデトックス記録）と、待たずに試せるシミュレーションボタン（+30分 / +2時間 / +6時間）を搭載",
+        "通話・着信中の自動スキップ、無操作時の自動フェードアウト（OFF / 5〜30秒）、内蔵シンセサイザー効果音、季節の手動／自動切替に対応",
+        "完全オフライン・広告ゼロ・トラッキングなし・Android 本体に加えてブラウザで遊べるオフライン Web 版も利用可能"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "changes": [
+            "Tenoa Apps 公式カタログへ初回掲載（Android オーバーレイ版 & 完全オフライン Web 版）",
+            "四季のオーバーレイ描画、ワンタップ0.4秒一括消去・スワイプ払い消し、全12種の隠しキャラ図鑑（Room DB）を搭載",
+            "通話中自動スキップ、無操作自動フェードアウト、内蔵シンセ効果音、日英ローカライズに対応"
+          ]
+        }
+      ],
+      "privacySummary": "きせつだまり（Season Pocket）はインターネット通信権限を一切持たない完全オフラインアプリです。他アプリの画面内容の読み取り、広告配信、アクセス解析、個人情報の収集や外部送信を一切行いません。",
+      "privacyDetails": [
+        "本アプリは Android の INTERNET 権限およびネットワーク関連権限を一切宣言しておらず、外部サーバーへのデータ送信、広告配信、アクセス解析・トラッキングを一切行いません。Web 版も外部 CDN や外部フォントへの通信を完全に排除しています。",
+        "「他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW）」権限は、放置後のロック解除時にホーム画面等の上に季節パーティクルとキャラクターを描画するためのみに使用します。他のアプリの画面内容、入力文字、通知内容を読み取ることは一切ありません。",
+        "通話中スキップ機能は Android 標準の AudioManager.getMode() による音声モード判定のみで行い、通話履歴や電話番号へアクセスする権限（READ_PHONE_STATE 等）は一切要求しません。",
+        "図鑑の発見履歴・放置時間記録（Room データベース）および各種設定（Jetpack DataStore）はすべて端末内のみに保存され、クラウド自動バックアップは無効化しています（allowBackup=\"false\"）。",
+        "アプリ内の「データリセット」またはアンインストールにより、端末内に保存されたすべてのデータを完全に削除できます。"
+      ],
+      "permissions": [
+        "他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW：放置後のロック解除時に季節レイヤーを重ねて表示するためのみ使用。他アプリの画面読み取りは一切行いません）",
+        "フォアグラウンドサービス（FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE：オーバーレイ機能がONの間、省電力で画面オフ・ロック解除イベントを待受し、オーバーレイ表示を安定稼働させるためのみ使用）",
+        "通知の表示（POST_NOTIFICATIONS・任意：Android 13 以降で待機中サービスの控えめな通知を表示するために使用）"
+      ],
+      "faq": [
+        {
+          "q": "急いでスマホを使いたいときにオーバーレイが邪魔になりませんか？",
+          "a": "画面のどこかをワンタップするだけで風が吹いたように全アイテムが舞い散り、約0.4秒でオーバーレイが自動終了します。また、通話・着信中は自動スキップし、操作せず一定時間経つと自動で消えるフェードアウト設定も備えています。"
+        },
+        {
+          "q": "バックグラウンドでバッテリーを消費しませんか？",
+          "a": "画面がオフの間はタイマーやアニメーションを一切動かさず、画面オフ時刻とロック解除時刻の差分だけで放置時間を計算する設計のため、待機中のバッテリー消費は極めて少なく抑えられています。"
+        },
+        {
+          "q": "他のアプリの上に重ねて表示する権限を許可しても安全ですか？",
+          "a": "はい。本アプリはインターネット通信権限を持たず、オーバーレイ表示もタッチフォーカスを奪わない設計です。他のアプリの画面や入力内容を読み取ることは技術的にも一切行っていません。"
+        },
+        {
+          "q": "iPhone や PC でも試せますか？",
+          "a": "はい。本ページの Web アプリ版から、インストール不要・完全オフラインで四季の払い消し体験と全12種の図鑑コレクションをお楽しみいただけます。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Season Pocket",
+      "subtitle": "Seasons Gently Gather on Your Screen While Your Phone Rests",
+      "shortDescription": "A calm seasonal overlay & offline web app. Unlock your phone after an idle break to find snow, sakura petals, fresh leaves, or autumn foliage settled at the bottom—clear in 0.4s with one tap or brush gently to collect 12 hidden creatures.",
+      "description": [
+        "Season Pocket brings a quiet touch of nature to your everyday phone unlocks. When you let your phone rest and later unlock it, seasonal items—winter snow, spring sakura petals, summer greenery, or autumn leaves—have softly gathered along the bottom of your screen according to how long you stayed away.",
+        "In a hurry? A single tap sends a breeze across the screen and dismisses the overlay in ~0.4 seconds so it never gets in your way. Have a quiet moment? Gently swipe with your finger to brush away the pile and uncover 12 hidden seasonal creatures to record in your illustrated collection.",
+        "Built with a zero-polling battery-friendly architecture that never runs timers or animations while the screen is off, Season Pocket also includes automatic skip during phone/voice calls, optional auto fade-out, synthesized sound effects, 100% offline privacy with zero ads, and a matching standalone offline Web version."
+      ],
+      "features": [
+        "Seasonal Android overlay (winter snow, spring sakura, summer leaves, autumn foliage) scaled gently to your idle time",
+        "Dual-mode interaction: one-tap instant breeze clear (~0.4s auto-dismiss) when busy, or finger-swipe brushing when relaxing",
+        "Collect all 12 hidden seasonal creatures (Snow Rabbit, Shima-enaga, Red Fox, Sakura Cat, Tree Frog, Genji Firefly, Forest Owl, and more) with first-seen timestamps and encounter counts",
+        "Zero-polling battery design: computes idle duration purely from screen-off and unlock timestamps with zero background animations while asleep",
+        "Tracks today's rest time (digital detox summary) and includes +30m / +2h / +6h simulation buttons to preview anytime",
+        "Automatic skip during phone/voice calls (without READ_PHONE_STATE), configurable auto fade-out (Off / 5–30s), built-in synthesized sounds, and auto/manual season switching",
+        "100% offline, zero ads, zero tracking, plus a self-contained offline Web version playable on iPhone, iPad, and desktop browsers"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "changes": [
+            "Initial listing on Tenoa Apps (Android overlay app & 100% offline Web version)",
+            "Four-season overlay renderer, 0.4s one-tap breeze clear, swipe brushing, and 12-creature Room DB collection",
+            "Call auto-skip, auto fade-out, built-in synthesized sound effects, and English/Japanese localization"
+          ]
+        }
+      ],
+      "privacySummary": "Season Pocket declares zero INTERNET permission and operates 100% offline. It never reads other apps' screens, contains zero ads or analytics, and never collects or transmits personal data.",
+      "privacyDetails": [
+        "Season Pocket declares no Android INTERNET or network permissions and performs zero external network traffic, advertising, or analytics tracking. The Web version is also 100% self-contained with zero external CDNs or web fonts.",
+        "The 'Display over other apps' (SYSTEM_ALERT_WINDOW) permission is used exclusively to draw seasonal particles and hidden creatures after unlock. The app never reads, captures, or inspects screen contents or input from other apps.",
+        "Call auto-skip relies solely on Android's AudioManager.getMode() audio state and never requests READ_PHONE_STATE or call logs.",
+        "Your creature collection, rest-time records (Room database), and settings (Jetpack DataStore) stay strictly on your device with cloud auto-backup disabled (allowBackup=\"false\").",
+        "Using 'Reset All Data' in Settings or uninstalling the app permanently removes all stored local data."
+      ],
+      "permissions": [
+        "Display over other apps (SYSTEM_ALERT_WINDOW: used solely to render the seasonal overlay upon unlock; never reads other apps' content)",
+        "Foreground service (FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: listens for screen-off and unlock events with zero polling while enabled and hosts the overlay window)",
+        "Notifications (POST_NOTIFICATIONS, optional: displays a quiet ongoing status notification on Android 13+)"
+      ],
+      "faq": [
+        {
+          "q": "Will the overlay get in my way when I need my phone urgently?",
+          "a": "Not at all. One tap blows everything away and dismisses the overlay in ~0.4 seconds. It also skips automatically during phone/voice calls and supports automatic fade-out if untouched."
+        },
+        {
+          "q": "Does it drain battery while the screen is off?",
+          "a": "No timers or animations run while your screen is off. Idle duration is calculated strictly from the timestamp difference between screen-off and unlock."
+        },
+        {
+          "q": "Is granting the overlay permission safe?",
+          "a": "Yes. Season Pocket has no internet permission, uses a non-focusable overlay window, and never reads or captures anything displayed by other apps."
+        },
+        {
+          "q": "Can I try Season Pocket on iPhone or a PC?",
+          "a": "Yes! Open the offline Web version directly from this page to experience all four seasons, swipe brushing, and the 12-creature collection in your browser."
+        }
+      ]
+    }
+  }
+}

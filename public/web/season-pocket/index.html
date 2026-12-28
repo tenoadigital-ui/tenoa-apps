@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;" />
+  <meta name="theme-color" content="#dbe8f5" />
+  <title>きせつだまり - 季節がたまる癒やしアプリ</title>
+  <style>
+    :root {
+      --font-main: 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'BIZ UDGothic', 'Meiryo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ink-strong: #1e293b;
+      --ink-body: #334155;
+      --ink-muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.84);
+      --shadow-soft: 0 6px 20px rgba(30, 41, 59, 0.08);
+      --shadow-modal: 0 20px 48px rgba(15, 23, 42, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-main);
+      background: #1a212b;
+      color: var(--ink-strong);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    /* メインシェル */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.7s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      #app-shell {
+        max-width: 430px;
+        height: 92dvh;
+        max-height: 860px;
+        border-radius: 32px;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+      }
+    }
+
+    /* 季節ごとの空グラデーション */
+    .sky-winter {
+      background: linear-gradient(180deg, #aec6e0 0%, #d7e6f5 46%, #f0f6fc 80%, #ffffff 100%);
+    }
+    .sky-spring {
+      background: linear-gradient(180deg, #f0c6d8 0%, #f9e1ec 46%, #fff3f7 80%, #fffaf5 100%);
+    }
+    .sky-summer {
+      background: linear-gradient(180deg, #9ad8be 0%, #cdeedd 46%, #ebf8f0 80%, #fafdf7 100%);
+    }
+    .sky-autumn {
+      background: linear-gradient(180deg, #e1a98e 0%, #f3ceb6 46%, #fbe8d5 80%, #fdf6ec 100%);
+    }
+
+    /* 背景光演出 */
+    #sky-glow {
+      pointer-events: none;
+      position: absolute;
+      top: -64px;
+      right: -64px;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      opacity: 0.48;
+      filter: blur(52px);
+      transition: background-color 0.7s ease;
+    }
+
+    .glow-winter { background-color: #ffffff; }
+    .glow-spring { background-color: #fce7f3; }
+    .glow-summer { background-color: #d1fae5; }
+    .glow-autumn { background-color: #fef3c7; }
+
+    /* レイヤー */
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #bg-canvas { pointer-events: none; z-index: 1; }
+    #character-layer {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+    }
+    #pile-canvas { z-index: 20; cursor: pointer; }
+
+    /* ガラス調UI */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .glass-dark {
+      background: rgba(20, 26, 34, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* ヘッダー */
+    header {
+      position: relative;
+      z-index: 30;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .season-badge {
+      border-radius: 16px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .season-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .season-meta {
+      line-height: 1.25;
+    }
+
+    .season-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    #season-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .auto-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.1);
+      color: var(--ink-body);
+    }
+
+    #idle-time-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.88); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .zukan-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .zukan-btn:hover { background: rgba(255, 255, 255, 0.88); }
+    .zukan-btn:active { transform: scale(0.95); }
+
+    #zukan-count {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(30, 41, 59, 0.12);
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: var(--ink-strong);
+    }
+
+    /* 発見通知トースト */
+    #discovery-toast {
+      pointer-events: none;
+      position: absolute;
+      top: calc(68px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      z-index: 50;
+      width: 88%;
+      max-width: 360px;
+      opacity: 0;
+      transform: translate(-50%, -12px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #discovery-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-card {
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    }
+
+    #toast-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .toast-body { min-width: 0; flex: 1; }
+    .toast-meta { display: flex; align-items: center; gap: 6px; }
+
+    .badge-new, .badge-reunion {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #ffffff;
+    }
+    .badge-new { background: #d97706; }
+    .badge-reunion { background: #0284c7; }
+
+    #toast-rarity {
+      font-size: 12px;
+      color: #d97706;
+      letter-spacing: -1px;
+    }
+
+    #toast-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 中央ガイド */
+    #center-hint {
+      pointer-events: none;
+      position: relative;
+      z-index: 30;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    #center-hint.visible { opacity: 1; }
+
+    .hint-card {
+      border-radius: 24px;
+      padding: 18px 20px;
+      max-width: 300px;
+      pointer-events: none;
+    }
+
+    #center-hint.visible .hint-card {
+      pointer-events: auto;
+    }
+
+    #hint-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    #hint-desc {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-body);
+      line-height: 1.65;
+    }
+
+    .hint-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hint-pill-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(30, 41, 59, 0.88);
+      color: #ffffff;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .hint-pill-btn.secondary {
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--ink-strong);
+      border: 1px solid rgba(30, 41, 59, 0.12);
+    }
+
+    .hint-pill-btn:active { transform: scale(0.95); }
+
+    /* 下部操作ヒント */
+    #bottom-tip {
+      pointer-events: none;
+      position: relative;
+      z-index: 30;
+      padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: center;
+      transition: opacity 0.4s ease;
+    }
+
+    #bottom-tip.hidden-tip { opacity: 0; }
+
+    #bottom-tip-text {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    /* 隠しキャラアニメーション */
+    .char-wrapper {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      transition: filter 0.3s ease;
+    }
+
+    .char-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .char-inner svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+    }
+
+    @keyframes charPeek {
+      0%, 100% { transform: translate(-50%, 0px) scale(1); }
+      50% { transform: translate(-50%, -4px) scale(1.02); }
+    }
+
+    @keyframes charJump {
+      0% { transform: translate(-50%, 0px) scale(1); }
+      30% { transform: translate(-50%, -34px) scale(1.18) rotate(-4deg); }
+      55% { transform: translate(-50%, -22px) scale(1.14) rotate(4deg); }
+      80% { transform: translate(-50%, -28px) scale(1.1) rotate(0deg); }
+      100% { transform: translate(-50%, -18px) scale(1.05); opacity: 0.96; }
+    }
+
+    @keyframes sparkleFloat {
+      0% { opacity: 0; transform: translateY(4px) scale(0.7); }
+      50% { opacity: 1; transform: translateY(-6px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-14px) scale(0.75); }
+    }
+
+    .char-peeking { animation: charPeek 3.2s ease-in-out infinite; }
+    .char-discovered { animation: charJump 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .sparkle-hint {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      color: #92400e;
+      background: rgba(254, 243, 199, 0.95);
+      border: 1px solid #fcd34d;
+      border-radius: 999px;
+      padding: 2px 8px;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.22);
+      animation: sparkleFloat 2s ease-in-out infinite;
+    }
+
+    .hidden { display: none !important; }
+
+    /* モーダル共通 */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 14px;
+      }
+    }
+
+    .modal-sheet {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      width: 100%;
+      border-radius: 28px 28px 0 0;
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 26px;
+        padding-bottom: 0;
+      }
+    }
+
+    .modal-zukan-sheet { height: 87%; }
+    .modal-settings-sheet { max-height: 86%; overflow-y: auto; padding: 20px; gap: 18px; }
+
+    .modal-header {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-settings-sheet .modal-header {
+      padding: 0 0 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-subtitle {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--ink-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover { background: #e2e8f0; }
+
+    /* 図鑑進捗バー */
+    .progress-wrap {
+      padding: 10px 18px 4px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #f472b6, #34d399, #f59e0b);
+      transition: width 0.35s ease;
+    }
+
+    /* 図鑑タブ */
+    .tabs-grid {
+      padding: 10px 16px 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .zukan-tab {
+      padding: 8px 4px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: #f8fafc;
+      color: var(--ink-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .zukan-tab:hover { background: #f1f5f9; }
+    .zukan-tab.active-winter { background: #e0f2fe; color: #075985; box-shadow: inset 0 0 0 1px #7dd3fc; }
+    .zukan-tab.active-spring { background: #fce7f3; color: #9d174d; box-shadow: inset 0 0 0 1px #f9a8d4; }
+    .zukan-tab.active-summer { background: #d1fae5; color: #065f46; box-shadow: inset 0 0 0 1px #6ee7b7; }
+    .zukan-tab.active-autumn { background: #fef3c7; color: #92400e; box-shadow: inset 0 0 0 1px #fcd34d; }
+
+    /* 図鑑カード一覧 */
+    #zukan-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zukan-card {
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .zukan-thumb {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zukan-thumb.silhouette {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .zukan-thumb.silhouette svg {
+      filter: brightness(0) saturate(0) opacity(0.26);
+    }
+
+    .zukan-thumb svg { width: 100%; height: 100%; }
+
+    .zukan-info { flex: 1; min-width: 0; }
+    .zukan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .zukan-name { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink-strong); }
+    .zukan-name.locked { color: #64748b; }
+    .zukan-stars { font-size: 12px; color: #d97706; letter-spacing: -1px; flex-shrink: 0; }
+    .zukan-stars.locked { color: #94a3b8; }
+    .zukan-desc { margin: 5px 0 0; font-size: 12px; color: var(--ink-body); line-height: 1.6; }
+    .zukan-desc.locked { color: #64748b; }
+    .zukan-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* 設定モーダル */
+    .setting-section-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-body);
+      margin-bottom: 6px;
+    }
+
+    .setting-help {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .season-opt {
+      padding: 9px 4px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.18s ease;
+    }
+
+    .season-opt.active {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sim-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      color: var(--ink-strong);
+      font-size: 12px;
+      font-weight: 700;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .sim-btn:hover { background: #e2e8f0; }
+    .sim-btn:active { transform: scale(0.96); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .toggle-label { font-size: 12.5px; font-weight: 700; color: var(--ink-strong); }
+    .toggle-desc { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    .pill-toggle {
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease;
+    }
+
+    .pill-toggle.on { background: #059669; color: #ffffff; }
+    .pill-toggle.off { background: #e2e8f0; color: var(--ink-strong); }
+
+    .reset-row {
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .reset-btn {
+      padding: 7px 13px;
+      border-radius: 12px;
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .reset-btn:hover { background: #fecdd3; }
+
+    /* リセット確認ダイアログ */
+    #modal-confirm-reset {
+      z-index: 60;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .confirm-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px 20px;
+      width: 100%;
+      max-width: 310px;
+      box-shadow: var(--shadow-modal);
+      text-align: center;
+    }
+
+    .confirm-title { margin: 10px 0 0; font-size: 15px; font-weight: 700; color: var(--ink-strong); }
+    .confirm-desc { margin: 8px 0 18px; font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+    .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-cancel { padding: 10px; border-radius: 12px; background: #f1f5f9; color: var(--ink-strong); font-size: 12.5px; font-weight: 700; }
+    .btn-danger { padding: 10px; border-radius: 12px; background: #e11d48; color: #ffffff; font-size: 12.5px; font-weight: 700; }
+
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="sky-winter">
+    <div id="sky-glow" class="glow-winter"></div>
+
+    <!-- 1. 背景の舞い落ちるパーティクル用Canvas -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- 2. 隠しキャラ表示レイヤー -->
+    <div id="character-layer" aria-live="polite"></div>
+
+    <!-- 3. 積もったアイテム＆掃き操作用Canvas -->
+    <canvas id="pile-canvas" aria-label="季節のアイテムが積もる画面。なぞって払うか、タップして一気に消せます"></canvas>
+
+    <!-- 上部ヘッダー -->
+    <header>
+      <div class="glass season-badge">
+        <span id="season-icon" class="season-icon" aria-hidden="true">❄️</span>
+        <div class="season-meta">
+          <div class="season-name-row">
+            <span id="season-name">冬・雪</span>
+            <span id="season-auto-pill" class="auto-pill">自動</span>
+          </div>
+          <div id="idle-time-label">放置 0分</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-sound" type="button" class="glass icon-btn" aria-label="効果音の切り替え" aria-pressed="false" title="効果音 ON/OFF">
+          <span id="sound-icon" aria-hidden="true">🔇</span>
+        </button>
+
+        <button id="btn-zukan" type="button" class="glass zukan-btn" aria-label="図鑑を開く">
+          <span aria-hidden="true">📖</span>
+          <span>図鑑</span>
+          <span id="zukan-count">0/12</span>
+        </button>
+
+        <button id="btn-settings" type="button" class="glass icon-btn" aria-label="設定とテストメニューを開く" title="設定 / テスト">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 発見通知トースト -->
+    <div id="discovery-toast" role="status" aria-live="polite">
+      <div class="toast-card">
+        <div id="toast-icon" aria-hidden="true"></div>
+        <div class="toast-body">
+          <div class="toast-meta">
+            <span id="toast-badge" class="badge-new">NEW!</span>
+            <span id="toast-rarity">★★★</span>
+          </div>
+          <div id="toast-title">雪うさぎを見つけた！</div>
+          <div id="toast-sub">図鑑に記録されました</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中央のガイドメッセージ -->
+    <div id="center-hint">
+      <div class="glass hint-card">
+        <p id="hint-title">すっきりしました</p>
+        <p id="hint-desc">
+          しばらく放置してまた開くと、<br />季節のものがふんわり積もっています。
+        </p>
+        <div class="hint-actions">
+          <button id="btn-quick-sim" type="button" class="hint-pill-btn">+30分ためて試す</button>
+          <button id="btn-hint-settings" type="button" class="hint-pill-btn secondary">⚙️ 設定</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下部の操作ヒント -->
+    <div id="bottom-tip">
+      <div id="bottom-tip-text" class="glass">なぞって払う ／ タップで一気に消す</div>
+    </div>
+
+    <!-- 図鑑モーダル -->
+    <div id="modal-zukan" class="hidden modal-backdrop glass-dark" role="dialog" aria-modal="true" aria-labelledby="zukan-modal-title">
+      <div class="modal-sheet modal-zukan-sheet">
+        <div class="modal-header">
+          <div>
+            <h2 id="zukan-modal-title" class="modal-title"><span aria-hidden="true">📖</span> きせつだまり図鑑</h2>
+            <p id="zukan-subtitle" class="modal-subtitle">見つけた季節のいきものたち</p>
+          </div>
+          <button id="btn-close-zukan" type="button" class="close-btn" aria-label="図鑑を閉じる">✕</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>コレクション進捗</span>
+            <span id="zukan-progress-text">0 / 12 種</span>
+          </div>
+          <div class="progress-track">
+            <div id="zukan-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="tabs-grid" id="zukan-tabs" role="tablist" aria-label="季節タブ">
+          <button type="button" role="tab" data-season="winter" class="zukan-tab" aria-selected="false"><span>❄️</span><span>冬</span></button>
+          <button type="button" role="tab" data-season="spring" class="zukan-tab" aria-selected="false"><span>🌸</span><span>春</span></button>
+          <button type="button" role="tab" data-season="summer" class="zukan-tab" aria-selected="false"><span>🌿</span><span>夏</span></button>
+          <button type="button" role="tab" data-season="autumn" class="zukan-tab" aria-selected="false"><span>🍁</span><span>秋</span></button>
+        </div>
+
+        <div id="zukan-list" class="custom-scroll"></div>
+      </div>
+    </div>
+
+    <!-- 設定・テストメニューモーダル -->
+    <div id="modal-settings" class="hidden modal-backdrop glass-dark" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-sheet modal-settings-sheet custom-scroll">
+        <div class="modal-header">
+          <h2 id="settings-modal-title" class="modal-title"><span aria-hidden="true">⚙️</span> 設定・テストメニュー</h2>
+          <button id="btn-close-settings" type="button" class="close-btn" aria-label="設定を閉じる">✕</button>
+        </div>
+
+        <div>
+          <span class="setting-section-title">季節を切り替える</span>
+          <div class="season-grid" id="season-selector">
+            <button type="button" data-season="auto" class="season-opt"><span>🗓️</span><span>自動</span></button>
+            <button type="button" data-season="winter" class="season-opt"><span>❄️</span><span>冬</span></button>
+            <button type="button" data-season="spring" class="season-opt"><span>🌸</span><span>春</span></button>
+            <button type="button" data-season="summer" class="season-opt"><span>🌿</span><span>夏</span></button>
+            <button type="button" data-season="autumn" class="season-opt"><span>🍁</span><span>秋</span></button>
+          </div>
+        </div>
+
+        <div>
+          <span class="setting-section-title">放置時間をシミュレーション</span>
+          <p class="setting-help">待たずに季節が積もった状態や隠しキャラを試せます</p>
+          <div class="sim-grid">
+            <button type="button" data-add-min="30" class="btn-sim-time sim-btn">+30分放置</button>
+            <button type="button" data-add-min="120" class="btn-sim-time sim-btn">+2時間放置</button>
+            <button type="button" data-add-min="360" class="btn-sim-time sim-btn">+6時間放置</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">ワンタップ一括消去</div>
+            <div id="onetap-desc" class="toggle-desc">タップで風のように一気に吹き飛ばす</div>
+          </div>
+          <button id="btn-toggle-onetap" type="button" class="pill-toggle on" aria-pressed="true">ON</button>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">隠しキャラ出現率</div>
+            <div id="rate-mode-desc" class="toggle-desc">お試し（高確率）モード（55%〜90%）</div>
+          </div>
+          <button id="btn-toggle-rate" type="button" class="pill-toggle on" aria-pressed="true">高確率 ON</button>
+        </div>
+
+        <div class="reset-row">
+          <span class="setting-help" style="margin:0">図鑑・放置データを初期化</span>
+          <button id="btn-ask-reset" type="button" class="reset-btn">データリセット</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- リセット確認ダイアログ -->
+    <div id="modal-confirm-reset" class="hidden modal-backdrop glass-dark" role="alertdialog" aria-modal="true" aria-labelledby="reset-dialog-title">
+      <div class="confirm-card">
+        <div style="font-size: 28px" aria-hidden="true">🧹</div>
+        <h3 id="reset-dialog-title" class="confirm-title">データをリセットしますか？</h3>
+        <p class="confirm-desc">
+          図鑑の記録と積もった季節がすべて初期化されます。この操作は元に戻せません。
+        </p>
+        <div class="confirm-actions">
+          <button id="btn-cancel-reset" type="button" class="btn-cancel">キャンセル</button>
+          <button id="btn-do-reset" type="button" class="btn-danger">リセットする</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * きせつだまり - 完全オフライン完結Webアプリ
+     * - 外部CDN依存なし・CSP厳格適用・DOM安全構築
+     * - deltaTime対応60/120Hz均一アニメーション & 非表示時自動休止
+     * - ドラッグ払い消し（線分補間）＋ワンタップ一括消去＋隠しキャラ全12種図鑑
+     */
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. 季節定義＆隠しキャラデータ（全12種）
+      // =========================================================================
+      const VALID_SEASONS = ['winter', 'spring', 'summer', 'autumn'];
+      const VALID_SEASON_MODES = ['auto', 'winter', 'spring', 'summer', 'autumn'];
+
+      const SEASONS = {
+        winter: {
+          id: 'winter',
+          name: '冬・雪',
+          icon: '❄️',
+          skyClass: 'sky-winter',
+          glowClass: 'glow-winter',
+          tabClass: 'active-winter',
+          themeColor: '#dbe8f5',
+          pileTint: 'rgba(255, 255, 255, 0.86)',
+          colors: ['#ffffff', '#f4f9ff', '#e4f1fc', '#ffffff']
+        },
+        spring: {
+          id: 'spring',
+          name: '春・桜',
+          icon: '🌸',
+          skyClass: 'sky-spring',
+          glowClass: 'glow-spring',
+          tabClass: 'active-spring',
+          themeColor: '#f9e1ec',
+          pileTint: 'rgba(255, 224, 234, 0.68)',
+          colors: ['#ffc4d6', '#ffd6e4', '#ffb3c9', '#ffe8f0']
+        },
+        summer: {
+          id: 'summer',
+          name: '夏・新緑',
+          icon: '🌿',
+          skyClass: 'sky-summer',
+          glowClass: 'glow-summer',
+          tabClass: 'active-summer',
+          themeColor: '#cdeedd',
+          pileTint: 'rgba(182, 230, 192, 0.58)',
+          colors: ['#69be71', '#8dd583', '#52ab60', '#b1e295']
+        },
+        autumn: {
+          id: 'autumn',
+          name: '秋・落ち葉',
+          icon: '🍁',
+          skyClass: 'sky-autumn',
+          glowClass: 'glow-autumn',
+          tabClass: 'active-autumn',
+          themeColor: '#f3ceb6',
+          pileTint: 'rgba(236, 168, 120, 0.54)',
+          colors: ['#e06a4e', '#ec9a49', '#f2c14e', '#c94c38']
+        }
+      };
+
+      const CHARACTERS = [
+        // --- 冬 ---
+        {
+          id: 'snow_rabbit',
+          season: 'winter',
+          name: '雪うさぎ',
+          rarity: 1,
+          hint: '冬の雪が少し積もると、ひょっこり顔を出すかも。',
+          desc: '冷たい雪の中で、赤い南天の瞳をきらめかせる小さな雪うさぎ。そっと撫でると嬉しそうに揺れます。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="78" rx="34" ry="12" fill="#dbeafe" opacity="0.7"/>
+            <path d="M36 42 C24 22, 34 14, 44 36 Z" fill="#52a367"/>
+            <path d="M64 42 C76 22, 66 14, 56 36 Z" fill="#63b878"/>
+            <path d="M22 68 C22 44, 34 34, 50 34 C66 34, 78 44, 78 68 C78 80, 68 84, 50 84 C32 84, 22 80, 22 68 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <circle cx="39" cy="58" r="4.2" fill="#e11d48"/>
+            <circle cx="37.8" cy="56.8" r="1.4" fill="#ffffff"/>
+            <circle cx="61" cy="58" r="4.2" fill="#e11d48"/>
+            <circle cx="59.8" cy="56.8" r="1.4" fill="#ffffff"/>
+            <ellipse cx="32" cy="64" rx="4" ry="2.2" fill="#fda4af" opacity="0.6"/>
+            <ellipse cx="68" cy="64" rx="4" ry="2.2" fill="#fda4af" opacity="0.6"/>
+            <path d="M47 63 Q50 66 53 63" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: 'shima_enaga',
+          season: 'winter',
+          name: 'シマエナガ',
+          rarity: 2,
+          hint: '雪がこんもり積もった静かな日に現れる雪の妖精。',
+          desc: '真っ白でもふもふの小さな小鳥。寒さから身を守るために羽をふくらませて、雪に紛れて休んでいます。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path d="M68 68 L88 76 L84 82 L64 74 Z" fill="#475569"/>
+            <ellipse cx="50" cy="60" rx="28" ry="25" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <path d="M26 56 C18 62, 22 74, 32 72 Z" fill="#94a3b8"/>
+            <path d="M74 56 C82 62, 78 74, 68 72 Z" fill="#94a3b8"/>
+            <circle cx="40" cy="52" r="3.2" fill="#1e293b"/>
+            <circle cx="39.2" cy="51" r="1" fill="#ffffff"/>
+            <circle cx="60" cy="52" r="3.2" fill="#1e293b"/>
+            <circle cx="59.2" cy="51" r="1" fill="#ffffff"/>
+            <polygon points="47,55 53,55 50,59" fill="#334155"/>
+            <ellipse cx="34" cy="57" rx="3.5" ry="2" fill="#fecdd3" opacity="0.8"/>
+            <ellipse cx="66" cy="57" rx="3.5" ry="2" fill="#fecdd3" opacity="0.8"/>
+            <path d="M42 84 L40 90 M45 84 L46 90 M58 84 L60 90 M55 84 L54 90" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: 'kita_kitsune',
+          season: 'winter',
+          name: 'キタキツネ',
+          rarity: 3,
+          hint: 'たっぷりと雪が積もった長い放置のあとに出会えるかも。',
+          desc: 'ふかふかのしっぽを体に巻きつけて、雪の上で丸くなって眠るキタキツネ。冬の静けさを楽しむ達人です。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="66" rx="32" ry="20" fill="#ea8c44"/>
+            <path d="M28 46 L22 24 L42 38 Z" fill="#ea8c44"/>
+            <path d="M27 42 L25 30 L36 38 Z" fill="#fde6d2"/>
+            <path d="M62 46 L68 24 L48 38 Z" fill="#ea8c44"/>
+            <path d="M63 42 L65 30 L54 38 Z" fill="#fde6d2"/>
+            <ellipse cx="45" cy="52" rx="20" ry="15" fill="#f39c55"/>
+            <path d="M30 56 Q45 68 60 56 Q45 62 30 56 Z" fill="#fff7ed"/>
+            <path d="M36 51 Q40 54 44 51" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+            <path d="M49 51 Q53 54 57 51" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="46" cy="57" r="2.6" fill="#291509"/>
+            <path d="M56 76 C76 80, 88 64, 78 54 C70 46, 58 60, 50 70 Z" fill="#ea8c44"/>
+            <path d="M74 53 C82 56, 84 65, 76 70 C74 62, 70 58, 74 53 Z" fill="#ffffff"/>
+          </svg>`
+        },
+
+        // --- 春 ---
+        {
+          id: 'uguisu',
+          season: 'spring',
+          name: 'ウグイス',
+          rarity: 1,
+          hint: '春の花びらが少し積もると、やさしい声とともに現れるかも。',
+          desc: 'うぐいす色の羽を持つ春の使者。桜の花びらに埋もれながら、春の訪れをのんびり喜んでいます。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path d="M68 64 L88 58 L85 68 L66 72 Z" fill="#6b8e4e"/>
+            <ellipse cx="48" cy="60" rx="26" ry="22" fill="#8fb369"/>
+            <ellipse cx="44" cy="67" rx="18" ry="13" fill="#e9f2d8"/>
+            <path d="M52 54 C64 56, 68 68, 56 72 Z" fill="#739652"/>
+            <circle cx="38" cy="50" r="3.2" fill="#1e293b"/>
+            <circle cx="37" cy="49" r="1" fill="#ffffff"/>
+            <polygon points="24,52 33,49 32,55" fill="#d97706"/>
+            <path d="M42 82 L40 89 M52 82 L54 89" stroke="#92400e" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: 'sakura_neko',
+          season: 'spring',
+          name: '桜もち猫',
+          rarity: 2,
+          hint: '桜の花びらがふかふかに積もると、うたた寝しにやってくる。',
+          desc: '頭に桜の花びらをちょこんと乗せた白猫。あたたかな春風に包まれて、幸せそうにうたた寝しています。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path d="M28 46 L24 26 L42 36 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <path d="M29 42 L28 32 L37 37 Z" fill="#fbcfe8"/>
+            <path d="M72 46 L76 26 L58 36 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <path d="M71 42 L72 32 L63 37 Z" fill="#fbcfe8"/>
+            <ellipse cx="50" cy="60" rx="30" ry="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <path d="M36 56 Q40 60 44 56" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M56 56 Q60 60 64 56" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+            <polygon points="48,60 52,60 50,63" fill="#f472b6"/>
+            <path d="M46 65 Q50 68 54 65" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="32" cy="62" rx="4.5" ry="2.5" fill="#fbcfe8" opacity="0.8"/>
+            <ellipse cx="68" cy="62" rx="4.5" ry="2.5" fill="#fbcfe8" opacity="0.8"/>
+            <path d="M46 34 C46 24, 56 22, 58 30 C60 36, 52 40, 46 34 Z" fill="#f9a8d4"/>
+          </svg>`
+        },
+        {
+          id: 'sakura_ageha',
+          season: 'spring',
+          name: '桜アゲハ',
+          rarity: 3,
+          hint: 'たくさんの花びらに紛れて舞い降りる、幻の春蝶。',
+          desc: 'まるで桜の花びらそのものが羽になったような淡いピンクの蝶。見つけた人には穏やかな春が訪れるとか。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path d="M48 52 C26 24, 12 36, 20 54 C24 62, 38 60, 48 56 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
+            <path d="M52 52 C74 24, 88 36, 80 54 C76 62, 62 60, 52 56 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
+            <path d="M48 58 C30 62, 24 78, 36 82 C42 84, 46 72, 48 64 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="1.2"/>
+            <path d="M52 58 C70 62, 76 78, 64 82 C58 84, 54 72, 52 64 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="1.2"/>
+            <circle cx="30" cy="46" r="4" fill="#ffffff" opacity="0.7"/>
+            <circle cx="70" cy="46" r="4" fill="#ffffff" opacity="0.7"/>
+            <ellipse cx="50" cy="56" rx="3.2" ry="14" fill="#831843"/>
+            <path d="M48 42 Q42 32 38 34 M52 42 Q58 32 62 34" fill="none" stroke="#831843" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`
+        },
+
+        // --- 夏 ---
+        {
+          id: 'amagaeru',
+          season: 'summer',
+          name: 'アマガエル',
+          rarity: 1,
+          hint: '新緑の若葉が集まると、葉の上でひと休みしているかも。',
+          desc: 'つやつやの緑色がまぶしい小さなアマガエル。木漏れ日の下で涼みながら、こちらをじっと見つめています。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="78" rx="34" ry="10" fill="#4ade80" opacity="0.45"/>
+            <circle cx="36" cy="42" r="10" fill="#4ade80"/>
+            <circle cx="64" cy="42" r="10" fill="#4ade80"/>
+            <ellipse cx="50" cy="60" rx="28" ry="20" fill="#4ade80"/>
+            <ellipse cx="50" cy="67" rx="18" ry="11" fill="#dcfce7"/>
+            <circle cx="36" cy="41" r="4.5" fill="#ffffff"/>
+            <circle cx="36" cy="41" r="2.4" fill="#14532d"/>
+            <circle cx="64" cy="41" r="4.5" fill="#ffffff"/>
+            <circle cx="64" cy="41" r="2.4" fill="#14532d"/>
+            <path d="M40 57 Q50 63 60 57" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="30" cy="56" rx="3.5" ry="2" fill="#fda4af" opacity="0.55"/>
+            <ellipse cx="70" cy="56" rx="3.5" ry="2" fill="#fda4af" opacity="0.55"/>
+          </svg>`
+        },
+        {
+          id: 'kabutomushi',
+          season: 'summer',
+          name: 'カブトムシ',
+          rarity: 2,
+          hint: '若葉がこんもり積もった夏の日に、立派なツノがのぞくかも。',
+          desc: 'つややかな茶色のよろいをまとった夏の人気者。若葉のベッドでひと休みしながら力を蓄えています。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path d="M30 58 L18 52 M30 68 L18 72 M70 58 L82 52 M70 68 L82 72" stroke="#451a03" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="50" cy="66" rx="22" ry="22" fill="#78350f"/>
+            <line x1="50" y1="48" x2="50" y2="88" stroke="#451a03" stroke-width="2"/>
+            <ellipse cx="50" cy="46" rx="16" ry="12" fill="#5c280a"/>
+            <path d="M50 42 L50 20 M50 22 L42 14 M50 22 L58 14" stroke="#451a03" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="42" cy="62" rx="4" ry="8" fill="#ffffff" opacity="0.18" transform="rotate(-15 42 62)"/>
+          </svg>`
+        },
+        {
+          id: 'genji_botaru',
+          season: 'summer',
+          name: 'ゲンジボタル',
+          rarity: 3,
+          hint: '新緑が深く積もった静かな時間、淡い光が灯るかも。',
+          desc: '葉陰でやさしく黄金色の光を放つホタル。ゆらめく小さな光を見つめていると、夏の夜の涼しさを思い出します。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="70" r="24" fill="#fde047" opacity="0.35"/>
+            <circle cx="50" cy="70" r="14" fill="#fef08a" opacity="0.7"/>
+            <ellipse cx="50" cy="54" rx="11" ry="20" fill="#334155"/>
+            <ellipse cx="50" cy="70" rx="8" ry="8" fill="#facc15"/>
+            <circle cx="50" cy="36" r="7" fill="#fb7185"/>
+            <circle cx="50" cy="31" r="4.5" fill="#1e293b"/>
+            <path d="M47 28 Q42 20 38 22 M53 28 Q58 20 62 22" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`
+        },
+
+        // --- 秋 ---
+        {
+          id: 'donguri_risu',
+          season: 'autumn',
+          name: 'どんぐりリス',
+          rarity: 1,
+          hint: '落ち葉が少しずつ集まると、どんぐりを探しにやってくる。',
+          desc: 'お気に入りのどんぐりを両手でぎゅっと抱えた小さなリス。落ち葉の山はとっておきの宝物庫です。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path d="M62 72 C84 72, 90 42, 74 32 C62 24, 56 42, 58 60 Z" fill="#b45309"/>
+            <ellipse cx="46" cy="64" rx="20" ry="20" fill="#d97706"/>
+            <circle cx="36" cy="36" r="6" fill="#d97706"/>
+            <circle cx="54" cy="36" r="6" fill="#d97706"/>
+            <circle cx="45" cy="48" r="16" fill="#d97706"/>
+            <ellipse cx="45" cy="68" rx="12" ry="12" fill="#fef3c7"/>
+            <circle cx="39" cy="46" r="2.8" fill="#1e293b"/>
+            <circle cx="51" cy="46" r="2.8" fill="#1e293b"/>
+            <circle cx="45" cy="50" r="2" fill="#451a03"/>
+            <ellipse cx="45" cy="67" rx="7" ry="8" fill="#92400e"/>
+            <path d="M38 64 Q45 58 52 64 Z" fill="#5c280a"/>
+          </svg>`
+        },
+        {
+          id: 'harinezumi',
+          season: 'autumn',
+          name: 'ハリネズミ',
+          rarity: 2,
+          hint: '落ち葉がふかふかに積もると、中から鼻先をのぞかせるかも。',
+          desc: '落ち葉の布団に潜り込むのが大好きなハリネズミ。ちょこんと出た小さな鼻先がチャームポイントです。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <path d="M20 68 C18 40, 36 28, 56 32 C76 36, 86 52, 82 72 C76 80, 24 80, 20 68 Z" fill="#785038"/>
+            <path d="M24 52 L18 46 M32 38 L28 30 M46 32 L46 24 M62 34 L66 26 M74 44 L82 40" stroke="#5c3a24" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 68 C22 54, 34 48, 46 54 C54 58, 54 74, 42 76 C32 78, 22 76, 22 68 Z" fill="#f5e6d3"/>
+            <circle cx="32" cy="60" r="2.8" fill="#1e293b"/>
+            <circle cx="21" cy="66" r="3.2" fill="#291509"/>
+            <ellipse cx="35" cy="66" rx="3.2" ry="1.8" fill="#fda4af" opacity="0.6"/>
+          </svg>`
+        },
+        {
+          id: 'mori_fukurou',
+          season: 'autumn',
+          name: '森のフクロウ',
+          rarity: 3,
+          hint: '夕暮れの落ち葉がたっぷり積もったとき、静かに見守っている。',
+          desc: '落ち葉の中で静かに目を瞬かせる小さなフクロウ。穏やかなまなざしで、あなたの休息を見守っています。',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="58" rx="26" ry="28" fill="#8b5a3c"/>
+            <ellipse cx="50" cy="68" rx="16" ry="15" fill="#f3e5d8"/>
+            <path d="M44 64 Q46 67 48 64 M52 64 Q54 67 56 64 M48 70 Q50 73 52 70" fill="none" stroke="#a67c52" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="40" cy="46" r="9.5" fill="#fef3c7"/>
+            <circle cx="60" cy="46" r="9.5" fill="#fef3c7"/>
+            <circle cx="40" cy="46" r="4.5" fill="#1e293b"/>
+            <circle cx="38.8" cy="44.8" r="1.4" fill="#ffffff"/>
+            <circle cx="60" cy="46" r="4.5" fill="#1e293b"/>
+            <circle cx="58.8" cy="44.8" r="1.4" fill="#ffffff"/>
+            <polygon points="47,51 53,51 50,57" fill="#d97706"/>
+            <path d="M28 36 L24 26 L38 32 Z" fill="#70452b"/>
+            <path d="M72 36 L76 26 L62 32 Z" fill="#70452b"/>
+          </svg>`
+        }
+      ];
+
+      const CHARACTER_MAP = new Map(CHARACTERS.map((c) => [c.id, c]));
+      const svgParser = new DOMParser();
+
+      function createSafeSvgElement(svgMarkup) {
+        const doc = svgParser.parseFromString(svgMarkup, 'image/svg+xml');
+        const svg = doc.documentElement;
+        if (!svg || svg.nodeName.toLowerCase() !== 'svg') {
+          return document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        }
+        return document.importNode(svg, true);
+      }
+
+      // =========================================================================
+      // 2. 状態管理 & localStorage 安全な永続化
+      // =========================================================================
+      const STORAGE_KEY = 'kisetsudamari_state_v1';
+
+      function detectCurrentSeason() {
+        const m = new Date().getMonth() + 1;
+        if (m === 12 || m <= 2) return 'winter';
+        if (m >= 3 && m <= 5) return 'spring';
+        if (m >= 6 && m <= 8) return 'summer';
+        return 'autumn';
+      }
+
+      function createDefaultState() {
+        return {
+          seasonMode: 'auto',
+          lastTimestamp: Date.now(),
+          accumulatedMinutes: 45, // 初回アクセス時にすぐ体験できる初期値
+          soundEnabled: false,
+          highRateMode: true,
+          oneTapClearEnabled: true,
+          discovered: {}
+        };
+      }
+
+      function sanitizeDiscovered(rawDiscovered) {
+        const clean = {};
+        if (!rawDiscovered || typeof rawDiscovered !== 'object' || Array.isArray(rawDiscovered)) {
+          return clean;
+        }
+        for (const [id, entry] of Object.entries(rawDiscovered)) {
+          if (!CHARACTER_MAP.has(id) || !entry || typeof entry !== 'object') continue;
+          const parsedDate = new Date(entry.firstFoundAt);
+          const safeIso = Number.isNaN(parsedDate.getTime())
+            ? new Date().toISOString()
+            : parsedDate.toISOString();
+          const safeCount = Math.max(1, Math.min(99999, Math.floor(Number(entry.count) || 1)));
+          clean[id] = { firstFoundAt: safeIso, count: safeCount };
+        }
+        return clean;
+      }
+
+      function loadState() {
+        const base = createDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return base;
+
+          // 旧フォーマット（season のみ保存）からの互換移行
+          let seasonMode = base.seasonMode;
+          if (VALID_SEASON_MODES.includes(parsed.seasonMode)) {
+            seasonMode = parsed.seasonMode;
+          } else if (VALID_SEASONS.includes(parsed.season)) {
+            seasonMode = parsed.season;
+          }
+
+          const mins = Number(parsed.accumulatedMinutes);
+          const safeMins = Number.isFinite(mins) ? Math.max(0, Math.min(720, Math.floor(mins))) : base.accumulatedMinutes;
+
+          const ts = Number(parsed.lastTimestamp);
+          const safeTs = Number.isFinite(ts) && ts > 0 ? ts : Date.now();
+
+          return {
+            seasonMode,
+            lastTimestamp: safeTs,
+            accumulatedMinutes: safeMins,
+            soundEnabled: Boolean(parsed.soundEnabled),
+            highRateMode: parsed.highRateMode === undefined ? true : Boolean(parsed.highRateMode),
+            oneTapClearEnabled: parsed.oneTapClearEnabled === undefined ? true : Boolean(parsed.oneTapClearEnabled),
+            discovered: sanitizeDiscovered(parsed.discovered)
+          };
+        } catch (e) {
+          return base;
+        }
+      }
+
+      let state = loadState();
+
+      function getActiveSeasonId() {
+        return state.seasonMode === 'auto' ? detectCurrentSeason() : state.seasonMode;
+      }
+
+      function saveState() {
+        try {
+          state.lastTimestamp = Date.now();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // プライベートモード等のストレージ制限時は無視
+        }
+      }
+
+      function applyElapsedIdleTime() {
+        const now = Date.now();
+        const diffMs = Math.max(0, now - (state.lastTimestamp || now));
+        const diffMin = Math.floor(diffMs / 60000);
+        if (diffMin > 0) {
+          state.accumulatedMinutes = Math.min(720, state.accumulatedMinutes + diffMin);
+        }
+        state.lastTimestamp = now;
+        saveState();
+      }
+
+      // =========================================================================
+      // 3. Web Audio API（外部音源不要のシンセサイザー効果音）
+      // =========================================================================
+      let audioCtx = null;
+      let lastBrushSoundTime = 0;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playBrushSound(isWindBurst) {
+        if (!state.soundEnabled) return;
+        const now = performance.now();
+        if (!isWindBurst && now - lastBrushSoundTime < 90) return;
+        lastBrushSoundTime = now;
+
+        ensureAudioCtx();
+        if (!audioCtx) return;
+
+        try {
+          const duration = isWindBurst ? 0.28 : 0.08;
+          const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          const freqMap = { winter: 950, spring: 1400, summer: 1800, autumn: 2200 };
+          filter.frequency.value = (freqMap[getActiveSeasonId()] || 1200) + Math.random() * 250;
+          filter.Q.value = isWindBurst ? 0.9 : 1.4;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(isWindBurst ? 0.11 : 0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start();
+        } catch (e) {}
+      }
+
+      function playDiscoverySound() {
+        if (!state.soundEnabled) return;
+        ensureAudioCtx();
+        if (!audioCtx) return;
+
+        try {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          const now = audioCtx.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+            gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+            gain.gain.linearRampToValueAtTime(0.1, now + idx * 0.09 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.09 + 0.55);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.6);
+          });
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 4. DOM要素参照
+      // =========================================================================
+      const appShell = document.getElementById('app-shell');
+      const skyGlow = document.getElementById('sky-glow');
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      const bgCanvas = document.getElementById('bg-canvas');
+      const pileCanvas = document.getElementById('pile-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      const pileCtx = pileCanvas.getContext('2d');
+      const charLayer = document.getElementById('character-layer');
+
+      const elSeasonIcon = document.getElementById('season-icon');
+      const elSeasonName = document.getElementById('season-name');
+      const elSeasonAutoPill = document.getElementById('season-auto-pill');
+      const elIdleTime = document.getElementById('idle-time-label');
+      const elBtnSound = document.getElementById('btn-sound');
+      const elSoundIcon = document.getElementById('sound-icon');
+      const elZukanCount = document.getElementById('zukan-count');
+      const elCenterHint = document.getElementById('center-hint');
+      const elBottomTip = document.getElementById('bottom-tip');
+      const elBottomTipText = document.getElementById('bottom-tip-text');
+
+      const modalZukan = document.getElementById('modal-zukan');
+      const modalSettings = document.getElementById('modal-settings');
+      const modalConfirmReset = document.getElementById('modal-confirm-reset');
+
+      const toastEl = document.getElementById('discovery-toast');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastBadge = document.getElementById('toast-badge');
+      const toastRarity = document.getElementById('toast-rarity');
+      const toastTitle = document.getElementById('toast-title');
+      const toastSub = document.getElementById('toast-sub');
+
+      // =========================================================================
+      // 5. Canvasサイズ管理 & パーティクルシステム
+      // =========================================================================
+      let viewW = 0;
+      let viewH = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let ambientParticles = [];
+      let piledParticles = [];
+      let sparkles = [];
+      let activeCharacter = null; // { data, nx, bottomOffset, x, y, size, uncovered, discovered, el }
+      let toastTimer = null;
+      let rafId = null;
+      let lastFrameTime = 0;
+
+      function syncCanvasDimensions() {
+        const rect = appShell.getBoundingClientRect();
+        const prevW = viewW;
+        const prevH = viewH;
+        viewW = Math.max(1, rect.width);
+        viewH = Math.max(1, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        [bgCanvas, pileCanvas].forEach((c) => {
+          c.width = Math.floor(viewW * dpr);
+          c.height = Math.floor(viewH * dpr);
+          c.style.width = viewW + 'px';
+          c.style.height = viewH + 'px';
+        });
+
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pileCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (prevW > 0 && prevH > 0) {
+          const sx = viewW / prevW;
+          const sy = viewH / prevH;
+          for (let i = 0; i < ambientParticles.length; i++) {
+            ambientParticles[i].x *= sx;
+            ambientParticles[i].y *= sy;
+          }
+          for (let i = 0; i < piledParticles.length; i++) {
+            piledParticles[i].x *= sx;
+            piledParticles[i].y = viewH - (prevH - piledParticles[i].y) * sy;
+          }
+          if (activeCharacter) {
+            positionActiveCharacter();
+            checkCharacterUncovered();
+          }
+        }
+      }
+
+      function initAmbientParticles() {
+        const count = 28;
+        ambientParticles = [];
+        for (let i = 0; i < count; i++) {
+          ambientParticles.push(createAmbientParticle(true));
+        }
+      }
+
+      function createAmbientParticle(randomY) {
+        const seasonId = getActiveSeasonId();
+        const s = SEASONS[seasonId];
+        const color = s.colors[Math.floor(Math.random() * s.colors.length)];
+        return {
+          x: Math.random() * viewW,
+          y: randomY ? Math.random() * viewH : -20 - Math.random() * 40,
+          size: seasonId === 'winter' ? 3 + Math.random() * 5 : 6 + Math.random() * 7,
+          vy: seasonId === 'winter' ? 0.35 + Math.random() * 0.55 : 0.45 + Math.random() * 0.7,
+          swayAmp: seasonId === 'winter' ? 0.3 + Math.random() * 0.4 : 0.6 + Math.random() * 0.9,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.012 + Math.random() * 0.015,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.03,
+          color,
+          alpha: 0.55 + Math.random() * 0.4,
+          variant: Math.floor(Math.random() * 3)
+        };
+      }
+
+      function rebuildPileFromMinutes(shouldRollCharacter) {
+        piledParticles = [];
+        const mins = state.accumulatedMinutes;
+
+        if (mins <= 0) {
+          clearActiveCharacter();
+          updateEmptyHints();
+          return;
+        }
+
+        const seasonId = getActiveSeasonId();
+        const ratio = Math.min(1, mins / 360);
+        const count = Math.max(18, Math.min(280, Math.floor(30 + ratio * 250)));
+        const maxPileHeight = Math.min(viewH * 0.46, 75 + ratio * (viewH * 0.32));
+        const s = SEASONS[seasonId];
+
+        for (let i = 0; i < count; i++) {
+          const nx = Math.random();
+          const arch = Math.sin(nx * Math.PI);
+          const localMaxH = maxPileHeight * (0.45 + 0.55 * arch);
+          const yFromBottom = Math.pow(Math.random(), 0.72) * localMaxH;
+
+          piledParticles.push({
+            x: nx * viewW,
+            y: viewH - 12 - yFromBottom,
+            size: seasonId === 'winter' ? 11 + Math.random() * 14 : 11 + Math.random() * 11,
+            rot: Math.random() * Math.PI * 2,
+            color: s.colors[Math.floor(Math.random() * s.colors.length)],
+            alpha: 0.85 + Math.random() * 0.15,
+            state: 'piled',
+            vx: 0,
+            vy: 0,
+            vRot: 0,
+            variant: Math.floor(Math.random() * 3)
+          });
+        }
+
+        if (shouldRollCharacter) {
+          rollHiddenCharacter(mins, maxPileHeight);
+        } else if (activeCharacter) {
+          positionActiveCharacter();
+          checkCharacterUncovered();
+        }
+
+        updateEmptyHints();
+      }
+
+      // =========================================================================
+      // 6. 隠しキャラの出現・描画・発見ロジック
+      // =========================================================================
+      function clearActiveCharacter() {
+        activeCharacter = null;
+        charLayer.replaceChildren();
+      }
+
+      function rollHiddenCharacter(mins, maxPileHeight) {
+        clearActiveCharacter();
+        if (mins < 15) return;
+
+        const ratio = Math.min(1, mins / 360);
+        const chance = state.highRateMode
+          ? 0.55 + ratio * 0.35
+          : 0.08 + ratio * 0.27;
+
+        if (Math.random() > chance) return;
+
+        const seasonId = getActiveSeasonId();
+        const pool = CHARACTERS.filter((c) => c.season === seasonId);
+        const weights = pool.map((c) => {
+          if (c.rarity === 1) return 55;
+          if (c.rarity === 2) return 30 + ratio * 15;
+          return 10 + ratio * 25;
+        });
+        const totalW = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * totalW;
+        let chosen = pool[0];
+        for (let i = 0; i < pool.length; i++) {
+          r -= weights[i];
+          if (r <= 0) {
+            chosen = pool[i];
+            break;
+          }
+        }
+
+        const nx = 0.22 + Math.random() * 0.56;
+        const bottomOffset = Math.min(maxPileHeight * 0.52, 130) + 28;
+
+        const el = document.createElement('div');
+        el.className = 'char-wrapper char-peeking';
+
+        const inner = document.createElement('div');
+        inner.className = 'char-inner';
+        inner.appendChild(createSafeSvgElement(chosen.svg));
+
+        const hintBadge = document.createElement('div');
+        hintBadge.className = 'sparkle-hint hidden';
+        hintBadge.textContent = '✨ タップ！';
+        inner.appendChild(hintBadge);
+
+        el.appendChild(inner);
+        charLayer.appendChild(el);
+
+        activeCharacter = {
+          data: chosen,
+          nx,
+          bottomOffset,
+          x: 0,
+          y: 0,
+          size: 90,
+          uncovered: false,
+          discovered: false,
+          el,
+          hintBadge
+        };
+        positionActiveCharacter();
+        checkCharacterUncovered();
+      }
+
+      function positionActiveCharacter() {
+        if (!activeCharacter) return;
+        const marginX = Math.max(58, viewW * 0.18);
+        const cx = Math.min(viewW - marginX, Math.max(marginX, activeCharacter.nx * viewW));
+        const cy = Math.max(120, viewH - activeCharacter.bottomOffset);
+        activeCharacter.x = cx;
+        activeCharacter.y = cy;
+        activeCharacter.el.style.left = cx + 'px';
+        activeCharacter.el.style.top = (cy - activeCharacter.size / 2) + 'px';
+      }
+
+      function checkCharacterUncovered() {
+        if (!activeCharacter || activeCharacter.discovered) return;
+        let coverCount = 0;
+        const radiusSq = 46 * 46;
+        for (let i = 0; i < piledParticles.length; i++) {
+          const p = piledParticles[i];
+          if (p.state !== 'piled') continue;
+          const dx = p.x - activeCharacter.x;
+          const dy = p.y - activeCharacter.y;
+          if (dx * dx + dy * dy < radiusSq) {
+            coverCount++;
+          }
+        }
+        const isNowUncovered = coverCount <= 4;
+        if (isNowUncovered !== activeCharacter.uncovered) {
+          activeCharacter.uncovered = isNowUncovered;
+          activeCharacter.hintBadge.classList.toggle('hidden', !isNowUncovered);
+        }
+      }
+
+      function triggerCharacterDiscovery() {
+        if (!activeCharacter || activeCharacter.discovered) return;
+        activeCharacter.discovered = true;
+        activeCharacter.hintBadge.classList.add('hidden');
+
+        const char = activeCharacter.data;
+        const isNew = !state.discovered[char.id];
+
+        if (isNew) {
+          state.discovered[char.id] = {
+            firstFoundAt: new Date().toISOString(),
+            count: 1
+          };
+        } else {
+          state.discovered[char.id].count += 1;
+        }
+        saveState();
+        updateHeaderUI();
+
+        activeCharacter.el.classList.remove('char-peeking');
+        activeCharacter.el.classList.add('char-discovered');
+        activeCharacter.el.style.zIndex = '25';
+        spawnSparkles(activeCharacter.x, activeCharacter.y, 18);
+        playDiscoverySound();
+        showDiscoveryToast(char, isNew);
+        updateEmptyHints();
+      }
+
+      function showDiscoveryToast(char, isNew) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastIcon.replaceChildren(createSafeSvgElement(char.svg));
+        toastBadge.textContent = isNew ? 'NEW!' : '再会!';
+        toastBadge.className = isNew ? 'badge-new' : 'badge-reunion';
+        toastRarity.textContent = '★'.repeat(char.rarity) + '☆'.repeat(3 - char.rarity);
+        toastTitle.textContent = char.name + 'を見つけた！';
+        toastSub.textContent = isNew
+          ? '図鑑に新しく記録されました'
+          : 'これまで ' + state.discovered[char.id].count + ' 回出会いました';
+
+        toastEl.classList.add('visible');
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('visible');
+        }, 3800);
+      }
+
+      // =========================================================================
+      // 7. 季節ごとのアイテム描画（Canvas 2D）
+      // =========================================================================
+      function drawSeasonalItem(ctx, p, seasonId) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+
+        const r = p.size;
+
+        if (seasonId === 'winter') {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.variant === 0) {
+            ctx.strokeStyle = 'rgba(191, 219, 254, 0.85)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+        } else if (seasonId === 'spring') {
+          ctx.beginPath();
+          ctx.moveTo(0, r * 0.72);
+          ctx.bezierCurveTo(-r * 0.7, r * 0.2, -r * 0.6, -r * 0.6, -r * 0.15, -r * 0.72);
+          ctx.lineTo(0, -r * 0.45);
+          ctx.lineTo(r * 0.15, -r * 0.72);
+          ctx.bezierCurveTo(r * 0.6, -r * 0.6, r * 0.7, r * 0.2, 0, r * 0.72);
+          ctx.fill();
+        } else if (seasonId === 'summer') {
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.82);
+          ctx.quadraticCurveTo(r * 0.65, 0, 0, r * 0.82);
+          ctx.quadraticCurveTo(-r * 0.65, 0, 0, -r * 0.82);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.5);
+          ctx.lineTo(0, r * 0.5);
+          ctx.stroke();
+        } else {
+          if (p.variant === 0) {
+            ctx.beginPath();
+            ctx.moveTo(0, r * 0.68);
+            ctx.lineTo(-r * 0.78, -r * 0.22);
+            ctx.quadraticCurveTo(0, -r * 0.88, r * 0.78, -r * 0.22);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(0, -r * 0.86);
+            ctx.quadraticCurveTo(r * 0.75, -r * 0.1, 0, r * 0.86);
+            ctx.quadraticCurveTo(-r * 0.75, -r * 0.1, 0, -r * 0.86);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      function spawnSparkles(x, y, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 2.8;
+          sparkles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            size: 2 + Math.random() * 3,
+            alpha: 1,
+            color: Math.random() > 0.4 ? '#fde047' : '#ffffff'
+          });
+        }
+      }
+
+      // =========================================================================
+      // 8. メインアニメーションループ（deltaTime対応・非表示時省電力停止）
+      // =========================================================================
+      function startAnimationLoop() {
+        if (rafId !== null) return;
+        lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function stopAnimationLoop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function animate(now) {
+        if (document.hidden) {
+          rafId = null;
+          return;
+        }
+        const dt = Math.min(2.5, Math.max(0.2, (now - lastFrameTime) / 16.6667));
+        lastFrameTime = now;
+
+        const seasonId = getActiveSeasonId();
+
+        bgCtx.clearRect(0, 0, viewW, viewH);
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const p = ambientParticles[i];
+          p.swayPhase += p.swaySpeed * dt;
+          p.x += Math.sin(p.swayPhase) * p.swayAmp * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vRot * dt;
+
+          if (p.y > viewH + 20) {
+            ambientParticles[i] = createAmbientParticle(false);
+          }
+          drawSeasonalItem(bgCtx, p, seasonId);
+        }
+
+        pileCtx.clearRect(0, 0, viewW, viewH);
+
+        let remainingPiled = 0;
+        for (let i = 0; i < piledParticles.length; i++) {
+          if (piledParticles[i].state === 'piled') remainingPiled++;
+        }
+
+        if (remainingPiled > 0) {
+          const baseH = Math.min(92, 20 + remainingPiled * 0.35);
+          const grad = pileCtx.createLinearGradient(0, viewH - baseH, 0, viewH);
+          grad.addColorStop(0, 'rgba(255,255,255,0)');
+          grad.addColorStop(1, SEASONS[seasonId].pileTint);
+          pileCtx.fillStyle = grad;
+          pileCtx.fillRect(0, viewH - baseH, viewW, baseH);
+        }
+
+        for (let i = piledParticles.length - 1; i >= 0; i--) {
+          const p = piledParticles[i];
+          if (p.state === 'scattering') {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 0.06 * dt;
+            p.rot += p.vRot * dt;
+            p.alpha -= 0.032 * dt;
+            if (p.alpha <= 0.02) {
+              piledParticles.splice(i, 1);
+              continue;
+            }
+          }
+          drawSeasonalItem(pileCtx, p, seasonId);
+        }
+
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.alpha -= 0.025 * dt;
+          if (sp.alpha <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          pileCtx.save();
+          pileCtx.globalAlpha = sp.alpha;
+          pileCtx.fillStyle = sp.color;
+          pileCtx.beginPath();
+          pileCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          pileCtx.fill();
+          pileCtx.restore();
+        }
+
+        rafId = requestAnimationFrame(animate);
+      }
+
+      // =========================================================================
+      // 9. タッチ・スワイプ操作（線分補間払い消し ＋ ワンタップ一括消去）
+      // =========================================================================
+      let activePointerId = null;
+      let pointerDownPt = null;
+      let lastMovePt = null;
+      let pointerDownTime = 0;
+      let hasDragged = false;
+
+      function getCanvasPoint(e) {
+        const rect = pileCanvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      function markPileClearedIfEmpty() {
+        const left = piledParticles.some((p) => p.state === 'piled');
+        if (!left) {
+          state.accumulatedMinutes = 0;
+          saveState();
+          updateHeaderUI();
+          updateEmptyHints();
+        }
+      }
+
+      function distToSegmentSq(px, py, x1, y1, x2, y2) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const lenSq = dx * dx + dy * dy;
+        if (lenSq === 0) {
+          const ex = px - x1;
+          const ey = py - y1;
+          return ex * ex + ey * ey;
+        }
+        let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+        t = Math.max(0, Math.min(1, t));
+        const projX = x1 + t * dx;
+        const projY = y1 + t * dy;
+        const ex = px - projX;
+        const ey = py - projY;
+        return ex * ex + ey * ey;
+      }
+
+      function sweepSegment(x1, y1, x2, y2) {
+        const brushR = 46;
+        const brushRSq = brushR * brushR;
+        let sweptAny = false;
+
+        for (let i = 0; i < piledParticles.length; i++) {
+          const p = piledParticles[i];
+          if (p.state !== 'piled') continue;
+          if (distToSegmentSq(p.x, p.y, x1, y1, x2, y2) <= brushRSq) {
+            p.state = 'scattering';
+            const dx = p.x - x2;
+            const dy = p.y - y2;
+            const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.8;
+            const speed = 2.2 + Math.random() * 3.5;
+            p.vx = Math.cos(angle) * speed;
+            p.vy = Math.sin(angle) * speed - 2.2;
+            p.vRot = (Math.random() - 0.5) * 0.25;
+            sweptAny = true;
+          }
+        }
+
+        if (sweptAny) {
+          playBrushSound(false);
+          if (Math.random() < 0.35) spawnSparkles(x2, y2, 2);
+          checkCharacterUncovered();
+          markPileClearedIfEmpty();
+        }
+      }
+
+      function clearAllWithWind(originX, originY) {
+        let sweptAny = false;
+        for (let i = 0; i < piledParticles.length; i++) {
+          const p = piledParticles[i];
+          if (p.state !== 'piled') continue;
+          p.state = 'scattering';
+          const dx = p.x - originX;
+          const dy = p.y - originY;
+          const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.6;
+          const speed = 3.5 + Math.random() * 5.2;
+          p.vx = Math.cos(angle) * speed;
+          p.vy = Math.sin(angle) * speed - 3.6 - Math.random() * 2.0;
+          p.vRot = (Math.random() - 0.5) * 0.35;
+          sweptAny = true;
+        }
+
+        if (sweptAny) {
+          playBrushSound(true);
+          spawnSparkles(originX, originY, 14);
+          checkCharacterUncovered();
+          markPileClearedIfEmpty();
+        }
+      }
+
+      function checkCharacterTap(x, y) {
+        if (!activeCharacter) return false;
+        const dx = x - activeCharacter.x;
+        const dy = y - activeCharacter.y;
+        const hitR = 54;
+        if (dx * dx + dy * dy > hitR * hitR) return false;
+
+        if (!activeCharacter.discovered && activeCharacter.uncovered) {
+          triggerCharacterDiscovery();
+          return true;
+        }
+        if (activeCharacter.discovered) {
+          zukanCurrentTab = activeCharacter.data.season;
+          renderZukan();
+          openModal(modalZukan);
+          return true;
+        }
+        return false;
+      }
+
+      pileCanvas.addEventListener('pointerdown', (e) => {
+        if (activePointerId !== null) return;
+        activePointerId = e.pointerId;
+        hasDragged = false;
+        pointerDownPt = getCanvasPoint(e);
+        lastMovePt = pointerDownPt;
+        pointerDownTime = performance.now();
+        try {
+          pileCanvas.setPointerCapture(e.pointerId);
+        } catch (err) {}
+      });
+
+      pileCanvas.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activePointerId || !pointerDownPt) return;
+        const pt = getCanvasPoint(e);
+        const dx = pt.x - pointerDownPt.x;
+        const dy = pt.y - pointerDownPt.y;
+        if (!hasDragged && (dx * dx + dy * dy) > 100) {
+          hasDragged = true;
+        }
+        if (hasDragged) {
+          sweepSegment(lastMovePt.x, lastMovePt.y, pt.x, pt.y);
+        }
+        lastMovePt = pt;
+      });
+
+      function endPointer(e, isCancel) {
+        if (e.pointerId !== activePointerId) return;
+        if (!isCancel) {
+          const pt = getCanvasPoint(e);
+          const elapsed = performance.now() - pointerDownTime;
+          if (!hasDragged && elapsed < 400) {
+            if (!checkCharacterTap(pt.x, pt.y) && state.oneTapClearEnabled) {
+              clearAllWithWind(pt.x, pt.y);
+            }
+          }
+        }
+        activePointerId = null;
+        pointerDownPt = null;
+        lastMovePt = null;
+        hasDragged = false;
+      }
+
+      pileCanvas.addEventListener('pointerup', (e) => endPointer(e, false));
+      pileCanvas.addEventListener('pointercancel', (e) => endPointer(e, true));
+
+      // =========================================================================
+      // 10. UI更新・モーダル制御
+      // =========================================================================
+      function formatIdleTime(mins) {
+        if (mins <= 0) return 'すっきり';
+        if (mins < 60) return '放置 ' + mins + '分';
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return m > 0 ? '放置 ' + h + '時間' + m + '分' : '放置 ' + h + '時間';
+      }
+
+      function updateHeaderUI() {
+        const seasonId = getActiveSeasonId();
+        const s = SEASONS[seasonId];
+        appShell.classList.remove('sky-winter', 'sky-spring', 'sky-summer', 'sky-autumn');
+        appShell.classList.add(s.skyClass);
+        skyGlow.className = s.glowClass;
+        if (themeColorMeta) themeColorMeta.setAttribute('content', s.themeColor);
+
+        elSeasonIcon.textContent = s.icon;
+        elSeasonName.textContent = s.name;
+        elSeasonAutoPill.classList.toggle('hidden', state.seasonMode !== 'auto');
+        elIdleTime.textContent = formatIdleTime(state.accumulatedMinutes);
+        elSoundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+        elBtnSound.setAttribute('aria-pressed', String(state.soundEnabled));
+
+        const foundCount = Object.keys(state.discovered).length;
+        elZukanCount.textContent = foundCount + '/' + CHARACTERS.length;
+
+        elBottomTipText.textContent = state.oneTapClearEnabled
+          ? 'なぞって払う ／ タップで一気に消す'
+          : 'なぞってやさしく払う';
+      }
+
+      function updateEmptyHints() {
+        const hasPile = piledParticles.some((p) => p.state === 'piled');
+        const hasUndiscoveredChar = Boolean(activeCharacter && !activeCharacter.discovered);
+        if (!hasPile && !hasUndiscoveredChar) {
+          elCenterHint.classList.add('visible');
+          elBottomTip.classList.add('hidden-tip');
+        } else {
+          elCenterHint.classList.remove('visible');
+          elBottomTip.classList.remove('hidden-tip');
+        }
+      }
+
+      let zukanCurrentTab = getActiveSeasonId();
+
+      function renderZukan() {
+        const foundTotal = Object.keys(state.discovered).length;
+        const pct = Math.round((foundTotal / CHARACTERS.length) * 100);
+        document.getElementById('zukan-progress-text').textContent = foundTotal + ' / ' + CHARACTERS.length + ' 種 (' + pct + '%)';
+        document.getElementById('zukan-progress-fill').style.width = pct + '%';
+
+        document.querySelectorAll('.zukan-tab').forEach((btn) => {
+          const sId = btn.dataset.season;
+          const isActive = sId === zukanCurrentTab;
+          btn.className = 'zukan-tab' + (isActive ? ' ' + SEASONS[sId].tabClass : '');
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+
+        const listEl = document.getElementById('zukan-list');
+        const chars = CHARACTERS.filter((c) => c.season === zukanCurrentTab);
+        listEl.replaceChildren();
+
+        chars.forEach((c) => {
+          const record = state.discovered[c.id];
+          const isFound = Boolean(record);
+          const stars = '★'.repeat(c.rarity) + '☆'.repeat(3 - c.rarity);
+
+          const card = document.createElement('article');
+          card.className = 'zukan-card';
+
+          const thumb = document.createElement('div');
+          thumb.className = 'zukan-thumb' + (isFound ? '' : ' silhouette');
+          thumb.appendChild(createSafeSvgElement(c.svg));
+          card.appendChild(thumb);
+
+          const info = document.createElement('div');
+          info.className = 'zukan-info';
+
+          const head = document.createElement('div');
+          head.className = 'zukan-head';
+
+          const nameEl = document.createElement('h3');
+          nameEl.className = 'zukan-name' + (isFound ? '' : ' locked');
+          nameEl.textContent = isFound ? c.name : '？？？';
+
+          const starsEl = document.createElement('span');
+          starsEl.className = 'zukan-stars' + (isFound ? '' : ' locked');
+          starsEl.textContent = stars;
+
+          head.appendChild(nameEl);
+          head.appendChild(starsEl);
+          info.appendChild(head);
+
+          const descEl = document.createElement('p');
+          descEl.className = 'zukan-desc' + (isFound ? '' : ' locked');
+          descEl.textContent = isFound ? c.desc : 'ヒント：' + c.hint;
+          info.appendChild(descEl);
+
+          if (isFound) {
+            const d = new Date(record.firstFoundAt);
+            const dateStr = d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
+              String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            const meta = document.createElement('div');
+            meta.className = 'zukan-meta';
+
+            const firstSpan = document.createElement('span');
+            firstSpan.textContent = '初発見: ' + dateStr;
+            const countSpan = document.createElement('span');
+            countSpan.textContent = '出会った回数: ' + record.count + '回';
+
+            meta.appendChild(firstSpan);
+            meta.appendChild(countSpan);
+            info.appendChild(meta);
+          }
+
+          card.appendChild(info);
+          listEl.appendChild(card);
+        });
+      }
+
+      function renderSettingsUI() {
+        document.querySelectorAll('.season-opt').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.season === state.seasonMode);
+        });
+
+        const oneTapBtn = document.getElementById('btn-toggle-onetap');
+        oneTapBtn.textContent = state.oneTapClearEnabled ? 'ON' : 'OFF';
+        oneTapBtn.className = 'pill-toggle ' + (state.oneTapClearEnabled ? 'on' : 'off');
+        oneTapBtn.setAttribute('aria-pressed', String(state.oneTapClearEnabled));
+
+        const desc = document.getElementById('rate-mode-desc');
+        const toggleBtn = document.getElementById('btn-toggle-rate');
+        if (state.highRateMode) {
+          desc.textContent = 'お試し（高確率）モード（55%〜90%）';
+          toggleBtn.textContent = '高確率 ON';
+          toggleBtn.className = 'pill-toggle on';
+        } else {
+          desc.textContent = '本番（低確率）モード（8%〜35%）';
+          toggleBtn.textContent = '本番モード';
+          toggleBtn.className = 'pill-toggle off';
+        }
+        toggleBtn.setAttribute('aria-pressed', String(state.highRateMode));
+      }
+
+      function openModal(modal) {
+        modal.classList.remove('hidden');
+      }
+
+      function closeAllModals() {
+        modalConfirmReset.classList.add('hidden');
+        modalZukan.classList.add('hidden');
+        modalSettings.classList.add('hidden');
+      }
+
+      // =========================================================================
+      // 11. イベントリスナー登録
+      // =========================================================================
+      elBtnSound.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        if (state.soundEnabled) ensureAudioCtx();
+        saveState();
+        updateHeaderUI();
+      });
+
+      document.getElementById('btn-zukan').addEventListener('click', () => {
+        zukanCurrentTab = getActiveSeasonId();
+        renderZukan();
+        openModal(modalZukan);
+      });
+
+      document.getElementById('btn-close-zukan').addEventListener('click', () => {
+        modalZukan.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.zukan-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          zukanCurrentTab = btn.dataset.season;
+          renderZukan();
+        });
+      });
+
+      document.getElementById('btn-settings').addEventListener('click', () => {
+        renderSettingsUI();
+        openModal(modalSettings);
+      });
+
+      document.getElementById('btn-hint-settings').addEventListener('click', () => {
+        renderSettingsUI();
+        openModal(modalSettings);
+      });
+
+      document.getElementById('btn-quick-sim').addEventListener('click', () => {
+        state.accumulatedMinutes = Math.min(720, state.accumulatedMinutes + 30);
+        saveState();
+        updateHeaderUI();
+        rebuildPileFromMinutes(true);
+      });
+
+      document.getElementById('btn-close-settings').addEventListener('click', () => {
+        modalSettings.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.season-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.season;
+          if (!VALID_SEASON_MODES.includes(mode)) return;
+          state.seasonMode = mode;
+          saveState();
+          updateHeaderUI();
+          initAmbientParticles();
+          rebuildPileFromMinutes(state.accumulatedMinutes > 0);
+          renderSettingsUI();
+        });
+      });
+
+      document.querySelectorAll('.btn-sim-time').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const addMin = parseInt(btn.dataset.addMin, 10);
+          if (!Number.isFinite(addMin) || addMin <= 0) return;
+          state.accumulatedMinutes = Math.min(720, state.accumulatedMinutes + addMin);
+          saveState();
+          updateHeaderUI();
+          rebuildPileFromMinutes(true);
+          modalSettings.classList.add('hidden');
+        });
+      });
+
+      document.getElementById('btn-toggle-onetap').addEventListener('click', () => {
+        state.oneTapClearEnabled = !state.oneTapClearEnabled;
+        saveState();
+        updateHeaderUI();
+        renderSettingsUI();
+      });
+
+      document.getElementById('btn-toggle-rate').addEventListener('click', () => {
+        state.highRateMode = !state.highRateMode;
+        saveState();
+        renderSettingsUI();
+      });
+
+      document.getElementById('btn-ask-reset').addEventListener('click', () => {
+        openModal(modalConfirmReset);
+      });
+
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        modalConfirmReset.classList.add('hidden');
+      });
+
+      document.getElementById('btn-do-reset').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = {
+          ...createDefaultState(),
+          accumulatedMinutes: 0
+        };
+        saveState();
+        closeAllModals();
+        updateHeaderUI();
+        initAmbientParticles();
+        rebuildPileFromMinutes(true);
+      });
+
+      [modalZukan, modalSettings, modalConfirmReset].forEach((m) => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) m.classList.add('hidden');
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!modalConfirmReset.classList.contains('hidden')) {
+            modalConfirmReset.classList.add('hidden');
+          } else {
+            closeAllModals();
+          }
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          saveState();
+          stopAnimationLoop();
+        } else {
+          const prev = state.accumulatedMinutes;
+          applyElapsedIdleTime();
+          updateHeaderUI();
+          if (state.accumulatedMinutes > prev) {
+            rebuildPileFromMinutes(true);
+          }
+          startAnimationLoop();
+        }
+      });
+
+      window.addEventListener('resize', syncCanvasDimensions);
+
+      // =========================================================================
+      // 12. 初期化起動
+      // =========================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        applyElapsedIdleTime();
+        updateHeaderUI();
+        syncCanvasDimensions();
+        initAmbientParticles();
+        rebuildPileFromMinutes(true);
+        startAnimationLoop();
+      });
+    })();
+  </script>
+</body>
+</html>
