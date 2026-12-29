@@ -92,6 +92,7 @@ const searchHaystack = [
       </span>
     )}
     {iosBadgeLabel && <span class="badge badge-purple">{iosBadgeLabel}</span>}
+    {app.platforms.windows?.available && <span class="badge badge-neutral">{t.badges.windows}</span>}
     {app.safety.offlineOnly && <span class="badge badge-neutral">{t.badges.offlineOnly}</span>}
     {app.safety.noAds && <span class="badge badge-neutral">{t.badges.noAds}</span>}
   </div>

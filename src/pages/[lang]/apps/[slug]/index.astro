@@ -59,13 +59,18 @@ const categoryLabel =
       ? t.store.categoryBusiness
       : t.store.categoryTools;
 
+const operatingSystems = ['Android'];
+if (app.platforms.ios.available) operatingSystems.push('iOS', 'Web');
+else if (app.platforms.web?.available) operatingSystems.push('Web');
+if (app.platforms.windows?.available) operatingSystems.push('Windows');
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: content.name,
   description: content.shortDescription,
   applicationCategory: app.category === 'business' ? 'BusinessApplication' : 'UtilitiesApplication',
-  operatingSystem: app.platforms.ios.available ? 'Android, iOS, Web' : 'Android',
+  operatingSystem: operatingSystems.join(', '),
   softwareVersion: app.version,
   offers: {
     '@type': 'Offer',

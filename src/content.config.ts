@@ -77,6 +77,16 @@ const apps = defineCollection({
           note: localizedTextSchema.optional(),
         })
         .optional(),
+      windows: z
+        .object({
+          available: z.boolean().default(false),
+          minOs: z.string().optional(),
+          exeUrl: z.string().optional(),
+          exeSha256: z.string().optional(),
+          sizeLabel: z.string().optional(),
+          note: localizedTextSchema.optional(),
+        })
+        .optional(),
     }),
     screenshots: z
       .array(

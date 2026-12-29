@@ -64,6 +64,7 @@ export const en = {
     iosBrowser: 'iPhone Browser',
     iosTestFlight: 'TestFlight',
     iosSoon: 'iOS Planned',
+    windows: 'Windows',
     offlineOnly: 'Works Offline',
     noAds: 'No Ads',
     noDataCollection: 'No Data Collected',
@@ -82,12 +83,14 @@ export const en = {
     downloadSectionTitle: 'Get this app',
     androidTitle: 'For Android',
     iosTitle: 'For iPhone / iPad & Web',
+    windowsTitle: 'For Windows (Transparent Overlay)',
     btnPlayStore: 'Get on Google Play',
     btnPlayBeta: 'Join Google Play Beta',
     btnPlayBetaSoon: 'Google Play Beta (Preparing)',
     btnPlayBetaGroup: 'Join Tester Group First',
     btnApkDownload: 'Download APK (v{version})',
     btnApkSoon: 'Direct APK (Preparing)',
+    btnWindowsDownload: 'Download Windows (.exe) (v{version})',
     btnAppStore: 'Download on App Store',
     btnTestFlight: 'Join iOS TestFlight',
     btnOpenPwa: 'Open Web App (iPhone / PC)',
@@ -98,8 +101,11 @@ export const en = {
       'iOS does not allow direct APK-style installation from websites. We plan to offer Web App (PWA) or TestFlight support where possible.',
     recommendedForDevice: 'Recommended for your device',
     apkVerifyTitle: 'SHA-256 Checksum (for verification)',
+    windowsVerifyTitle: 'SHA-256 Checksum (for verification)',
     apkNote:
       'Direct APK downloads are hosted on GitHub Releases. Need help installing an APK? See our step-by-step guide.',
+    windowsNote:
+      'Portable standalone EXE hosted on GitHub Releases (no installer needed). If Windows SmartScreen appears on first launch, click "More info" → "Run anyway".',
     playBetaNote:
       'First time joining? Join the tester group above with your Google Play account first, then open Google Play.',
     installGuideLink: 'See install guide',
@@ -359,6 +365,7 @@ export type Messages = {
     iosBrowser: string;
     iosTestFlight: string;
     iosSoon: string;
+    windows: string;
     offlineOnly: string;
     noAds: string;
     noDataCollection: string;
@@ -377,12 +384,14 @@ export type Messages = {
     downloadSectionTitle: string;
     androidTitle: string;
     iosTitle: string;
+    windowsTitle: string;
     btnPlayStore: string;
     btnPlayBeta: string;
     btnPlayBetaSoon: string;
     btnPlayBetaGroup: string;
     btnApkDownload: string;
     btnApkSoon: string;
+    btnWindowsDownload: string;
     btnAppStore: string;
     btnTestFlight: string;
     btnOpenPwa: string;
@@ -392,7 +401,9 @@ export type Messages = {
     iosComingSoonDesc: string;
     recommendedForDevice: string;
     apkVerifyTitle: string;
+    windowsVerifyTitle: string;
     apkNote: string;
+    windowsNote: string;
     playBetaNote: string;
     installGuideLink: string;
     copyLink: string;

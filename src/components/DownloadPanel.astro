@@ -10,15 +10,17 @@ interface Props {
 
 const { app, locale } = Astro.props;
 const t = getMessages(locale);
-const { android, ios, web } = app.platforms;
+const { android, ios, web, windows } = app.platforms;
 const betaGroupUrl = android.playBetaGroupUrl || SITE_CONFIG.playBetaCommunityUrl;
 const apkHref = resolveAppUrl(android.apkUrl);
 const pwaHref = resolveAppUrl(ios.pwaUrl);
 const webHref = resolveAppUrl(web?.url);
+const exeHref = resolveAppUrl(windows?.exeUrl);
 const showSeparateWebButton = Boolean(web?.available && webHref && webHref !== pwaHref);
 const iosNote = pickLocalized(ios.pwaNote, locale);
 const iosCaution = pickLocalized(ios.cautionNote, locale);
 const webNote = pickLocalized(web?.note, locale);
+const windowsNote = pickLocalized(windows?.note, locale);
 ---
 
 <section class="card" aria-labelledby="download-heading">
@@ -236,6 +238,52 @@ const webNote = pickLocalized(web?.note, locale);
       )}
     </div>
 
+    <!-- Windows Box -->
+    {windows?.available && (
+      <div class="platform-box" data-platform-card="windows">
+        <div class="platform-box-head">
+          <h3 class="platform-box-title">{t.detail.windowsTitle}</h3>
+          <span class="badge badge-brand recommended-tag">{t.detail.recommendedForDevice}</span>
+        </div>
+
+        {(windows.minOs || windows.sizeLabel) && (
+          <p class="platform-note">
+            {windows.minOs && (
+              <>
+                {t.detail.minOs}: <strong>{windows.minOs}</strong>
+              </>
+            )}
+            {windows.minOs && windows.sizeLabel && ' · '}
+            {windows.sizeLabel && (
+              <>
+                {t.detail.size}: <strong>{windows.sizeLabel}</strong>
+              </>
+            )}
+          </p>
+        )}
+
+        {exeHref && (
+          <a
+            class="btn btn-primary btn-block"
+            href={exeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {interpolate(t.detail.btnWindowsDownload, { version: app.version })}
+          </a>
+        )}
+
+        {exeHref && windows.exeSha256 && (
+          <details class="checksum-box">
+            <summary>{t.detail.windowsVerifyTitle}</summary>
+            <code>{windows.exeSha256}</code>
+          </details>
+        )}
+
+        <p class="platform-note">{windowsNote || t.detail.windowsNote}</p>
+      </div>
+    )}
+
     <button
       type="button"
       class="btn btn-secondary btn-block"
@@ -253,8 +301,9 @@ const webNote = pickLocalized(web?.note, locale);
     const ua = navigator.userAgent || '';
     const isAndroid = /Android/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    const isWindows = !isAndroid && !isIOS && /Windows/i.test(ua);
 
-    const target = isAndroid ? 'android' : isIOS ? 'ios' : null;
+    const target = isAndroid ? 'android' : isIOS ? 'ios' : isWindows ? 'windows' : null;
     if (target) {
       const card = document.querySelector(`[data-platform-card="${target}"]`);
       if (card) card.classList.add('is-recommended');

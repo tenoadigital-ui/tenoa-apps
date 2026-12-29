@@ -79,6 +79,80 @@
       }
     }
 
+    /* ミニ窓（Document Picture-in-Picture）表示時 */
+    body.pip-mode {
+      display: block;
+      background: transparent;
+    }
+    body.pip-mode #app-shell {
+      max-width: none !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    #pip-placeholder {
+      max-width: 380px;
+      width: calc(100% - 32px);
+      padding: 28px 24px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink-strong);
+      text-align: center;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32);
+    }
+    #pip-placeholder h2 {
+      margin: 8px 0 6px;
+      font-size: 18px;
+    }
+    #pip-placeholder p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+    #btn-return-from-pip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    }
+    #btn-return-from-pip:hover {
+      background: #1e293b;
+    }
+
+    /* Windows デスクトップ透明オーバーレイ表示時（?mode=desktop-overlay） */
+    html.desktop-overlay-mode,
+    body.desktop-overlay-mode {
+      background: transparent !important;
+    }
+    body.desktop-overlay-mode {
+      display: block;
+    }
+    body.desktop-overlay-mode #app-shell {
+      max-width: none !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    body.desktop-overlay-mode #sky-glow,
+    body.desktop-overlay-mode header,
+    body.desktop-overlay-mode #center-hint {
+      display: none !important;
+    }
+
     /* 季節ごとの空グラデーション */
     .sky-winter {
       background: linear-gradient(180deg, #aec6e0 0%, #d7e6f5 46%, #f0f6fc 80%, #ffffff 100%);
@@ -870,6 +944,10 @@
       </div>
 
       <div class="header-actions">
+        <button id="btn-pip" type="button" class="glass icon-btn hidden" aria-label="ミニ窓で常に最前面に表示" aria-pressed="false" title="ミニ窓で最前面に表示">
+          <span id="pip-icon" aria-hidden="true">📌</span>
+        </button>
+
         <button id="btn-sound" type="button" class="glass icon-btn" aria-label="効果音の切り替え" aria-pressed="false" title="効果音 ON/OFF">
           <span id="sound-icon" aria-hidden="true">🔇</span>
         </button>
@@ -1013,6 +1091,14 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- ミニ窓表示中に元のタブへ出す案内カード -->
+  <div id="pip-placeholder" class="hidden" role="status">
+    <div style="font-size: 30px" aria-hidden="true">📌</div>
+    <h2>ミニ窓で最前面に表示中</h2>
+    <p>他のアプリで作業しながら、季節がふんわり積もる様子を楽しめます。</p>
+    <button id="btn-return-from-pip" type="button">元の画面に戻す</button>
   </div>
 
   <script>
@@ -1724,38 +1810,67 @@
       }
 
       // =========================================================================
-      // 4. DOM要素参照
+      // 4. DOM要素参照 & 実行モード（通常 / PiPミニ窓 / Desktop透明オーバーレイ）
       // =========================================================================
+      const urlParams = new URLSearchParams(window.location.search);
+      const isDesktopOverlayMode = urlParams.get('mode') === 'desktop-overlay';
+      const desktopBridge = window.seasonDesktop || null;
+      let pipWindow = null;
+      let desktopDismissTimer = null;
+
       const appShell = document.getElementById('app-shell');
-      const skyGlow = document.getElementById('sky-glow');
+      const pipPlaceholder = document.getElementById('pip-placeholder');
+      const btnReturnFromPip = document.getElementById('btn-return-from-pip');
+
+      function byId(id) {
+        return appShell.querySelector('#' + id) || document.getElementById(id);
+      }
+
+      function activeWin() {
+        return (pipWindow && !pipWindow.closed) ? pipWindow : window;
+      }
+
+      function isUiVisible() {
+        if (pipWindow && !pipWindow.closed) return true;
+        return !document.hidden;
+      }
+
+      if (isDesktopOverlayMode) {
+        document.documentElement.classList.add('desktop-overlay-mode');
+        document.body.classList.add('desktop-overlay-mode');
+      }
+
+      const skyGlow = byId('sky-glow');
       const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-      const bgCanvas = document.getElementById('bg-canvas');
-      const pileCanvas = document.getElementById('pile-canvas');
+      const bgCanvas = byId('bg-canvas');
+      const pileCanvas = byId('pile-canvas');
       const bgCtx = bgCanvas.getContext('2d');
       const pileCtx = pileCanvas.getContext('2d');
-      const charLayer = document.getElementById('character-layer');
+      const charLayer = byId('character-layer');
 
-      const elSeasonIcon = document.getElementById('season-icon');
-      const elSeasonName = document.getElementById('season-name');
-      const elWeatherBadge = document.getElementById('weather-badge');
-      const elIdleTime = document.getElementById('idle-time-label');
-      const elBtnSound = document.getElementById('btn-sound');
-      const elSoundIcon = document.getElementById('sound-icon');
-      const elZukanCount = document.getElementById('zukan-count');
-      const elCenterHint = document.getElementById('center-hint');
-      const elBottomTip = document.getElementById('bottom-tip');
-      const elBottomTipText = document.getElementById('bottom-tip-text');
+      const elSeasonIcon = byId('season-icon');
+      const elSeasonName = byId('season-name');
+      const elWeatherBadge = byId('weather-badge');
+      const elIdleTime = byId('idle-time-label');
+      const elBtnPip = byId('btn-pip');
+      const elPipIcon = byId('pip-icon');
+      const elBtnSound = byId('btn-sound');
+      const elSoundIcon = byId('sound-icon');
+      const elZukanCount = byId('zukan-count');
+      const elCenterHint = byId('center-hint');
+      const elBottomTip = byId('bottom-tip');
+      const elBottomTipText = byId('bottom-tip-text');
 
-      const modalZukan = document.getElementById('modal-zukan');
-      const modalSettings = document.getElementById('modal-settings');
-      const modalConfirmReset = document.getElementById('modal-confirm-reset');
+      const modalZukan = byId('modal-zukan');
+      const modalSettings = byId('modal-settings');
+      const modalConfirmReset = byId('modal-confirm-reset');
 
-      const toastEl = document.getElementById('discovery-toast');
-      const toastIcon = document.getElementById('toast-icon');
-      const toastBadge = document.getElementById('toast-badge');
-      const toastRarity = document.getElementById('toast-rarity');
-      const toastTitle = document.getElementById('toast-title');
-      const toastSub = document.getElementById('toast-sub');
+      const toastEl = byId('discovery-toast');
+      const toastIcon = byId('toast-icon');
+      const toastBadge = byId('toast-badge');
+      const toastRarity = byId('toast-rarity');
+      const toastTitle = byId('toast-title');
+      const toastSub = byId('toast-sub');
 
       // =========================================================================
       // 5. Canvasサイズ管理 & パーティクルシステム
@@ -1783,7 +1898,7 @@
         const prevH = viewH;
         viewW = Math.max(1, rect.width);
         viewH = Math.max(1, rect.height);
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(activeWin().devicePixelRatio || 1, 2);
 
         [bgCanvas, pileCanvas].forEach((c) => {
           c.width = Math.floor(viewW * dpr);
@@ -2204,22 +2319,29 @@
       // =========================================================================
       // 8. メインアニメーションループ（deltaTime対応・非表示時省電力停止）
       // =========================================================================
+      let rafOwnerWin = null;
+
       function startAnimationLoop() {
         if (rafId !== null) return;
         lastFrameTime = performance.now();
-        rafId = requestAnimationFrame(animate);
+        rafOwnerWin = activeWin();
+        rafId = rafOwnerWin.requestAnimationFrame(animate);
       }
 
       function stopAnimationLoop() {
         if (rafId !== null) {
-          cancelAnimationFrame(rafId);
+          try {
+            (rafOwnerWin || window).cancelAnimationFrame(rafId);
+          } catch (e) {}
           rafId = null;
+          rafOwnerWin = null;
         }
       }
 
       function animate(now) {
-        if (document.hidden) {
+        if (!isUiVisible()) {
           rafId = null;
+          rafOwnerWin = null;
           return;
         }
         const dt = Math.min(2.5, Math.max(0.2, (now - lastFrameTime) / 16.6667));
@@ -2397,7 +2519,8 @@
           pileCtx.restore();
         }
 
-        rafId = requestAnimationFrame(animate);
+        rafOwnerWin = activeWin();
+        rafId = rafOwnerWin.requestAnimationFrame(animate);
       }
 
       // =========================================================================
@@ -2437,6 +2560,17 @@
         elCenterHint.classList.remove('visible');
       }
 
+      function scheduleDesktopDismiss(delayMs) {
+        if (!isDesktopOverlayMode || !desktopBridge || typeof desktopBridge.dismissOverlay !== 'function') {
+          return;
+        }
+        if (desktopDismissTimer) clearTimeout(desktopDismissTimer);
+        desktopDismissTimer = setTimeout(() => {
+          desktopDismissTimer = null;
+          desktopBridge.dismissOverlay();
+        }, delayMs);
+      }
+
       function markPileClearedIfEmpty() {
         const left = piledParticles.some((p) => p.state === 'piled');
         if (!left) {
@@ -2446,6 +2580,8 @@
           updateHeaderUI();
           updateEmptyHints();
           showClearedBottomNotice();
+          const hasDiscoveredChar = Boolean(activeCharacter && activeCharacter.discovered);
+          scheduleDesktopDismiss(hasDiscoveredChar ? 2200 : 520);
         }
       }
 
@@ -2628,9 +2764,9 @@
         elZukanCount.textContent = foundCount + '/' + CHARACTERS.length;
 
         if (!clearTipTimer) {
-          elBottomTipText.textContent = state.oneTapClearEnabled
-            ? 'なぞって払う ／ タップで一気に消す'
-            : 'なぞってやさしく払う';
+          elBottomTipText.textContent = isDesktopOverlayMode
+            ? (state.oneTapClearEnabled ? 'なぞって払う ／ クリックで一気に消す（Escで終了）' : 'なぞってやさしく払う（Escで終了）')
+            : (state.oneTapClearEnabled ? 'なぞって払う ／ タップで一気に消す' : 'なぞってやさしく払う');
         }
       }
 
@@ -2638,7 +2774,7 @@
         const hasPile = piledParticles.some((p) => p.state === 'piled');
         const hasUndiscoveredChar = Boolean(activeCharacter && !activeCharacter.discovered);
         if (!hasPile && !hasUndiscoveredChar) {
-          if (!state.hasSeenIntro) {
+          if (!state.hasSeenIntro && !isDesktopOverlayMode) {
             elCenterHint.classList.add('visible');
           } else {
             elCenterHint.classList.remove('visible');
@@ -2651,9 +2787,9 @@
             clearTimeout(clearTipTimer);
             clearTipTimer = null;
           }
-          elBottomTipText.textContent = state.oneTapClearEnabled
-            ? 'なぞって払う ／ タップで一気に消す'
-            : 'なぞってやさしく払う';
+          elBottomTipText.textContent = isDesktopOverlayMode
+            ? (state.oneTapClearEnabled ? 'なぞって払う ／ クリックで一気に消す（Escで終了）' : 'なぞってやさしく払う（Escで終了）')
+            : (state.oneTapClearEnabled ? 'なぞって払う ／ タップで一気に消す' : 'なぞってやさしく払う');
           elCenterHint.classList.remove('visible');
           elBottomTip.classList.remove('hidden-tip');
         }
@@ -2664,17 +2800,17 @@
       function renderZukan() {
         const foundTotal = Object.keys(state.discovered).length;
         const pct = Math.round((foundTotal / CHARACTERS.length) * 100);
-        document.getElementById('zukan-progress-text').textContent = foundTotal + ' / ' + CHARACTERS.length + ' 種 (' + pct + '%)';
-        document.getElementById('zukan-progress-fill').style.width = pct + '%';
+        byId('zukan-progress-text').textContent = foundTotal + ' / ' + CHARACTERS.length + ' 種 (' + pct + '%)';
+        byId('zukan-progress-fill').style.width = pct + '%';
 
-        document.querySelectorAll('.zukan-tab').forEach((btn) => {
+        appShell.querySelectorAll('.zukan-tab').forEach((btn) => {
           const sId = btn.dataset.season;
           const isActive = sId === zukanCurrentTab;
           btn.className = 'zukan-tab' + (isActive ? ' ' + SEASONS[sId].tabClass : '');
           btn.setAttribute('aria-selected', String(isActive));
         });
 
-        const listEl = document.getElementById('zukan-list');
+        const listEl = byId('zukan-list');
         const chars = CHARACTERS.filter((c) => c.season === zukanCurrentTab);
         listEl.replaceChildren();
 
@@ -2738,21 +2874,21 @@
 
       function renderSettingsUI() {
         const currentSeason = SEASONS[getActiveSeasonId()];
-        const currentBadge = document.getElementById('settings-current-season');
+        const currentBadge = byId('settings-current-season');
         if (currentBadge) {
           currentBadge.textContent = currentSeason.icon + ' ' + currentSeason.name;
         }
 
-        const oneTapBtn = document.getElementById('btn-toggle-onetap');
+        const oneTapBtn = byId('btn-toggle-onetap');
         oneTapBtn.textContent = state.oneTapClearEnabled ? 'ON' : 'OFF';
         oneTapBtn.className = 'pill-toggle ' + (state.oneTapClearEnabled ? 'on' : 'off');
         oneTapBtn.setAttribute('aria-pressed', String(state.oneTapClearEnabled));
 
-        const weatherBtn = document.getElementById('btn-toggle-weather');
-        const weatherControls = document.getElementById('weather-controls');
-        const regionSelect = document.getElementById('select-weather-region');
-        const refreshBtn = document.getElementById('btn-refresh-weather');
-        const statusText = document.getElementById('weather-status-text');
+        const weatherBtn = byId('btn-toggle-weather');
+        const weatherControls = byId('weather-controls');
+        const regionSelect = byId('select-weather-region');
+        const refreshBtn = byId('btn-refresh-weather');
+        const statusText = byId('weather-status-text');
 
         if (weatherBtn) {
           weatherBtn.textContent = state.weatherSyncEnabled ? 'ON' : 'OFF';
@@ -2806,8 +2942,99 @@
       }
 
       // =========================================================================
-      // 11. イベントリスナー登録
+      // 11. ミニ窓（Document Picture-in-Picture）＆イベントリスナー登録
       // =========================================================================
+      const supportsDocumentPip = !isDesktopOverlayMode &&
+        typeof window.documentPictureInPicture !== 'undefined' &&
+        typeof window.documentPictureInPicture.requestWindow === 'function';
+
+      function updatePipButtonUI() {
+        if (!elBtnPip) return;
+        const inPip = Boolean(pipWindow && !pipWindow.closed);
+        elBtnPip.classList.toggle('hidden', !supportsDocumentPip);
+        elBtnPip.setAttribute('aria-pressed', String(inPip));
+        elBtnPip.title = inPip ? '元のタブに戻す' : 'ミニ窓で最前面に表示';
+        elBtnPip.setAttribute('aria-label', elBtnPip.title);
+        if (elPipIcon) {
+          elPipIcon.textContent = inPip ? '↩️' : '📌';
+        }
+      }
+
+      function exitPipMode() {
+        const closingWin = pipWindow;
+        pipWindow = null;
+        if (appShell.parentNode !== document.body) {
+          document.body.insertBefore(appShell, pipPlaceholder);
+        }
+        if (pipPlaceholder) {
+          pipPlaceholder.classList.add('hidden');
+        }
+        updatePipButtonUI();
+        stopAnimationLoop();
+        syncCanvasDimensions();
+        if (isUiVisible()) {
+          startAnimationLoop();
+        }
+        if (closingWin && !closingWin.closed) {
+          try { closingWin.close(); } catch (e) {}
+        }
+      }
+
+      async function enterPipMode() {
+        if (!supportsDocumentPip || (pipWindow && !pipWindow.closed)) return;
+        try {
+          const win = await window.documentPictureInPicture.requestWindow({
+            width: 340,
+            height: 460,
+          });
+          pipWindow = win;
+          win.document.title = 'きせつだまり - ミニ窓';
+          // 元の <style> を PiP ウィンドウへ安全に複製
+          document.querySelectorAll('style').forEach((styleNode) => {
+            const cloned = win.document.createElement('style');
+            cloned.textContent = styleNode.textContent;
+            win.document.head.appendChild(cloned);
+          });
+          win.document.body.classList.add('pip-mode');
+          win.document.body.appendChild(appShell);
+          if (pipPlaceholder) {
+            pipPlaceholder.classList.remove('hidden');
+          }
+          updatePipButtonUI();
+          win.addEventListener('resize', syncCanvasDimensions);
+          win.addEventListener('keydown', handleKeyDown);
+          win.addEventListener('pagehide', () => {
+            if (pipWindow === win) {
+              exitPipMode();
+            }
+          }, { once: true });
+          stopAnimationLoop();
+          syncCanvasDimensions();
+          startAnimationLoop();
+          startVisibleIdleTimer();
+        } catch (err) {
+          pipWindow = null;
+          updatePipButtonUI();
+        }
+      }
+
+      if (elBtnPip) {
+        elBtnPip.addEventListener('click', () => {
+          dismissIntroHint();
+          if (pipWindow && !pipWindow.closed) {
+            exitPipMode();
+          } else {
+            enterPipMode();
+          }
+        });
+      }
+
+      if (btnReturnFromPip) {
+        btnReturnFromPip.addEventListener('click', () => {
+          exitPipMode();
+        });
+      }
+
       elBtnSound.addEventListener('click', () => {
         state.soundEnabled = !state.soundEnabled;
         if (state.soundEnabled) ensureAudioCtx();
@@ -2815,46 +3042,46 @@
         updateHeaderUI();
       });
 
-      document.getElementById('btn-zukan').addEventListener('click', () => {
+      byId('btn-zukan').addEventListener('click', () => {
         dismissIntroHint();
         zukanCurrentTab = getActiveSeasonId();
         renderZukan();
         openModal(modalZukan);
       });
 
-      document.getElementById('btn-hint-dismiss').addEventListener('click', () => {
+      byId('btn-hint-dismiss').addEventListener('click', () => {
         dismissIntroHint();
       });
 
-      document.getElementById('btn-close-zukan').addEventListener('click', () => {
+      byId('btn-close-zukan').addEventListener('click', () => {
         modalZukan.classList.add('hidden');
       });
 
-      document.querySelectorAll('.zukan-tab').forEach((btn) => {
+      appShell.querySelectorAll('.zukan-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           zukanCurrentTab = btn.dataset.season;
           renderZukan();
         });
       });
 
-      document.getElementById('btn-settings').addEventListener('click', () => {
+      byId('btn-settings').addEventListener('click', () => {
         dismissIntroHint();
         renderSettingsUI();
         openModal(modalSettings);
       });
 
-      document.getElementById('btn-close-settings').addEventListener('click', () => {
+      byId('btn-close-settings').addEventListener('click', () => {
         modalSettings.classList.add('hidden');
       });
 
-      document.getElementById('btn-toggle-onetap').addEventListener('click', () => {
+      byId('btn-toggle-onetap').addEventListener('click', () => {
         state.oneTapClearEnabled = !state.oneTapClearEnabled;
         saveState();
         updateHeaderUI();
         renderSettingsUI();
       });
 
-      document.getElementById('btn-toggle-weather').addEventListener('click', () => {
+      byId('btn-toggle-weather').addEventListener('click', () => {
         state.weatherSyncEnabled = !state.weatherSyncEnabled;
         weatherErrorText = '';
         saveState();
@@ -2867,7 +3094,7 @@
         }
       });
 
-      document.getElementById('select-weather-region').addEventListener('change', (e) => {
+      byId('select-weather-region').addEventListener('change', (e) => {
         const nextId = e.target.value;
         if (!WEATHER_REGION_MAP.has(nextId)) return;
         state.weatherRegionId = nextId;
@@ -2879,19 +3106,19 @@
         }
       });
 
-      document.getElementById('btn-refresh-weather').addEventListener('click', () => {
+      byId('btn-refresh-weather').addEventListener('click', () => {
         refreshWeather(true);
       });
 
-      document.getElementById('btn-ask-reset').addEventListener('click', () => {
+      byId('btn-ask-reset').addEventListener('click', () => {
         openModal(modalConfirmReset);
       });
 
-      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      byId('btn-cancel-reset').addEventListener('click', () => {
         modalConfirmReset.classList.add('hidden');
       });
 
-      document.getElementById('btn-do-reset').addEventListener('click', () => {
+      byId('btn-do-reset').addEventListener('click', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         if (clearTipTimer) {
           clearTimeout(clearTipTimer);
@@ -2914,19 +3141,25 @@
         });
       });
 
-      document.addEventListener('keydown', (e) => {
+      function handleKeyDown(e) {
         if (e.key === 'Escape') {
+          if (isDesktopOverlayMode && desktopBridge && typeof desktopBridge.dismissOverlay === 'function') {
+            desktopBridge.dismissOverlay();
+            return;
+          }
           if (!modalConfirmReset.classList.contains('hidden')) {
             modalConfirmReset.classList.add('hidden');
           } else {
             closeAllModals();
           }
         }
-      });
+      }
+      document.addEventListener('keydown', handleKeyDown);
 
       let idleCheckTimer = null;
 
       function syncIdleProgress(shouldRollCharacter) {
+        if (isDesktopOverlayMode) return;
         const grew = applyElapsedIdleTime();
         if (grew) {
           updateHeaderUI();
@@ -2935,9 +3168,9 @@
       }
 
       function startVisibleIdleTimer() {
-        if (idleCheckTimer !== null) return;
+        if (isDesktopOverlayMode || idleCheckTimer !== null) return;
         idleCheckTimer = setInterval(() => {
-          if (document.visibilityState === 'visible' && activePointerId === null) {
+          if (isUiVisible() && activePointerId === null) {
             syncIdleProgress(true);
           }
         }, 15000);
@@ -2961,7 +3194,11 @@
       }
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') {
+        if (pipWindow && !pipWindow.closed) {
+          // ミニ窓が表示中なら元タブが隠れても描画・積雪を止めない
+          return;
+        }
+        if (document.hidden) {
           saveState(false);
           stopAnimationLoop();
           stopVisibleIdleTimer();
@@ -2971,7 +3208,7 @@
       });
 
       window.addEventListener('focus', () => {
-        if (document.visibilityState === 'visible') {
+        if (isUiVisible()) {
           syncIdleProgress(true);
         }
       });
@@ -2985,13 +3222,67 @@
       window.addEventListener('pagehide', () => {
         saveState(false);
         stopVisibleIdleTimer();
+        if (pipWindow && !pipWindow.closed) {
+          try { pipWindow.close(); } catch (e) {}
+        }
       });
       window.addEventListener('resize', syncCanvasDimensions);
+
+      // Windows デスクトップ透明オーバーレイ連携（Electron IPC がある場合のみ）
+      if (isDesktopOverlayMode && desktopBridge) {
+        if (typeof desktopBridge.onShowOverlay === 'function') {
+          desktopBridge.onShowOverlay((payload) => {
+            if (desktopDismissTimer) {
+              clearTimeout(desktopDismissTimer);
+              desktopDismissTimer = null;
+            }
+            const mins = Math.max(5, Math.min(720, Math.floor((payload && payload.idleMinutes) || 15)));
+            state = loadState();
+            state.hasSeenIntro = true;
+            state.accumulatedMinutes = mins;
+            if (payload && typeof payload.oneTapClearEnabled === 'boolean') {
+              state.oneTapClearEnabled = payload.oneTapClearEnabled;
+            }
+            syncCanvasDimensions();
+            updateHeaderUI();
+            initAmbientParticles();
+            initWeatherEffects();
+            rebuildPileFromMinutes(Boolean(!payload || payload.allowCharacterRoll !== false));
+            startAnimationLoop();
+          });
+        }
+        if (typeof desktopBridge.onHideOverlay === 'function') {
+          desktopBridge.onHideOverlay(() => {
+            if (desktopDismissTimer) {
+              clearTimeout(desktopDismissTimer);
+              desktopDismissTimer = null;
+            }
+            stopAnimationLoop();
+          });
+        }
+      }
 
       // =========================================================================
       // 12. 初期化起動
       // =========================================================================
       function initApp() {
+        updatePipButtonUI();
+        if (isDesktopOverlayMode) {
+          const initialIdle = parseInt(urlParams.get('idle') || '0', 10);
+          state.hasSeenIntro = true;
+          state.accumulatedMinutes = Number.isFinite(initialIdle) && initialIdle > 0
+            ? Math.min(720, initialIdle)
+            : 0;
+          updateHeaderUI();
+          syncCanvasDimensions();
+          initAmbientParticles();
+          initWeatherEffects();
+          if (state.accumulatedMinutes > 0) {
+            rebuildPileFromMinutes(true);
+            startAnimationLoop();
+          }
+          return;
+        }
         applyElapsedIdleTime();
         updateHeaderUI();
         renderSettingsUI();

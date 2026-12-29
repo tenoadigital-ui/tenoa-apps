@@ -8,7 +8,7 @@
   "accentColor": "#db2777",
   "packageId": "app.seasonpocket.overlay",
   "version": "1.0.0",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "sizeLabel": "~2.1 MB",
   "supportedAppLanguages": ["ja", "en"],
   "safety": {
@@ -42,8 +42,19 @@
       "available": true,
       "url": "web/season-pocket/",
       "note": {
-        "ja": "ブラウザですぐに季節の堆積・払い消し・図鑑コレクション・天気連動を体験できます。",
-        "en": "Try seasonal accumulation, gentle sweeping, creature collection, and optional weather sync directly in your browser."
+        "ja": "Chrome / Edge（PC）では右上の「📌 ミニウィンドウ」ボタンで常に最前面に表示しながら作業できます。ブラウザだけで四季の堆積・払い消し・図鑑コレクション・天気連動を体験できます。",
+        "en": "On desktop Chrome / Edge, click the top-right '📌' button to pop out an always-on-top mini-window while you work. Enjoy seasonal accumulation, gentle sweeping, creature collection, and optional weather sync right in your browser."
+      }
+    },
+    "windows": {
+      "available": true,
+      "minOs": "Windows 10 / 11 (64-bit)",
+      "exeUrl": "https://github.com/tenoadigital-ui/tenoa-apps/releases/download/season-pocket-win-v1.0.0/SeasonPocket-Windows-1.0.0.exe",
+      "exeSha256": "1C1A3CD0321C4AD4BAEEBA203FDD16D5B4C589BE59D52D3C087E40A7C6B66AE5",
+      "sizeLabel": "~80.6 MB",
+      "note": {
+        "ja": "インストール不要のポータブル EXE です。タスクトレイ常駐で離席（PC放置）やロック解除にあわせてデスクトップ上に透明オーバーレイで季節が積もり、全画面の動画再生・ゲーム中は自動スキップします。初回起動時に Windows SmartScreen が出た場合は「詳細情報」→「実行」で起動できます。",
+        "en": "Standalone portable EXE (no installer required). Sits quietly in the system tray, overlays seasons transparently over your desktop after idle breaks or unlock, and automatically skips fullscreen videos/games. If Windows SmartScreen appears on first launch, click 'More info' → 'Run anyway'."
       }
     }
   },
@@ -92,24 +103,35 @@
   "locales": {
     "ja": {
       "name": "きせつだまり（Season Pocket）",
-      "subtitle": "スマホを休ませた時間だけ、画面に季節がふんわりたまる癒やしアプリ",
-      "shortDescription": "スマホを一定時間放置してロック解除すると、雪・桜・新緑・落ち葉が画面下にふんわり積もるオーバーレイアプリ＆Webアプリ。ワンタップ0.4秒で消せて、全12種の隠しキャラ図鑑やGPS不要の天気連動（大雨・大雪・雷雨・雹）も楽しめます。",
+      "subtitle": "端末を休ませた時間だけ、画面に季節がふんわりたまる癒やしアプリ",
+      "shortDescription": "スマホやPCを一定時間放置すると、雪・桜・新緑・落ち葉が画面下にふんわり積もるオーバーレイアプリ（Android / Windows / Web）。ワンタップ0.4秒で消せて、全12種の隠しキャラ図鑑やGPS不要の天気連動も楽しめます。",
       "description": [
-        "きせつだまり（Season Pocket）は、スマホを一定時間放置したあとにロックを解除すると、放置時間に応じて季節のアイテム（冬の雪・春の桜・夏の新緑・秋の落ち葉）が画面下部にふんわり積もっている癒やし系アプリです。",
-        "急いでスマホを使いたいときは画面をワンタップするだけで、風が吹いたように約0.4秒で一気に舞い散ってオーバーレイが終了するため普段の操作を邪魔しません。少し余裕があるときは指でやさしくなぞって払い消すだけで、奥に隠れている季節のいきもの（全12種）が自動で発見されて図鑑に記録されます。",
-        "さらに、GPSや位置情報権限を使わずに47都道府県から手動で地域を選べる「天気連動（任意・初期値OFF）」を搭載。選んだ地域の天気にあわせて雨・大雨（波紋つき）・雪・大雪（降雪スピード＆積雪量ブースト）・雷雨（控えめな無音稲妻）・雹（跳ね返る氷粒）を再現します。効果音は初期値OFFかつマナーモード時は自動消音のため、電車内や夜間でも驚かせません。",
-        "画面オフ中（スリープ中）はタイマー・アニメーション・通信を一切動かさず、画面オフとロック解除の時刻差分だけで判定する省電力設計を採用。通話・着信中の自動スキップ、無操作時の自動フェードアウト、広告ゼロ＆トラッキングゼロで毎日心地よくお使いいただけます。"
+        "きせつだまり（Season Pocket）は、スマホやPCを一定時間休ませたあとに戻ってくると、放置時間に応じて季節のアイテム（冬の雪・春の桜・夏の新緑・秋の落ち葉）が画面下部にふんわり積もっている癒やし系アプリです。Android（Google Play ベータ公開中）・Windows 透明オーバーレイ版・Web アプリ版の3プラットフォームに対応しています。",
+        "急いで操作したいときは画面をワンタップ（またはクリック）するだけで、風が吹いたように約0.4秒で一気に舞い散って終了するため作業を邪魔しません。少し余裕があるときは指やマウスでやさしくなぞって払い消すだけで、奥に隠れている季節のいきもの（全12種）が自動で発見されて図鑑に記録されます。",
+        "Android 版では画面オフからのロック解除だけでなく「画面がついたまま机に置いているとき」の静かな堆積や、動画・音楽再生中および横向き全画面中の自動スキップにも対応。Web 版は Chrome / Edge の最前面ミニウィンドウ（📌 ピクチャーインピクチャー）に対応し、Windows 版はデスクトップ全体に直接重なる透明オーバーレイ EXE としてタスクトレイに常駐できます。",
+        "さらに、GPSや位置情報権限を使わずに47都道府県から手動で地域を選べる「天気連動（任意・初期値OFF）」を搭載。選んだ地域の天気にあわせて雨・大雨（波紋つき）・雪・大雪（降雪スピード＆積雪量ブースト）・雷雨（控えめな無音稲妻）・雹（跳ね返る氷粒）を再現します。効果音は初期値OFFかつマナーモード時は自動消音のため、電車内や夜間でも驚かせません。"
       ],
       "features": [
-        "放置時間に応じて冬の雪・春の桜・夏の新緑・秋の落ち葉が画面下部にふんわり積もるシステムオーバーレイ表示",
-        "急いでいるときの「ワンタップ一括消去（約0.4秒で自動終了）」と、ゆっくり楽しむ「指でなぞる払い消し」の2操作を両立",
-        "全12種の季節キャラクター（雪うさぎ・シマエナガ・キタキツネ・桜もち猫・アマガエル・ゲンジボタル・森のフクロウなど）を指で払って見つけるだけで自動図鑑登録（追加タップ不要）",
-        "GPS・位置情報権限不要の「天気連動（任意・初期値OFF）」：47都道府県から手動選択した地域の雨・大雨・大雪（降雪速度＆積雪ブースト）・雷雨・雹を無音演出で再現（30分キャッシュ）",
-        "画面オフ中はポーリング・タイマー・通信を一切動かさないバッテリー消費ゼロ設計（画面OFF・ロック解除の時刻差分のみで計測）",
-        "通話・着信中の自動スキップ、無操作時の自動フェードアウト（OFF / 5〜30秒）、初期値OFF＆マナーモード自動消音の内蔵効果音に対応",
-        "位置情報権限なし・広告ゼロ・トラッキングなし・Android 本体に加えてブラウザで遊べる Web 版も利用可能"
+        "放置時間に応じて冬の雪・春の桜・夏の新緑・秋の落ち葉が画面下部にふんわり積もるシステムオーバーレイ表示（Android & Windows）",
+        "急いでいるときの「ワンタップ一括消去（約0.4秒で自動終了）」と、ゆっくり楽しむ「指・マウスでなぞる払い消し」の2操作を両立",
+        "Android 版はロック解除時・画面ONの机上放置の両方に対応し、通話中・動画/音楽再生中・横向き全画面時は自動スキップ",
+        "Windows 版（ポータブル EXE）はデスクトップ上に直接重なる透明オーバーレイ表示＆タスクトレイ常駐に対応（全画面動画・ゲーム時は自動スキップ）",
+        "Web 版は iPhone / iPad / PC ブラウザですぐ体験でき、PC 版 Chrome / Edge では「📌 最前面ミニウィンドウ（Document PiP）」で作業中も画面端に置ける",
+        "全12種の季節キャラクター（雪うさぎ・シマエナガ・キタキツネ・桜もち猫・アマガエル・ゲンジボタル・森のフクロウなど）を払い消して見つけるだけで自動図鑑登録",
+        "GPS・位置情報権限不要の「天気連動（任意・初期値OFF）」：47都道府県から手動選択した地域の雨・大雨・大雪・無音雷雨・雹を再現（30分キャッシュ）",
+        "画面オフ中はタイマー・アニメーション・通信を一切動かさない省電力設計、広告ゼロ・トラッキングゼロ・位置情報権限なし"
       ],
       "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-29",
+          "changes": [
+            "Android 版を Google Play ベータにて公開",
+            "Android 版：画面ONのまま放置したときの静かな堆積表示、および動画・音楽再生中・横向き全画面中の自動スキップ機能を追加",
+            "Web 版：PC ブラウザ（Chrome / Edge）向けの最前面ミニウィンドウ（📌 Document Picture-in-Picture）に対応",
+            "Windows 版：デスクトップに透明オーバーレイ表示できるポータブル EXE（SeasonPocket-Windows-1.0.0.exe）を追加"
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-28",
@@ -126,21 +148,25 @@
         "本アプリは初期状態（天気連動 OFF）では一切の外部通信を行いません。広告SDK、アクセス解析、クラッシュ収集、個人情報の外部送信は一切含みません。",
         "ユーザーが設定画面で「天気連動（任意・初期値OFF）」をONにした場合のみ、手動で選択した47都道府県の代表地点（緯度・経度）を Open-Meteo 気象API（https://api.open-meteo.com）へ HTTPS で送信し、現在の天気情報のみを取得します。GPS や端末の位置情報（ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION）は一切使用・要求しません。",
         "取得した天気情報は端末内に30分間キャッシュされ、画面オフ中（スリープ中）のバックグラウンド通信や定期ポーリングは一切行いません。",
-        "「他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW）」権限は、放置後のロック解除時にホーム画面等の上に季節パーティクルとキャラクターを描画するためのみに使用します。他のアプリの画面内容、入力文字、通知内容を読み取ることは一切ありません。",
-        "通話中スキップ機能は Android 標準の AudioManager.getMode() による音声モード判定のみで行い、通話履歴や電話番号へアクセスする権限（READ_PHONE_STATE 等）は一切要求しません。",
+        "「他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW）」権限は、放置後のロック解除時や机上放置時に画面の上へ季節パーティクルとキャラクターを描画するためのみに使用します。他のアプリの画面内容、入力文字、通知内容を読み取ることは一切ありません。",
+        "通話中およびメディア再生中スキップ機能は Android 標準の AudioManager 状態判定のみで行い、通話履歴や電話番号へアクセスする権限（READ_PHONE_STATE 等）は一切要求しません。",
         "図鑑の発見履歴・放置時間記録（Room データベース）および各種設定・天気キャッシュ（Jetpack DataStore）はすべて端末内のみに保存され、クラウド自動バックアップは無効化しています（allowBackup=\"false\"）。",
         "アプリ内の「データリセット」またはアンインストールにより、端末内に保存されたすべてのデータを完全に削除できます。"
       ],
       "permissions": [
-        "他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW：放置後のロック解除時に季節レイヤーを重ねて表示するためのみ使用。他アプリの画面読み取りは一切行いません）",
+        "他のアプリの上に重ねて表示（SYSTEM_ALERT_WINDOW：放置後のロック解除時・机上放置時に季節レイヤーを重ねて表示するためのみ使用。他アプリの画面読み取りは一切行いません）",
         "フォアグラウンドサービス（FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE：オーバーレイ機能がONの間、省電力で画面オフ・ロック解除イベントを待受し、オーバーレイ表示を安定稼働させるためのみ使用）",
         "インターネットアクセス（INTERNET：ユーザーが任意の「天気連動（初期値OFF）」をONにした場合のみ、手動選択地域の気象データを Open-Meteo から HTTPS で取得するためのみ使用。広告・解析・個人情報送信は一切ありません）",
         "通知の表示（POST_NOTIFICATIONS・任意：Android 13 以降で待機中サービスの控えめな通知を表示するために使用）"
       ],
       "faq": [
         {
-          "q": "急いでスマホを使いたいときにオーバーレイが邪魔になりませんか？",
-          "a": "画面のどこかをワンタップするだけで風が吹いたように全アイテムが舞い散り、約0.4秒でオーバーレイが自動終了します。また、通話・着信中は自動スキップし、操作せず一定時間経つと自動で消えるフェードアウト設定も備えています。"
+          "q": "急いでスマホやPCを使いたいときにオーバーレイが邪魔になりませんか？",
+          "a": "画面のどこかをワンタップ（PCではクリックまたは Esc キー）するだけで風が吹いたように全アイテムが舞い散り、約0.4秒でオーバーレイが自動終了します。また、通話・着信中や動画・音楽再生中・全画面表示中は自動スキップします。"
+        },
+        {
+          "q": "Windows PC で使うにはインストールが必要ですか？",
+          "a": "いいえ。Windows 版はポータブル EXE のため、ダウンロードしたファイルをそのままダブルクリックして起動できます。起動中はタスクトレイに常駐し、右クリックメニューから今すぐテスト表示・設定パネル・終了を操作できます。"
         },
         {
           "q": "天気連動を使うと位置情報（GPS）が追跡されますか？",
@@ -151,35 +177,42 @@
           "a": "効果音は初期値OFFで、雷や雨・雹の演出もすべて無音のビジュアル表現です。さらに効果音をONにした場合でも、端末がマナーモード（サイレント／バイブ）のときは自動で消音されます。"
         },
         {
-          "q": "バックグラウンドでバッテリーを消費しませんか？",
-          "a": "画面がオフの間はタイマー・アニメーション・通信を一切動かさず、画面オフ時刻とロック解除時刻の差分だけで放置時間を計算する設計のため、待機中のバッテリー消費は極めて少なく抑えられています。"
-        },
-        {
-          "q": "iPhone や PC でも試せますか？",
-          "a": "はい。本ページの Web アプリ版から、インストール不要で四季の払い消し体験・全12種の図鑑コレクション・任意の天気連動をお楽しみいただけます。"
+          "q": "iPhone や PC のブラウザでも試せますか？",
+          "a": "はい。本ページの Web アプリ版から、インストール不要で四季の払い消し体験・全12種の図鑑コレクション・任意の天気連動をお楽しみいただけます。PC の Chrome / Edge では「📌」ボタンで常に最前面のミニウィンドウにも切り替えられます。"
         }
       ]
     },
     "en": {
       "name": "Season Pocket",
-      "subtitle": "Seasons Gently Gather on Your Screen While Your Phone Rests",
-      "shortDescription": "A calm seasonal overlay & web app. Unlock your phone after an idle break to find snow, sakura petals, fresh leaves, or autumn foliage settled at the bottom—clear in 0.4s with one tap, collect 12 creatures, and optionally sync live weather without GPS.",
+      "subtitle": "Seasons Gently Gather on Your Screen While Your Device Rests",
+      "shortDescription": "A calm seasonal overlay app for Android, Windows, and Web. Return after an idle break to find snow, sakura petals, fresh leaves, or autumn foliage settled at the bottom—clear in 0.4s with one tap, collect 12 creatures, and optionally sync live weather without GPS.",
       "description": [
-        "Season Pocket brings a quiet touch of nature to your everyday phone unlocks. When you let your phone rest and later unlock it, seasonal items—winter snow, spring sakura petals, summer greenery, or autumn leaves—have softly gathered along the bottom of your screen according to how long you stayed away.",
-        "In a hurry? A single tap sends a breeze across the screen and dismisses the overlay in ~0.4 seconds so it never gets in your way. Have a quiet moment? Gently swipe with your finger to brush away the pile—hidden seasonal creatures (12 total) are discovered and saved to your collection automatically as soon as you uncover them.",
-        "Optional GPS-free Weather Sync (OFF by default) lets you manually pick from 47 Japanese regions to reflect real-time rain, heavy rain with ripples, snow, heavy snow with faster fall speed & deeper drifts, silent thunderstorms, and bouncing hail—all purely visual so unlocks never startle you. Sound effects default to OFF and automatically mute in silent/vibrate mode.",
-        "Built with a zero-polling battery-friendly architecture that never runs timers, animations, or network calls while the screen is off, Season Pocket also includes automatic skip during phone/voice calls, optional auto fade-out, zero ads, and a matching Web version."
+        "Season Pocket brings a quiet touch of nature to your everyday breaks. When you let your phone or PC rest and later return, seasonal items—winter snow, spring sakura petals, summer greenery, or autumn leaves—have softly gathered along the bottom of your screen according to how long you stayed away. Available on Android (Google Play Beta), Windows (portable transparent overlay EXE), and Web.",
+        "In a hurry? A single tap (or click / Esc on PC) sends a breeze across the screen and dismisses the overlay in ~0.4 seconds so it never gets in your way. Have a quiet moment? Gently brush away the pile to uncover 12 hidden seasonal creatures that automatically register in your collection.",
+        "On Android, Season Pocket supports both screen-off unlocks and quiet screen-on desk idle, while automatically skipping phone calls, active media/video playback, and landscape fullscreen viewing. The Web version supports an always-on-top mini-window (Document Picture-in-Picture) in Chrome/Edge, and the standalone Windows EXE overlays your desktop transparently from the system tray.",
+        "Optional GPS-free Weather Sync (OFF by default) lets you manually pick from 47 Japanese regions to reflect real-time rain, heavy rain with ripples, snow, heavy snow with faster fall speed & deeper drifts, silent thunderstorms, and bouncing hail—all purely visual so unlocks never startle you. Sound effects default to OFF and automatically mute in silent/vibrate mode."
       ],
       "features": [
-        "Seasonal Android overlay (winter snow, spring sakura, summer leaves, autumn foliage) scaled gently to your idle time",
-        "Dual-mode interaction: one-tap instant breeze clear (~0.4s auto-dismiss) when busy, or finger-swipe brushing when relaxing",
-        "Collect all 12 hidden seasonal creatures (Snow Rabbit, Shima-enaga, Red Fox, Sakura Cat, Tree Frog, Genji Firefly, Forest Owl, and more)—automatically discovered and recorded as soon as brushed clear",
+        "Seasonal transparent overlay (winter snow, spring sakura, summer leaves, autumn foliage) scaled gently to your idle time on Android and Windows",
+        "Dual-mode interaction: one-tap instant breeze clear (~0.4s auto-dismiss) when busy, or swipe/mouse brushing when relaxing",
+        "Android supports both unlock and screen-on desk idle, with automatic skip during calls, video/audio playback, and landscape fullscreen",
+        "Portable Windows EXE overlays transparently across your desktop from the system tray and automatically skips fullscreen videos or games",
+        "Web version runs instantly in iPhone, iPad, and desktop browsers—with an always-on-top mini-window (📌 Document PiP) in Chrome and Edge",
+        "Collect all 12 hidden seasonal creatures (Snow Rabbit, Shima-enaga, Red Fox, Sakura Cat, Tree Frog, Genji Firefly, Forest Owl, and more)—automatically recorded as soon as brushed clear",
         "Optional GPS-free Weather Sync (OFF by default): pick a region manually to render rain, heavy rain ripples, heavy snow speed & pile boost, silent lightning, and bouncing hail (30-min cache)",
-        "Zero-polling battery design: computes idle duration purely from screen-off and unlock timestamps with zero background animations or network polling while asleep",
-        "Automatic skip during phone/voice calls (without READ_PHONE_STATE), configurable auto fade-out (Off / 5–30s), and sound effects OFF by default with automatic ringer-mode mute",
-        "Zero location permissions, zero ads, zero tracking, plus a standalone Web version playable on iPhone, iPad, and desktop browsers"
+        "Zero-polling battery design while the screen is off, zero location permissions, zero ads, and zero tracking"
       ],
       "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-29",
+          "changes": [
+            "Released Android version on Google Play Beta",
+            "Android: added quiet screen-on desk idle support plus automatic skip during video/media playback and landscape fullscreen",
+            "Web: added always-on-top mini-window (📌 Document Picture-in-Picture) for desktop Chrome & Edge",
+            "Windows: added portable transparent desktop overlay EXE (SeasonPocket-Windows-1.0.0.exe)"
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-28",
@@ -196,21 +229,25 @@
         "By default (Weather Sync OFF), Season Pocket performs zero external network traffic. It contains no advertising SDKs, analytics, crash reporting, or personal data collection.",
         "Only if you explicitly enable optional Weather Sync in Settings does the app send the preset coordinates of your manually selected prefecture to the Open-Meteo API (https://api.open-meteo.com) over HTTPS to read current weather conditions. GPS and location permissions (ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION) are never requested or used.",
         "Fetched weather data is cached locally for 30 minutes, and no network polling ever runs while the screen is off.",
-        "The 'Display over other apps' (SYSTEM_ALERT_WINDOW) permission is used exclusively to draw seasonal particles and hidden creatures after unlock. The app never reads, captures, or inspects screen contents or input from other apps.",
-        "Call auto-skip relies solely on Android's AudioManager.getMode() audio state and never requests READ_PHONE_STATE or call logs.",
+        "The 'Display over other apps' (SYSTEM_ALERT_WINDOW) permission is used exclusively to draw seasonal particles and hidden creatures after unlock or idle rest. The app never reads, captures, or inspects screen contents or input from other apps.",
+        "Call and media auto-skip relies solely on Android's AudioManager state and never requests READ_PHONE_STATE or call logs.",
         "Your creature collection, rest-time records (Room database), settings, and weather cache (Jetpack DataStore) stay strictly on your device with cloud auto-backup disabled (allowBackup=\"false\").",
         "Using 'Reset All Data' in Settings or uninstalling the app permanently removes all stored local data."
       ],
       "permissions": [
-        "Display over other apps (SYSTEM_ALERT_WINDOW: used solely to render the seasonal overlay upon unlock; never reads other apps' content)",
+        "Display over other apps (SYSTEM_ALERT_WINDOW: used solely to render the seasonal overlay upon unlock or desk idle; never reads other apps' content)",
         "Foreground service (FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: listens for screen-off and unlock events with zero polling while enabled and hosts the overlay window)",
         "Internet access (INTERNET: used exclusively over HTTPS to fetch public Open-Meteo weather data when you opt in to Weather Sync; zero ads, tracking, or personal data transmission)",
         "Notifications (POST_NOTIFICATIONS, optional: displays a quiet ongoing status notification on Android 13+)"
       ],
       "faq": [
         {
-          "q": "Will the overlay get in my way when I need my phone urgently?",
-          "a": "Not at all. One tap blows everything away and dismisses the overlay in ~0.4 seconds. It also skips automatically during phone/voice calls and supports automatic fade-out if untouched."
+          "q": "Will the overlay get in my way when I need my phone or PC urgently?",
+          "a": "Not at all. One tap (or click / Esc on Windows) blows everything away and dismisses the overlay in ~0.4 seconds. It also skips automatically during phone calls, video/audio playback, and fullscreen apps."
+        },
+        {
+          "q": "Does the Windows version require installation?",
+          "a": "No. The Windows version is a standalone portable EXE—just double-click to run. It stays quietly in the system tray where you can test the overlay, open settings, or quit anytime."
         },
         {
           "q": "Does Weather Sync track my GPS location?",
@@ -221,12 +258,8 @@
           "a": "No. Sound effects are OFF by default, weather and lightning visuals are completely silent, and even if sound is enabled, Android automatically mutes it in silent or vibrate mode."
         },
         {
-          "q": "Does it drain battery while the screen is off?",
-          "a": "No timers, animations, or network calls run while your screen is off. Idle duration is calculated strictly from the timestamp difference between screen-off and unlock."
-        },
-        {
-          "q": "Can I try Season Pocket on iPhone or a PC?",
-          "a": "Yes! Open the Web version directly from this page to experience seasonal brushing, the 12-creature collection, and optional weather sync in your browser."
+          "q": "Can I try Season Pocket on iPhone or in a browser?",
+          "a": "Yes! Open the Web version directly from this page to experience seasonal brushing, the 12-creature collection, and optional weather sync. On desktop Chrome or Edge, click '📌' to pop out an always-on-top mini-window."
         }
       ]
     }
