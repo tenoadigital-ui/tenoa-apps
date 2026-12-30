@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "timecard-ocr-web-";
-const CACHE_NAME = "timecard-ocr-web-v3";
+const CACHE_NAME = "timecard-ocr-web-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
